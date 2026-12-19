@@ -207,6 +207,18 @@ export const WelcomeLettersView: React.FC<WelcomeLettersViewProps> = ({
               </div>
             )}
 
+            {/* Stockings by the hearth (Christmas Eve letter only) */}
+            {selectedLetter.id === 'let-christmas-eve' && (
+              <img
+                src="/assets/stockings-hearth.webp"
+                width={1200}
+                height={800}
+                loading="lazy"
+                alt="Six knitted stockings hung on a stone fireplace mantel, with a warm fire, wrapped gifts, cookies and milk, and a quilt on the rocking chair"
+                className="mt-8 w-full h-auto rounded-2xl border border-amber-900/20 shadow-lg"
+              />
+            )}
+
             {/* Sign-off & Wax seal stamp */}
             <div className="mt-10 pt-4 flex items-center justify-between">
               <div className="flex items-center gap-2 text-amber-900 font-serif-heading text-sm italic">
