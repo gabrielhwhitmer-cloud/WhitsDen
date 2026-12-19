@@ -45,8 +45,10 @@ interface GoingToMemawsViewProps {
   onAddMemory: (memory: ScrapbookMemory) => void;
 }
 
+type PackingSectionId = 'absolutes' | 'dont-forget' | 'clothes' | 'toiletries' | 'car' | 'nice-to-have' | 'leaving';
+
 const PACKING_SECTIONS_CONFIG: {
-  id: 'dont-forget' | 'adventure' | 'make-memaw-smile' | 'overnight';
+  id: PackingSectionId;
   title: string;
   subtitle: string;
   icon: string;
@@ -56,41 +58,71 @@ const PACKING_SECTIONS_CONFIG: {
   badgeColor: string;
 }[] = [
   {
+    id: 'absolutes',
+    title: "Absolute Must-Haves",
+    subtitle: "The things that ruin a trip if you forget them",
+    icon: "🚨",
+    badge: "Must Have",
+    borderTheme: "border-red-900/40",
+    headerGradient: "from-red-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-red-500/15 text-red-300 border-red-500/30",
+  },
+  {
     id: 'dont-forget',
-    title: "Don't Forget",
-    subtitle: "The non-negotiables: medicines, daily clothes, chargers & road supplies",
+    title: "Don’t Forget",
+    subtitle: "The stuff people usually leave on the counter",
     icon: "📌",
-    badge: "Essentials",
+    badge: "Easy to Forget",
     borderTheme: "border-amber-900/40",
     headerGradient: "from-amber-950/40 via-stone-900 to-stone-900",
     badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30",
   },
   {
-    id: 'adventure',
-    title: "For the Adventure",
-    subtitle: "Creek shoes, mud protection, road snacks & screen-free car games",
-    icon: "🌲",
-    badge: "Creek & Road",
+    id: 'clothes',
+    title: "Clothes",
+    subtitle: "Pack a little extra of the basics",
+    icon: "👕",
+    badge: "Wear",
+    borderTheme: "border-sky-900/40",
+    headerGradient: "from-sky-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  },
+  {
+    id: 'toiletries',
+    title: "Toiletries",
+    subtitle: "Everything for the bathroom and the shower",
+    icon: "🧼",
+    badge: "Fresh",
+    borderTheme: "border-teal-900/40",
+    headerGradient: "from-teal-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-teal-500/15 text-teal-300 border-teal-500/30",
+  },
+  {
+    id: 'car',
+    title: "In the Car",
+    subtitle: "Road supplies for a comfortable drive",
+    icon: "🚗",
+    badge: "On the Road",
     borderTheme: "border-emerald-900/40",
     headerGradient: "from-emerald-950/40 via-stone-900 to-stone-900",
     badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
   },
   {
-    id: 'make-memaw-smile',
-    title: "Make Memaw Smile",
-    subtitle: "Homegrown flowers, porch snapshots, recipe cards & leftover containers",
-    icon: "🌸",
-    badge: "Nice to Bring",
+    id: 'nice-to-have',
+    title: "Nice to Have",
+    subtitle: "Small extras that make the trip better",
+    icon: "🌟",
+    badge: "Extras",
     borderTheme: "border-rose-900/40",
     headerGradient: "from-rose-950/40 via-stone-900 to-stone-900",
     badgeColor: "bg-rose-500/15 text-rose-300 border-rose-500/30",
   },
   {
-    id: 'overnight',
-    title: "Overnight & Bedtime",
-    subtitle: "Pajamas, bedtime storybook, nightlights, sleep buddy & extra morning outfits",
-    icon: "🌙",
-    badge: "Overnight Stay",
+    id: 'leaving',
+    title: "Before You Leave the House",
+    subtitle: "A quick check before you lock the door",
+    icon: "🔑",
+    badge: "Last Check",
     borderTheme: "border-indigo-900/40",
     headerGradient: "from-indigo-950/40 via-stone-900 to-stone-900",
     badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
@@ -227,16 +259,14 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
 
   // Packing list state & filtering
   const [tripTypeFilter, setTripTypeFilter] = useState<'all' | 'day' | 'overnight'>('all');
-  const [forWhomFilter, setForWhomFilter] = useState<'all' | 'kids' | 'grownups'>('all');
-  const [sectionFilter, setSectionFilter] = useState<'all' | 'dont-forget' | 'adventure' | 'make-memaw-smile' | 'overnight'>('all');
-  const [includeDiapering, setIncludeDiapering] = useState<boolean>(true);
+  const [sectionFilter, setSectionFilter] = useState<'all' | PackingSectionId>('all');
 
   // Custom Item Form
   const [newItemText, setNewItemText] = useState('');
   const [newItemTip, setNewItemTip] = useState('');
   const [newItemCategory, setNewItemCategory] = useState<PackingItem['category']>('dont-forget');
   const [newItemTripType, setNewItemTripType] = useState<PackingItem['tripType']>('both');
-  const [newItemForWhom, setNewItemForWhom] = useState<PackingItem['forWhom']>('kids');
+  const [newItemForWhom, setNewItemForWhom] = useState<PackingItem['forWhom']>('all');
   const [copiedChecklist, setCopiedChecklist] = useState(false);
 
   // Road trip game state (Index 12 is the exact center FREE SPACE in 5x5 grid)
@@ -256,24 +286,17 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const [newMemMoments, setNewMemMoments] = useState('');
 
   // Helper to resolve an item's canonical section
-  const getItemSection = (item: PackingItem): 'dont-forget' | 'adventure' | 'make-memaw-smile' | 'overnight' => {
-    if (item.section) return item.section;
-    if (item.category === 'dont-forget') return 'dont-forget';
-    if (item.category === 'adventure') return 'adventure';
-    if (item.category === 'make-memaw-smile') return 'make-memaw-smile';
-    if (item.category === 'overnight' || item.tripType === 'overnight') return 'overnight';
-    if (item.category === 'treats' || item.category === 'keepsakes') return 'make-memaw-smile';
-    if (item.category === 'roadtrip') return 'adventure';
+  const getItemSection = (item: PackingItem): PackingSectionId => {
+    const known = PACKING_SECTIONS_CONFIG.some((s) => s.id === item.section);
+    if (item.section && known) return item.section as PackingSectionId;
+    if (item.category === 'overnight' || item.tripType === 'overnight') return 'clothes';
+    if (item.category === 'treats' || item.category === 'keepsakes' || item.category === 'make-memaw-smile') return 'nice-to-have';
+    if (item.category === 'roadtrip' || item.category === 'adventure') return 'car';
     return 'dont-forget';
   };
 
   // Filter items based on active criteria
   const filteredPackingItems = packingItems.filter((item) => {
-    // Diaper / toddler toggle
-    if (!includeDiapering && item.isDiaperRelated) {
-      return false;
-    }
-
     // Section Filter
     const itemSec = getItemSection(item);
     if (sectionFilter !== 'all' && itemSec !== sectionFilter) {
@@ -286,13 +309,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
       item.tripType === 'both' || 
       item.tripType === tripTypeFilter;
 
-    // For whom check
-    const matchWhom = 
-      forWhomFilter === 'all' || 
-      item.forWhom === 'all' || 
-      item.forWhom === forWhomFilter;
-
-    return matchTrip && matchWhom;
+    return matchTrip;
   });
 
   const packedCount = filteredPackingItems.filter((i) => i.packed).length;
@@ -389,8 +406,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const handleCopyPackingList = () => {
     const tripLabel = tripTypeFilter === 'day' ? 'DAY VISIT' : tripTypeFilter === 'overnight' ? 'OVERNIGHT SLEEPOVER' : 'COMPLETE TRIP';
     
-    let text = `GOING TO MEMAW'S — ${tripLabel} PACKING LIST\n` +
-      `Filter: ${forWhomFilter === 'kids' ? 'Kids & Little Paws' : forWhomFilter === 'grownups' ? 'Grown-Ups' : 'Everyone'}\n` +
+    let text = `ROAD TRIP PACKING LIST — ${tripLabel}\n` +
       `Progress: ${packedCount}/${totalCount} Packed (${progressPercent}%)\n\n`;
 
     PACKING_SECTIONS_CONFIG.forEach((sec) => {
@@ -399,7 +415,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
         text += `\n${sec.icon} ${sec.title.toUpperCase()}:\n`;
         secItems.forEach((i) => {
           text += `[${i.packed ? 'X' : ' '}] ${i.text}`;
-          if (i.isKidEssential) text += ` (🦊 Kid Essential)`;
           if (i.tip) text += ` — Tip: "${i.tip}"`;
           text += `\n`;
         });
@@ -462,7 +477,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
           {/* Sub Navigation Tabs */}
           <div className="pt-2 flex flex-wrap gap-2">
             {[
-              { id: 'pack', label: 'Overnight Packing Bag', icon: <CheckSquare className="w-4 h-4" /> },
+              { id: 'pack', label: 'Road Trip Packing List', icon: <CheckSquare className="w-4 h-4" /> },
               { id: 'rules', label: 'Memaw’s House Rules', icon: <Home className="w-4 h-4" /> },
               { id: 'roadtrip', label: 'Car Bingo & Road Games', icon: <Car className="w-4 h-4" /> },
               { id: 'kitchen', label: 'Memaw’s Kitchen Recipes', icon: <UtensilsCrossed className="w-4 h-4" /> },
@@ -498,11 +513,11 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xl">🧳</span>
                     <h3 className="font-serif-heading text-2xl font-bold text-stone-100">
-                      Memaw’s Visit Packing Checklist
+                      Road Trip Packing Checklist
                     </h3>
                   </div>
                   <p className="text-xs text-stone-400">
-                    Select your visit length and who’s tagging along for the ride.
+                    Pick a day trip or an overnight, then tick things off as you pack. Your checkmarks stay on your own phone and are never sent anywhere.
                   </p>
                 </div>
 
@@ -534,7 +549,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                       Browse By Category:
                     </span>
                     <span className="text-[11px] text-stone-500 font-mono-code">
-                      4 Curated Packing Categories
+                      7 Simple Checklists
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -608,76 +623,20 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                       </div>
                     </div>
 
-                    {/* Who is packing */}
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono-code uppercase text-stone-400">For:</span>
-                      <div className="inline-flex rounded-xl bg-stone-900 p-1 border border-stone-800 text-xs">
-                        <button
-                          onClick={() => setForWhomFilter('all')}
-                          className={`px-2.5 py-1 rounded-lg transition-all ${
-                            forWhomFilter === 'all' ? 'bg-stone-800 text-amber-200 font-bold' : 'text-stone-400'
-                          }`}
-                        >
-                          All
-                        </button>
-                        <button
-                          onClick={() => setForWhomFilter('kids')}
-                          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
-                            forWhomFilter === 'kids' ? 'bg-amber-900/70 text-amber-300 font-bold border border-amber-600/40' : 'text-stone-400'
-                          }`}
-                        >
-                          <span>🦊</span>
-                          <span>Kids</span>
-                        </button>
-                        <button
-                          onClick={() => setForWhomFilter('grownups')}
-                          className={`px-2.5 py-1 rounded-lg transition-all ${
-                            forWhomFilter === 'grownups' ? 'bg-stone-800 text-amber-200 font-bold' : 'text-stone-400'
-                          }`}
-                        >
-                          Adults
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Smart Diaper / Toddler Toggle */}
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setIncludeDiapering(!includeDiapering)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-mono-code flex items-center gap-1.5 transition-all border ${
-                        includeDiapering
-                          ? 'bg-amber-950/60 border-amber-500/50 text-amber-300'
-                          : 'bg-stone-900 border-stone-800 text-stone-500 hover:text-stone-300'
-                      }`}
-                      title="Toggle diapers & wipes on/off based on who is traveling"
-                    >
-                      <span>👶</span>
-                      <span>Diapers & Wipes:</span>
-                      <span className="font-bold uppercase tracking-wider text-[10px]">
-                        {includeDiapering ? 'Included' : 'Hidden'}
-                      </span>
-                    </button>
                   </div>
                 </div>
 
                 {/* Helpful mode descriptor */}
                 <div className="text-[11px] text-stone-400 bg-stone-900/60 px-3.5 py-2.5 rounded-xl border border-stone-850 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    {sectionFilter === 'adventure' ? (
-                      <span>🌲 <strong>For the Adventure:</strong> Creek shoes, mud protection, road snacks & screen-free car games.</span>
-                    ) : sectionFilter === 'make-memaw-smile' ? (
-                      <span>🌸 <strong>Make Memaw Smile:</strong> Homegrown flowers, instant porch cameras, recipe cards & leftover containers.</span>
-                    ) : sectionFilter === 'overnight' ? (
-                      <span>🌙 <strong>Overnight & Bedtime:</strong> Flannel pajamas, bedtime stories, morning laundry extras, and nightlights.</span>
-                    ) : sectionFilter === 'dont-forget' ? (
-                      <span>📌 <strong>Don't Forget:</strong> The daily essentials: prescriptions, phone chargers, water bottles, and play outfits.</span>
+                    {sectionFilter !== 'all' ? (
+                      <span>{PACKING_SECTIONS_CONFIG.find((s) => s.id === sectionFilter)?.icon} <strong>{PACKING_SECTIONS_CONFIG.find((s) => s.id === sectionFilter)?.title}:</strong> {PACKING_SECTIONS_CONFIG.find((s) => s.id === sectionFilter)?.subtitle}.</span>
                     ) : tripTypeFilter === 'day' ? (
-                      <span>☀️ <strong>Day Visit Mode:</strong> Streamlined for afternoon play, Sunday dinner, and heading home before bedtime.</span>
+                      <span>☀️ <strong>Day Trip:</strong> Only the items you need for a trip home the same day.</span>
                     ) : tripTypeFilter === 'overnight' ? (
-                      <span>🌙 <strong>Overnight Stay Mode:</strong> Loaded with bedtime stories, guest room pajamas, nightlights, and breakfast changes.</span>
+                      <span>🌙 <strong>Overnight:</strong> Everything for the trip, including pajamas and bedtime items.</span>
                     ) : (
-                      <span>🎒 <strong>Master Packing Hub:</strong> Organized into 4 intuitive categories for smooth mountain journeys.</span>
+                      <span>🎒 <strong>Road Trip List:</strong> Seven simple checklists for any family, any road trip.</span>
                     )}
                   </div>
                   <span className="text-amber-400/90 font-mono-code font-bold shrink-0">
@@ -864,10 +823,13 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                     onChange={(e) => setNewItemCategory(e.target.value as any)}
                     className="px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-200 text-xs font-mono-code focus:outline-none"
                   >
-                    <option value="dont-forget">📌 Don't Forget (Essentials & Meds)</option>
-                    <option value="adventure">🌲 For the Adventure (Creek & Road)</option>
-                    <option value="make-memaw-smile">🌸 Make Memaw Smile (Gifts & Recipes)</option>
-                    <option value="overnight">🌙 Overnight & Bedtime (Pajamas & Stories)</option>
+                    <option value="absolutes">🚨 Absolute Must-Haves</option>
+                    <option value="dont-forget">📌 Don’t Forget</option>
+                    <option value="clothes">👕 Clothes</option>
+                    <option value="toiletries">🧼 Toiletries</option>
+                    <option value="car">🚗 In the Car</option>
+                    <option value="nice-to-have">🌟 Nice to Have</option>
+                    <option value="leaving">🔑 Before You Leave the House</option>
                   </select>
 
                   <select
@@ -878,16 +840,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                     <option value="both">☀️/🌙 Day & Overnight</option>
                     <option value="day">☀️ Day Visit Only</option>
                     <option value="overnight">🌙 Overnight Only</option>
-                  </select>
-
-                  <select
-                    value={newItemForWhom}
-                    onChange={(e) => setNewItemForWhom(e.target.value as any)}
-                    className="px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-200 text-xs font-mono-code focus:outline-none"
-                  >
-                    <option value="kids">🦊 For Kids</option>
-                    <option value="grownups">For Grown-ups</option>
-                    <option value="all">For Everyone</option>
                   </select>
 
                   <button

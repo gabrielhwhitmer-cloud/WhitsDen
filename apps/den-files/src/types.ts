@@ -88,12 +88,24 @@ export type CustomKit = CustomPackingList & {
 };
 
 export type PackingSection = 
+  | 'absolutes'
   | 'dont-forget'
+  | 'clothes'
+  | 'toiletries'
+  | 'car'
+  | 'nice-to-have'
+  | 'leaving'
   | 'adventure'
   | 'make-memaw-smile'
   | 'overnight';
 
 export type PackingCategory = 
+  | 'absolutes'
+  | 'clothes'
+  | 'toiletries'
+  | 'car'
+  | 'nice-to-have'
+  | 'leaving'
   | 'dont-forget'
   | 'adventure'
   | 'make-memaw-smile'

@@ -70,7 +70,10 @@ export default function App() {
     try {
       const saved = localStorage.getItem('whitsden_packing_items_v5');
       if (saved) {
-        return JSON.parse(saved);
+        const old = JSON.parse(saved) as PackingItem[];
+        const packedIds = new Set(old.filter((i) => i.packed).map((i) => i.id));
+        const mine = old.filter((i) => i.isCustom);
+        return [...INITIAL_PACKING_ITEMS.map((i) => ({ ...i, packed: packedIds.has(i.id) })), ...mine];
       }
       return INITIAL_PACKING_ITEMS;
     } catch {
@@ -152,8 +155,9 @@ export default function App() {
     tip?: string
   ) => {
     let section: PackingItem['section'] = 'dont-forget';
-    if (category === 'dont-forget' || category === 'adventure' || category === 'make-memaw-smile' || category === 'overnight') {
-      section = category;
+    const sectionIds = ['absolutes', 'dont-forget', 'clothes', 'toiletries', 'car', 'nice-to-have', 'leaving'];
+    if (sectionIds.includes(category)) {
+      section = category as PackingItem['section'];
     }
 
     const newItem: PackingItem = {

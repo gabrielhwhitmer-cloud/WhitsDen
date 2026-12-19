@@ -1,0 +1,91 @@
+WHIT'S DEN - WINTER WONDERLAND ART
+Send this whole file to ChatGPT (with image generation turned on).
+
+=====================================================================
+INSTRUCTIONS FOR CHATGPT (read this first)
+=====================================================================
+I need a set of 9 images for a cozy family website called Whit's Den. Make them ONE AT A TIME, in this same chat, so the art style stays identical across all of them. After each image, stop and wait. I will say "next" when I want the following one.
+
+STYLE FOR ALL 9 IMAGES (keep identical every time):
+- Warm, hand-painted storybook illustration, like a cozy children's picture book. Soft painterly brush texture, gentle shading, no harsh black outlines.
+- Color palette: warm cream (#f4ead4), deep chocolate brown (#2a1d12), amber and copper (#e5903f, #b5561b), antique gold (#c9a45c), plus pine green, soft frosty blue, and warm firelight glow. Snow should look creamy-white with soft blue shadows, not stark pure white.
+- Setting: the Blue Ridge Mountains of North Georgia at Christmastime. Snowy pine trees, a log cabin, woodstove smoke, quiet and peaceful.
+- Mood: warm, safe, nostalgic, family-friendly. Think cozy bedtime story.
+
+HARD RULES FOR ALL IMAGES:
+- NO text, letters, words, numbers, logos, watermarks, or signs anywhere in any image.
+- NO alcohol of any kind (no wine, beer, cocktails, bottles, or glasses of alcohol).
+- NO real people's faces. If a person appears at all, show them only from far away or from behind as a small silhouette.
+- NO famous or copyrighted characters (no Santa Claus, no Disney, no branded characters). Use original designs only.
+- NO candles with open flames close to children or fabric. Lit candles in windows are fine.
+- Keep it gentle: nothing scary, nothing dark or spooky.
+
+Please confirm you understand, then make Image 1.
+
+=====================================================================
+IMAGE 1 - WIDE HERO BANNER: THE SNOWY CABIN
+File name to save as: 01-hero-cabin.png
+Shape: wide landscape (use the widest option available, 3:2).
+=====================================================================
+A wide, painterly winter landscape at golden dusk in the Blue Ridge Mountains. In the center-right sits a cozy log cabin with a stone chimney and a front porch. Warm amber light glows in every window, and a soft curl of smoke rises from the chimney. A string of small warm-white Christmas lights outlines the porch roof. Fresh snow covers the cabin roof, the porch rail, and the ground. A wreath with a plain red bow hangs on the door. Tall snow-dusted pine trees frame both sides. Layers of soft blue and lavender mountains fade into the distance under a peach, cream, and rose sky. Gentle snow is falling. Leave a calm, uncluttered area of sky in the upper left third so website text can be placed there later. No text anywhere in the image.
+
+=====================================================================
+IMAGE 2 - NIGHT VERSION OF THE CABIN
+File name to save as: 02-night-cabin.png
+Shape: wide landscape (3:2).
+=====================================================================
+Use the exact same art style and the same cabin from Image 1, but at night. A deep midnight-blue sky full of soft stars and a glowing crescent moon. Heavy snowfall. The cabin windows glow warm amber and golden, and the porch lights shine. Snow on the ground reflects soft blue moonlight with warm gold pools of light spilling from the windows. Pine trees on both sides are dusted with snow. A few small footprints lead from the porch into the snow. Leave a calm, uncluttered area of dark sky across the top third for website text. No text anywhere in the image.
+
+=====================================================================
+IMAGE 3 - CHRISTMAS TREE (CUT-OUT)
+File name to save as: 03-christmas-tree.png
+Shape: tall portrait (2:3).
+=====================================================================
+A single beautifully decorated Christmas tree, centered and fully visible, in the same painterly storybook style. A full, fluffy evergreen with warm-white string lights, simple glass ornaments in deep red, antique gold, and forest green, a few small wooden ornaments, and a gold star on top. A small, plain wooden stool or tree skirt at the bottom. Soft warm glow around the lights. Use a PLAIN, SOLID, FLAT PURE WHITE background with nothing else in the image and no shadow on the ground, so it can be cut out cleanly. If you can produce a transparent background, do that instead. No text.
+
+=====================================================================
+IMAGE 4 - SNOWY PINE TREE (CUT-OUT)
+File name to save as: 04-snowy-pine.png
+Shape: tall portrait (2:3).
+=====================================================================
+A single tall, natural pine tree with soft snow resting on every branch, in the same painterly storybook style. No decorations, no lights. Slightly irregular and natural looking, wider at the bottom. Use a PLAIN, SOLID, FLAT PURE WHITE background with nothing else in the image and no ground shadow, so it can be cut out cleanly. If you can produce a transparent background, do that instead. No text.
+
+=====================================================================
+IMAGE 5 - GARLAND BORDER STRIP
+File name to save as: 05-garland-strip.png
+Shape: very wide, short strip (use the widest, shortest shape you can; about 3:1 or wider).
+=====================================================================
+A long horizontal Christmas garland, in the same painterly storybook style, that could repeat across the top of a web page. Thick evergreen boughs with pinecones, small red berries, tiny gold ornaments, plain red ribbon bows spaced evenly, and a few small warm-white lights. The garland hangs in a gentle sagging swag that loops across the whole width. The left and right ends should match in height and position so the strip can tile seamlessly. Plain, solid flat white background. No text.
+
+=====================================================================
+IMAGE 6 - FROSTY CORNER FRAME
+File name to save as: 06-frost-corner.png
+Shape: square (1:1).
+=====================================================================
+A decorative corner ornament for the top-left corner of a page, in the same painterly storybook style. Frosty ice-blue and white curling frost patterns, delicate snowflakes, a few holly leaves with red berries, and a small sprig of pine, flowing from the top-left corner and fading out gracefully toward the center. The rest of the image stays empty and plain flat white background. No text.
+
+=====================================================================
+IMAGE 7 - FOX KITS IN THE SNOW
+File name to save as: 07-fox-kits-snow.png
+Shape: wide landscape (3:2).
+=====================================================================
+Two original, friendly red fox kits (cubs) playing in fresh snow at the edge of a snowy pine forest at dusk, in the same painterly storybook style. One kit is a little bigger and has a cozy forest-green knit scarf. The other is a little smaller and has a cozy warm-red knit scarf and tiny knit hat. They are tumbling and catching snowflakes with big happy expressions. Behind them, the warm glowing windows of a log cabin peek out between the pine trees. Soft falling snow, a creamy peach and blue sky. Original character designs only, not any existing cartoon or movie character. No text.
+
+=====================================================================
+IMAGE 8 - MEMAW'S CHRISTMAS TABLE
+File name to save as: 08-christmas-table.png
+Shape: wide landscape (3:2).
+=====================================================================
+A warm, painterly still life of a long wooden farmhouse table set for a family Christmas dinner, in the same storybook style. On the table: a glazed holiday ham with a deep red cranberry glaze, a dish of golden cornbread dressing, a bowl of fluffy mashed potatoes with a pat of butter, a gravy boat, a green bean casserole, a bowl of fresh cranberry sauce, and a basket of rolls. A pecan pie and an apple pie sit on a cake stand. A glass pitcher of plain milk and a pitcher of tea (NO alcohol). Evergreen garland and pinecones run down the center with a few unlit taper candles in brass holders. Mismatched vintage plates and mugs. A frosty window behind the table shows soft snowfall and the glow of a Christmas tree. No people. No text.
+
+=====================================================================
+IMAGE 9 - STOCKINGS BY THE FIREPLACE
+File name to save as: 09-stockings.png
+Shape: wide landscape (3:2).
+=====================================================================
+A cozy stone fireplace in a log cabin at Christmas, in the same painterly storybook style. A gentle fire glows in the hearth behind a metal fireplace screen. Six hand-knit stockings hang from a rough wooden mantel in different sizes and patterns, all plain with no names or letters on them. A pine garland with pinecones and warm-white lights runs along the mantel. A small stack of wrapped gifts in kraft paper with simple twine bows sits on the hearth rug, and a plate of cookies and a glass of milk sits nearby. A quilted blanket in warm patchwork colors is draped over a nearby rocking chair. Warm amber firelight, deep browns and golds. No people. No text.
+
+=====================================================================
+WHEN YOU FINISH
+=====================================================================
+After Image 9, please give me a numbered list of all nine with their file names. Thank you!
