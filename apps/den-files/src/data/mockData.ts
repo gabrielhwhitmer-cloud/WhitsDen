@@ -102,13 +102,13 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
     content: [
       'Welcome to the shop. Smell that? That’s eastern red cedar, boiled linseed oil, and forty years of good clean sawdust.',
       'Everyone is welcome in here, but safety comes before curious fingers:',
-      '• Safety glasses stay on your face when the lathe or saws are turning.',
+      '• Safety glasses stay on your face the whole time you’re in the shop. They don’t come off.',
       '• If you borrow a chisel or measuring rule, put it right back in its groove in the tool roll. Tools don’t have feet; people give them feet.',
       '• Little ones never touch a blade or a running tool unless a grown-up is right beside them.',
       '• Oily rags: lay them flat outdoors to dry, or soak them in water in a sealed metal can. Rags with linseed oil can heat up and catch fire on their own.',
       '• The whittling box by the woodstove is full of scrap basswood blocks. If you want to carve a whistle or a little wooden fox, ask me and we’ll pull up two cedar stools.',
     ],
-    postscript: 'P.S. Clean sweeps earn a cold Nehi soda from the old red cooler in the corner.',
+    postscript: 'P.S. Clean sweeps earn a cold Nehi from the old red cooler in the corner.',
   },
 ];
 
