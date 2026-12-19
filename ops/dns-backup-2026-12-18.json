@@ -1,0 +1,10 @@
+{"zone":"whitsden.com","zone_id":"59e4b9e310807748e3806c5364d7c947","taken":"2026-12-18 before cutover from Google Sites",
+"records":[
+{"type":"A","name":"whitsden.com","content":"192.0.2.1","proxied":true,"ttl":1},
+{"type":"CNAME","name":"www.whitsden.com","content":"ghs.googlehosted.com","proxied":false,"ttl":1},
+{"type":"MX","name":"whitsden.com","content":"mx2.zoho.com","priority":20,"ttl":1},
+{"type":"MX","name":"whitsden.com","content":"mx3.zoho.com","priority":10,"ttl":1},
+{"type":"MX","name":"whitsden.com","content":"mx.zoho.com","priority":10,"ttl":1},
+{"type":"TXT","name":"whitsden.com","content":"\"google-site-verification=3llv1pD8OTADzvAzHsQUJg4e4Li4XGW7YjDBVS9QjBM\"","ttl":1},
+{"type":"AAAA","name":"bedtime.whitsden.com","content":"100::","proxied":true,"ttl":1}],
+"worker_domains":[{"hostname":"bedtime.whitsden.com","service":"bedtime-bible-stories"}]}
