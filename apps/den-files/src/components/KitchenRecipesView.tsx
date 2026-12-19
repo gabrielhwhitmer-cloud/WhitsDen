@@ -72,6 +72,16 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
             No shortcuts, no mystery ingredients—just authentic Southern mountain cooking passed down across four generations. Complete with step-by-step pulling instructions for old-fashioned taffy, peanut brittle, blackberry skillet cobblers, and tall, flaky buttermilk biscuits.
           </p>
 
+          {/* Memaw's Christmas table (shown in December only, by seasonal.js) */}
+          <img
+            src="/assets/memaws-table.webp"
+            width={1200}
+            height={800}
+            loading="lazy"
+            alt="Memaw's Christmas table set for dinner: a glazed ham, mashed potatoes, stuffing, green bean casserole, rolls, pies, milk and iced tea, with a fire and a lit tree behind"
+            className="wd-xmas-only hidden w-full h-auto rounded-2xl border border-stone-700 shadow-lg"
+          />
+
           {/* Category Filter Bar */}
           <div className="pt-3 flex flex-wrap gap-2">
             {categories.map((cat) => (

@@ -126,7 +126,7 @@ export const WelcomeLettersView: React.FC<WelcomeLettersViewProps> = ({
           </div>
 
           {/* Authentic Letter Paper Card */}
-          <div className={`rounded-3xl p-8 sm:p-12 border-2 shadow-2xl relative overflow-hidden transition-all ${
+          <div className={`wd-paper rounded-3xl p-8 sm:p-12 border-2 shadow-2xl relative overflow-hidden transition-all ${
             selectedLetter.paperTone === 'yellow-pad'
               ? 'bg-[#fefce8] border-amber-300 text-stone-900 yellow-legal-pad-bg'
               : selectedLetter.paperTone === 'kraft'
@@ -153,6 +153,18 @@ export const WelcomeLettersView: React.FC<WelcomeLettersViewProps> = ({
                 From: {selectedLetter.author} • {selectedLetter.date}
               </p>
             </div>
+
+            {/* Fox kits in the snow (Christmas Eve letter only) */}
+            {selectedLetter.id === 'let-christmas-eve' && (
+              <img
+                src="/assets/fox-kits-snow.webp"
+                width={1200}
+                height={800}
+                loading="lazy"
+                alt="Two little fox kits playing in the snow, one in a green scarf and one in a red hat, with a cozy cabin glowing behind them"
+                className="mt-5 w-full h-auto rounded-2xl border border-amber-900/20 shadow-lg"
+              />
+            )}
 
             {/* Letter Envelope Snippet */}
             <div className="my-5 p-3.5 rounded-2xl bg-amber-900/5 border border-amber-900/15 max-w-md">
