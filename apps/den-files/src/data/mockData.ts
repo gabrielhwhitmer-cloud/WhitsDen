@@ -1009,9 +1009,9 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     tags: ['Workshop', 'Makers', 'Woodworking'],
     imageUrl: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
     favoriteMoments: [
-      'Teaching proper hand-saw technique to little hands',
+      'Teaching hand-saw technique to little hands, with a grown-up’s hands right alongside',
       'The smell of fresh cedar sawdust in the morning breeze',
-      'Stamping The Den Files insignia on the bottom board',
+      'Stamping the Whit’s insignia on the bottom board',
     ],
   },
   {
