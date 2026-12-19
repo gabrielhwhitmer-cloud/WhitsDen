@@ -260,7 +260,7 @@ def build():
     <img class="hero-logo" src="/assets/logo-640.webp" width="300" height="376" alt="Whit’s Den: a fox curled around a W">
     <h1>Whit’s Den</h1>
     <p class="hero-tag">Stories <i>·</i> Poems <i>·</i> Novels <i>·</i> Reflections</p>
-    <p class="hero-sub">Words from the den: poems from The Denfire, and bedtime adventures with the Whit kits.</p>
+    <p class="hero-sub">Poems from The Denfire and bedtime adventures with the Whits Kits.</p>
     <div class="hero-cta">
       <a class="btn" href="/denfire/">Read The Denfire</a>
       <a class="btn ghost" href="/whits-kits/">Meet the Whits Kits</a>
@@ -280,7 +280,7 @@ def build():
       </div>
     </a>
     <a class="card feature" href="/whits-kits/">
-      <div class="card-img kits-img" style="background-image:url('/assets/banner-hills.webp')"></div>
+      <div class="card-img kits-img" style="background-image:url('/assets/kits-hills.svg')"></div>
       <div class="card-body">
         <p class="eyebrow">Stories for the family</p>
         <h2>Whits Kits</h2>
@@ -361,7 +361,7 @@ def build():
   </div>
 </a>""")
     kits = f"""
-<section class="page-hero kits-hero" style="background-image:url('/assets/banner-hills.webp')">
+<section class="page-hero kits-hero" style="background-image:url('/assets/kits-hills.svg')">
   <div class="wrap">
     <p class="eyebrow">Stories for the family</p>
     <h1>Whits Kits</h1>
