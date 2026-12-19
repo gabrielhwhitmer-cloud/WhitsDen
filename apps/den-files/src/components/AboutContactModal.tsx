@@ -50,6 +50,16 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
               Honoring slow road trips, cast-iron recipes, and timeless moments on the screened porch.
             </p>
           </div>
+
+          <a
+            href="https://bedtime.whitsden.com"
+            className="sm:col-span-2 block p-3.5 rounded-2xl bg-stone-950/80 border border-amber-700/40 hover:border-amber-500/70 space-y-1 transition-colors"
+          >
+            <span className="font-serif-heading font-bold text-amber-300 text-sm">Goodnight Gospel</span>
+            <p className="text-stone-400">
+              A Bible story every night, about five minutes long, with a few verses, a question and a prayer. It is the bedtime reading the whole family shares. Tap to open tonight’s story.
+            </p>
+          </a>
         </div>
 
         {/* Contact */}
