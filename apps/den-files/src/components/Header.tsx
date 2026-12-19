@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
       badge: packedRatio.total > 0 ? `${packedRatio.packed}/${packedRatio.total}` : undefined 
     },
     { id: 'letters', label: 'Welcome Letters', icon: <Mail className="w-4 h-4" />, badge: '5 Notes' },
-    { id: 'kitchen', label: 'Memaw’s Kitchen', icon: <UtensilsCrossed className="w-4 h-4" />, badge: 'Honey Treats' },
+    { id: 'kitchen', label: 'Memaw’s Kitchen', icon: <UtensilsCrossed className="w-4 h-4" />, badge: 'Sweet Treats' },
     { id: 'traditions', label: 'Tradition Guides', icon: <Luggage className="w-4 h-4" /> },
     { id: 'custom-list', label: 'List Maker', icon: <PenTool className="w-4 h-4" />, badge: savedKitsCount > 0 ? `${savedKitsCount}` : undefined },
     { id: 'ledger', label: 'Scrapbook & Ledger', icon: <BookHeart className="w-4 h-4" /> },

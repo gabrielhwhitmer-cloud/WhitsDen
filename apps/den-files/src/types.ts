@@ -129,7 +129,7 @@ export interface MemawRecipe {
   servings: number;
   yieldUnit?: string;
   yieldText?: string;
-  category: 'Honey Treats & Sweets' | 'Sunday Dinner' | 'Heirloom Baking' | 'Porch Refreshments';
+  category: 'Sweet Treats & Candy' | 'Sunday Dinner' | 'Heirloom Baking' | 'Porch Refreshments';
   isHoneyTreat?: boolean;
   story: string;
   handwrittenSecret: string;

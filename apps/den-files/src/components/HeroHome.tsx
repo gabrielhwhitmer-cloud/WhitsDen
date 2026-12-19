@@ -59,7 +59,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
           </h1>
 
           <p className="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed font-normal">
-            Stories, recipes, and traditions from <strong className="text-amber-200 font-semibold">The Den Files</strong>, tucked away in the Blue Ridge backcountry of North Georgia. Step inside to read handwritten welcome letters from Memaw & Papaw, bake authentic mountain honey treats, or pack your bag for the timeless front porch visit.
+            Stories, recipes, and traditions from <strong className="text-amber-200 font-semibold">The Den Files</strong>, tucked away in the Blue Ridge backcountry of North Georgia. Step inside to read handwritten welcome letters from Memaw & Papaw, bake authentic mountain sweet treats, or pack your bag for the timeless front porch visit.
           </p>
 
           {/* Quick Action Navigation Buttons */}
@@ -89,7 +89,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
               className="flex items-center gap-2 px-4 py-3.5 rounded-xl bg-transparent hover:bg-stone-800/50 text-stone-300 hover:text-white border border-stone-700 text-sm font-medium transition-colors"
             >
               <UtensilsCrossed className="w-4 h-4 text-amber-400" />
-              <span>Memaw’s Honey Treats</span>
+              <span>Memaw’s Sweet Treats</span>
             </button>
           </div>
 
@@ -177,7 +177,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
             <div className="flex items-center gap-2">
               <UtensilsCrossed className="w-4 h-4 text-amber-400" />
               <h2 className="font-serif-heading text-xl font-bold text-stone-100">
-                Memaw’s Honey Treat
+                Memaw’s Sweet Treat
               </h2>
             </div>
             <button
@@ -195,7 +195,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono-code px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
-                  🍯 Real Honey Treat
+                  🍬 Real Sweet Treat
                 </span>
                 <span className="text-xs text-stone-400 font-mono-code">
                   ⏱️ {featuredRecipe.cookTime}

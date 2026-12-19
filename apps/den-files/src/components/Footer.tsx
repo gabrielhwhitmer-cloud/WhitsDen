@@ -64,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveSection, onOpenAbout })
                   onClick={() => setActiveSection('kitchen')}
                   className="hover:text-amber-300 transition-colors"
                 >
-                  Memaw’s Honey Treats & Recipes
+                  Memaw’s Sweet Treats & Recipes
                 </button>
               </li>
             </ul>

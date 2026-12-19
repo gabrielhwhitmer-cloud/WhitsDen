@@ -24,7 +24,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
 
   const categories = [
     'All',
-    'Honey Treats & Sweets',
+    'Sweet Treats & Candy',
     'Heirloom Baking',
     'Sunday Dinner',
     'Porch Refreshments',
@@ -61,7 +61,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-mono-code">
             <UtensilsCrossed className="w-3.5 h-3.5 text-amber-400" />
-            <span>MEMAW’S KITCHEN & HONEY TREATS</span>
+            <span>MEMAW’S KITCHEN & SWEET TREATS</span>
           </div>
 
           <h1 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-100">
@@ -69,7 +69,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
           </h1>
 
           <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-            No shortcuts, no mystery ingredients—just authentic Southern mountain cooking passed down across four generations. Complete with step-by-step pulling instructions for pulled honey taffy, blackberry skillet cobblers, and tall, flaky buttermilk biscuits.
+            No shortcuts, no mystery ingredients—just authentic Southern mountain cooking passed down across four generations. Complete with step-by-step pulling instructions for old-fashioned taffy, peanut brittle, blackberry skillet cobblers, and tall, flaky buttermilk biscuits.
           </p>
 
           {/* Category Filter Bar */}
@@ -84,7 +84,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
                     : 'bg-stone-800/80 text-stone-300 hover:bg-stone-700'
                 }`}
               >
-                {cat === 'Honey Treats & Sweets' ? '🍯 ' + cat : cat}
+                {cat === 'Sweet Treats & Candy' ? '🍬 ' + cat : cat}
               </button>
             ))}
           </div>
@@ -120,7 +120,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
                       {recipe.isHoneyTreat ? (
                         <span className="text-[10px] font-mono-code px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold flex items-center gap-1">
                           <span>🍯</span>
-                          <span>Honey Treat</span>
+                          <span>Sweet Treat</span>
                         </span>
                       ) : (
                         <span className="text-[10px] font-mono-code text-stone-400 uppercase">

@@ -456,7 +456,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
           </h1>
 
           <p className="text-amber-100/90 text-sm sm:text-base leading-relaxed">
-            Whether you're packing your overnight bag, playing car bingo on the backroads, baking Honey Treats, or logging porch memories — everything you need for the journey is right here.
+            Whether you're packing your overnight bag, playing car bingo on the backroads, baking Sweet Treats, or logging porch memories — everything you need for the journey is right here.
           </p>
 
           {/* Sub Navigation Tabs */}
@@ -937,7 +937,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                 </div>
                 <div className="flex items-center gap-2 font-medium text-amber-200">
                   <span>🍯</span>
-                  <span>Secret River Rock & Honey Treat Tin</span>
+                  <span>Secret River Rock & Sweet Treat Tin</span>
                 </div>
                 <div className="flex items-center gap-2 font-medium text-amber-200">
                   <span>🔍</span>
