@@ -89,6 +89,14 @@ export type CustomKit = CustomPackingList & {
 
 export type PackingSection = 
   | 'absolutes'
+  | 'night-before'
+  | 'documents'
+  | 'medicine'
+  | 'vehicle'
+  | 'little-ones'
+  | 'pets'
+  | 'food'
+  | 'entertainment'
   | 'dont-forget'
   | 'clothes'
   | 'toiletries'
@@ -101,6 +109,14 @@ export type PackingSection =
 
 export type PackingCategory = 
   | 'absolutes'
+  | 'night-before'
+  | 'documents'
+  | 'medicine'
+  | 'vehicle'
+  | 'little-ones'
+  | 'pets'
+  | 'food'
+  | 'entertainment'
   | 'clothes'
   | 'toiletries'
   | 'car'

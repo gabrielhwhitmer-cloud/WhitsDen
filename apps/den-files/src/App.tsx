@@ -155,7 +155,7 @@ export default function App() {
     tip?: string
   ) => {
     let section: PackingItem['section'] = 'dont-forget';
-    const sectionIds = ['absolutes', 'dont-forget', 'clothes', 'toiletries', 'car', 'nice-to-have', 'leaving'];
+    const sectionIds = ['night-before', 'absolutes', 'documents', 'medicine', 'vehicle', 'dont-forget', 'clothes', 'toiletries', 'little-ones', 'pets', 'food', 'car', 'entertainment', 'nice-to-have', 'leaving'];
     if (sectionIds.includes(category)) {
       section = category as PackingItem['section'];
     }

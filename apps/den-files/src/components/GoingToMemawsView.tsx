@@ -25,7 +25,8 @@ import {
   Share2,
   Heart,
   Home,
-  BookOpen
+  BookOpen,
+  ChevronDown
 } from 'lucide-react';
 
 interface GoingToMemawsViewProps {
@@ -45,7 +46,7 @@ interface GoingToMemawsViewProps {
   onAddMemory: (memory: ScrapbookMemory) => void;
 }
 
-type PackingSectionId = 'absolutes' | 'dont-forget' | 'clothes' | 'toiletries' | 'car' | 'nice-to-have' | 'leaving';
+type PackingSectionId = 'night-before' | 'absolutes' | 'documents' | 'medicine' | 'vehicle' | 'dont-forget' | 'clothes' | 'toiletries' | 'little-ones' | 'pets' | 'food' | 'car' | 'entertainment' | 'nice-to-have' | 'leaving';
 
 const PACKING_SECTIONS_CONFIG: {
   id: PackingSectionId;
@@ -58,6 +59,16 @@ const PACKING_SECTIONS_CONFIG: {
   badgeColor: string;
 }[] = [
   {
+    id: 'night-before',
+    title: "The Night Before",
+    subtitle: "Charge, pack, download, and plan the route",
+    icon: "🌙",
+    badge: "Prep",
+    borderTheme: "border-indigo-900/40",
+    headerGradient: "from-indigo-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+  },
+  {
     id: 'absolutes',
     title: "Absolute Must-Haves",
     subtitle: "The things that ruin a trip if you forget them",
@@ -66,6 +77,36 @@ const PACKING_SECTIONS_CONFIG: {
     borderTheme: "border-red-900/40",
     headerGradient: "from-red-950/40 via-stone-900 to-stone-900",
     badgeColor: "bg-red-500/15 text-red-300 border-red-500/30",
+  },
+  {
+    id: 'documents',
+    title: "Money & Papers",
+    subtitle: "IDs, cards, insurance, and numbers to have on hand",
+    icon: "🪪",
+    badge: "Papers",
+    borderTheme: "border-amber-900/40",
+    headerGradient: "from-amber-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  },
+  {
+    id: 'medicine',
+    title: "Medicine & First Aid",
+    subtitle: "What to have if someone gets sick or hurt",
+    icon: "🩹",
+    badge: "Health",
+    borderTheme: "border-rose-900/40",
+    headerGradient: "from-rose-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+  },
+  {
+    id: 'vehicle',
+    title: "Check the Car",
+    subtitle: "Tires, fluids, lights, and a roadside kit",
+    icon: "🚗",
+    badge: "Car Check",
+    borderTheme: "border-slate-700/50",
+    headerGradient: "from-slate-900/60 via-stone-900 to-stone-900",
+    badgeColor: "bg-slate-500/15 text-slate-300 border-slate-500/30",
   },
   {
     id: 'dont-forget',
@@ -98,14 +139,54 @@ const PACKING_SECTIONS_CONFIG: {
     badgeColor: "bg-teal-500/15 text-teal-300 border-teal-500/30",
   },
   {
+    id: 'little-ones',
+    title: "If You Have Little Ones",
+    subtitle: "Diapers, bottles, spare outfits, and comfort items",
+    icon: "🍼",
+    badge: "Babies & Toddlers",
+    borderTheme: "border-pink-900/40",
+    headerGradient: "from-pink-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-pink-500/15 text-pink-300 border-pink-500/30",
+  },
+  {
+    id: 'pets',
+    title: "If You Have a Pet",
+    subtitle: "Food, leash, records, and a safe ride",
+    icon: "🐾",
+    badge: "Pets",
+    borderTheme: "border-orange-900/40",
+    headerGradient: "from-orange-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+  },
+  {
+    id: 'food',
+    title: "Food & Drinks",
+    subtitle: "A cooler, snacks, and everything for a picnic stop",
+    icon: "🥪",
+    badge: "Eat",
+    borderTheme: "border-lime-900/40",
+    headerGradient: "from-lime-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-lime-500/15 text-lime-300 border-lime-500/30",
+  },
+  {
     id: 'car',
     title: "In the Car",
-    subtitle: "Road supplies for a comfortable drive",
-    icon: "🚗",
+    subtitle: "Comfort and cleanup for the ride",
+    icon: "🛋️",
     badge: "On the Road",
     borderTheme: "border-emerald-900/40",
     headerGradient: "from-emerald-950/40 via-stone-900 to-stone-900",
     badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+  },
+  {
+    id: 'entertainment',
+    title: "Entertainment",
+    subtitle: "Games, books, and music for the ride",
+    icon: "🎲",
+    badge: "Fun",
+    borderTheme: "border-violet-900/40",
+    headerGradient: "from-violet-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-violet-500/15 text-violet-300 border-violet-500/30",
   },
   {
     id: 'nice-to-have',
@@ -113,9 +194,9 @@ const PACKING_SECTIONS_CONFIG: {
     subtitle: "Small extras that make the trip better",
     icon: "🌟",
     badge: "Extras",
-    borderTheme: "border-rose-900/40",
-    headerGradient: "from-rose-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-rose-500/15 text-rose-300 border-rose-500/30",
+    borderTheme: "border-yellow-900/40",
+    headerGradient: "from-yellow-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-yellow-500/15 text-yellow-300 border-yellow-500/30",
   },
   {
     id: 'leaving',
@@ -123,9 +204,9 @@ const PACKING_SECTIONS_CONFIG: {
     subtitle: "A quick check before you lock the door",
     icon: "🔑",
     badge: "Last Check",
-    borderTheme: "border-indigo-900/40",
-    headerGradient: "from-indigo-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+    borderTheme: "border-cyan-900/40",
+    headerGradient: "from-cyan-950/40 via-stone-900 to-stone-900",
+    badgeColor: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
   },
 ];
 
@@ -260,6 +341,10 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   // Packing list state & filtering
   const [tripTypeFilter, setTripTypeFilter] = useState<'all' | 'day' | 'overnight'>('all');
   const [sectionFilter, setSectionFilter] = useState<'all' | PackingSectionId>('all');
+
+  // Which checklist sections are open
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({ 'absolutes': true });
+  const toggleSection = (id: string) => setOpenSections((p) => ({ ...p, [id]: !p[id] }));
 
   // Custom Item Form
   const [newItemText, setNewItemText] = useState('');
@@ -549,7 +634,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                       Browse By Category:
                     </span>
                     <span className="text-[11px] text-stone-500 font-mono-code">
-                      7 Simple Checklists
+                      15 Checklists
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -636,11 +721,27 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                     ) : tripTypeFilter === 'overnight' ? (
                       <span>🌙 <strong>Overnight:</strong> Everything for the trip, including pajamas and bedtime items.</span>
                     ) : (
-                      <span>🎒 <strong>Road Trip List:</strong> Seven simple checklists for any family, any road trip.</span>
+                      <span>🎒 <strong>Road Trip List:</strong> Fifteen checklists you can open one at a time. Tap a heading to open it.</span>
                     )}
                   </div>
-                  <span className="text-amber-400/90 font-mono-code font-bold shrink-0">
-                    {filteredPackingItems.length} items shown
+                  <span className="flex items-center gap-3 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setOpenSections(Object.fromEntries(PACKING_SECTIONS_CONFIG.map((s) => [s.id, true])))}
+                      className="text-amber-300 underline underline-offset-2"
+                    >
+                      Open all
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpenSections({})}
+                      className="text-amber-300 underline underline-offset-2"
+                    >
+                      Close all
+                    </button>
+                    <span className="text-amber-400/90 font-mono-code font-bold">
+                      {filteredPackingItems.length} items shown
+                    </span>
                   </span>
                 </div>
               </div>
@@ -675,6 +776,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                     const secPackedCount = secItems.filter((i) => i.packed).length;
                     const secTotalCount = secItems.length;
                     const isAllSecPacked = secPackedCount === secTotalCount;
+                    const isOpen = sectionFilter !== 'all' || !!openSections[sec.id];
 
                     return (
                       <div
@@ -683,7 +785,12 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                         className={`rounded-2xl border ${sec.borderTheme} bg-stone-950/60 overflow-hidden shadow-sm space-y-2`}
                       >
                         {/* Section Header */}
-                        <div className={`p-4 bg-gradient-to-r ${sec.headerGradient} border-b border-stone-800/80 flex flex-wrap items-center justify-between gap-3`}>
+                        <button
+                          type="button"
+                          onClick={() => toggleSection(sec.id)}
+                          aria-expanded={isOpen}
+                          className={`w-full text-left p-4 bg-gradient-to-r ${sec.headerGradient} ${isOpen ? 'border-b border-stone-800/80' : ''} flex flex-wrap items-center justify-between gap-3 cursor-pointer`}
+                        >
                           <div className="flex items-center gap-2.5">
                             <span className="text-xl">{sec.icon}</span>
                             <div>
@@ -705,11 +812,12 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                             <span className="text-xs font-mono-code text-stone-400 bg-stone-900/80 px-2.5 py-1 rounded-lg border border-stone-800">
                               <strong className="text-amber-300">{secPackedCount}</strong>/{secTotalCount} Packed
                             </span>
+                            <ChevronDown className={`w-5 h-5 text-amber-300 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                           </div>
-                        </div>
+                        </button>
 
                         {/* Items in Section */}
-                        <div className="p-3 space-y-2">
+                        {isOpen && (<div className="p-3 space-y-2">
                           {secItems.map((item) => (
                             <div
                               key={item.id}
@@ -783,7 +891,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                               </div>
                             </div>
                           ))}
-                        </div>
+                        </div>)}
                       </div>
                     );
                   })
