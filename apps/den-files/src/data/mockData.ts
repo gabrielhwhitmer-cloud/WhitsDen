@@ -504,6 +504,42 @@ const ALL_MEMAW_RECIPES: MemawRecipe[] = [
     ],
   },
   {
+    id: 'rec-coffee-milk',
+    title: 'Papa Whit’s Coffee Milk',
+    subtitle: 'A sweet coffee syrup kept in a mason jar, stirred into cold milk',
+    prepTime: '10 mins',
+    cookTime: 'About 5 mins (+ chilling)',
+    servings: 12,
+    yieldUnit: 'glasses',
+    yieldText: 'Yield: About 1 1/2 cups of syrup, enough for about 12 glasses',
+    category: 'Porch Refreshments',
+    story:
+      'A jar of coffee syrup lives in the refrigerator door at Papa Whit’s house. A spoonful or two stirred into a cold glass of milk, and he says it is awesome.',
+    handwrittenSecret:
+      '“Weigh the coffee if you can. A kitchen scale makes it come out the same every time.” — Papa Whit',
+    ingredients: [
+      { amount: '24', unit: 'grams', item: 'Nescafé Gold instant espresso granules', note: 'About 4 tablespoons (1/4 cup). Granules vary, so a kitchen scale is the most accurate' },
+      { amount: '1', unit: 'cup', item: 'Water' },
+      { amount: '1', unit: 'cup', item: 'Granulated sugar' },
+      { amount: 'About 2', unit: 'tbsp per glass', item: 'Coffee syrup, for serving', note: 'Stirred into 1 cup (8 ounces) of cold milk, adjusted to taste' },
+      { amount: '1', unit: 'cup per glass', item: 'Cold whole milk', note: 'For serving' },
+    ],
+    instructions: [
+      'Bring the water to a boil in a small saucepan, then take it off the heat.',
+      'Stir in the instant coffee granules until they dissolve, then stir in the sugar until it dissolves completely.',
+      'SAFETY: The water and syrup are scalding hot. Keep children back from the stove.',
+      'Let the syrup cool for about 15 minutes. Pour it into a clean, heat-safe mason jar, since hot liquid can crack a cold jar.',
+      'Screw on the lid and refrigerate until completely cold.',
+      'To serve, stir about 2 tablespoons of syrup into a cup of cold milk, then taste and add more if you like it sweeter or stronger.',
+    ],
+    tips: [
+      'Shake or stir the syrup before using, since it can settle.',
+      'Keep the syrup in the refrigerator and use it within about 2 weeks.',
+      'It contains caffeine, so it is meant for grown-ups. Check with a doctor before giving coffee drinks to children.',
+      'Contains milk when served.',
+    ],
+  },
+  {
     id: 'rec-christmas-cookies',
     season: 'christmas',
     title: 'Memaw’s Christmas Eve Sugar Cookies',
