@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveSection, onOpenAbout })
             © {new Date().getFullYear()} The Den Files (whitsden.com) • A Family Heirloom Gathering Space.
           </div>
           <div className="flex items-center gap-4 text-stone-500">
-            <span>Preserving mountain stories since 1989</span>
+            <span>Preserving mountain stories since 1963</span>
             <a
               href="https://whitsden.com"
               target="_blank"

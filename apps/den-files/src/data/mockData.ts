@@ -25,7 +25,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
     stampIcon: '🏡',
     content: [
       'Welcome to the Den, sweetheart! We are so grateful you made it safely down the mountain road.',
-      'The extra patchwork quilts are folded inside the cedar chest right at the foot of your bed. If the room gets chilly before dawn, pull the star-pattern one up over your shoulders—it was stitched by Aunt Gina in 1989 and holds heat like a woodstove.',
+      'The extra patchwork quilts are folded inside the cedar chest right at the foot of your bed. If the room gets chilly before dawn, pull the star-pattern one up over your shoulders—it was stitched by Aunt Gina in 1963 and holds heat like a woodstove.',
       'Don’t mind the grandfather clock downstairs chiming on the half hour; it’s just keeping watch over the porch. The water in the bathroom takes about thirty seconds to get truly steaming, so let it run while you brush your teeth.',
       'There is fresh cold sweet tea in the glass pitcher in the fridge, and the cookie tin on the second shelf has cinnamon shortbread. Help yourself whenever your belly rumbles.',
     ],
