@@ -43,6 +43,12 @@
     "html[data-season=christmas] .card{position:relative}",
     "html[data-season=christmas] .card::before,html[data-season=christmas] .relative.rounded-3xl.bg-stone-900::before{content:'';position:absolute;top:0;left:0;width:clamp(72px,24%,112px);aspect-ratio:420/452;background:url(/assets/frost-corner.webp) top left/contain no-repeat;pointer-events:none;z-index:1}",
     "html[data-season=christmas] .relative.rounded-3xl.bg-stone-900::before{z-index:0}",
+    /* cabin art behind the inner-page headers and the top of the Den Files (winter + Christmas) */
+    "html[data-season] .kits-hero,html[data-season] .plain-hero{background-image:linear-gradient(180deg,rgba(var(--bgrgb,12,10,9),.5),rgba(var(--bgrgb,12,10,9),.88)),url(/assets/winter-cabin-dusk.webp)!important;background-size:cover!important;background-position:center 55%!important}",
+    "html[data-season][data-theme=night] .kits-hero,html[data-season][data-theme=night] .plain-hero{background-image:linear-gradient(180deg,rgba(12,10,9,.45),rgba(12,10,9,.88)),url(/assets/winter-cabin-night.webp)!important}",
+    "html[data-season] .kits-hero::after{background:none!important}",
+    "html[data-season] .min-h-screen.bg-stone-950{background-image:linear-gradient(180deg,rgba(12,10,9,.5),#0c0a09 560px),url(/assets/winter-cabin-night.webp);background-repeat:no-repeat;background-size:100% 560px,100% 560px;background-position:top center,top center}",
+    "html[data-season] .min-h-screen.bg-stone-950{background-size:100% 560px,cover}",
     "html[data-season=christmas] img.wd-xmas-only{display:block}",
     "html[data-season=christmas] .wd-paper{isolation:isolate}",
     "html[data-season=christmas] .wd-paper::before{content:'';position:absolute;top:0;left:0;width:clamp(72px,22%,120px);aspect-ratio:420/452;background:url(/assets/frost-corner.webp) top left/contain no-repeat;pointer-events:none;z-index:-1;opacity:.9}"
@@ -91,6 +97,7 @@
       var foot = document.querySelector(".site-footer");
       if (scene) scene.parentNode.insertBefore(gw, scene.nextSibling);
       else if (rootEl) rootEl.parentNode.insertBefore(gw, rootEl);
+      else if (document.querySelector(".page-hero")) { var ph = document.querySelector(".page-hero"); ph.parentNode.insertBefore(gw, ph.nextSibling); }
       else if (foot) foot.parentNode.insertBefore(gw, foot);
     }
     /* ---------- Christmas lights: a string all the way around the screen ---------- */
