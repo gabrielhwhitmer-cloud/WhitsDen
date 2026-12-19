@@ -85,8 +85,9 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
       'The first batch of buttermilk biscuits goes into the 450° oven as soon as I hear footsteps on the stairs. Do not rush—come down in your pajamas and slippers whenever you’re ready.',
       'The wild blackberry jam in the mason jar was put up just last Tuesday from the brambles behind the garden shed. Pair it with the whipped wildflower honey butter on the butter dish.',
       'Papaw is already on the porch reading the county gazette. Grab a mug and go sit with him while the morning mist burns off the ridge.',
+      'We leave for church at ten, so eat up and get dressed in your Sunday best.',
     ],
-    postscript: 'P.S. Save room for lunch—the pot roast goes into the oven right after breakfast, and the carrots join it later.',
+    postscript: 'P.S. Save room for supper after church. The pot roast goes into the oven as soon as we’re home, and the carrots join it later.',
   },
   {
     id: 'let-papaw-shop',
