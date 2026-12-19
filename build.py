@@ -339,6 +339,7 @@ def build():
     <h1>{esc(p["title"])}</h1>
     {ORNAMENT}
   </header>
+  <img class="poem-art" src="/assets/poems/{p['slug']}.svg" width="1200" height="520" alt="Illustration for the poem {esc(p['title'])}">
   {render_poem(p)}
   {ORNAMENT}
   {prevnext(poems, i, "/denfire/", "poems")}
@@ -509,6 +510,7 @@ def build():
 
 def poem_card(p):
     return f"""<a class="card poem-card" href="/denfire/{p['slug']}/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/{p['slug']}.svg')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
   <div class="card-body"><h3>{esc(p['title'])}</h3><p class="first-line">{esc(p['teaser'])}</p><span class="more">Read →</span></div>
 </a>"""
 
