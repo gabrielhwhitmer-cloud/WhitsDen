@@ -1,3 +1,4 @@
+import { copyText } from '../utils/export';
 import React, { useState } from 'react';
 import { WelcomeLetter } from '../types';
 import { 
@@ -20,7 +21,7 @@ export const WelcomeLettersView: React.FC<WelcomeLettersViewProps> = ({
   const [selectedLetter, setSelectedLetter] = useState<WelcomeLetter>(letters[0]);
   const [copiedNote, setCopiedNote] = useState(false);
 
-  const handleCopyLetter = (letter: WelcomeLetter) => {
+  const handleCopyLetter = async (letter: WelcomeLetter) => {
     const text = `💌 ${letter.title.toUpperCase()}\n` +
       `By: ${letter.author} • Location: ${letter.setting}\n` +
       `Note on Envelope: "${letter.envelopeNote}"\n\n` +
@@ -28,7 +29,7 @@ export const WelcomeLettersView: React.FC<WelcomeLettersViewProps> = ({
       (letter.postscript ? `\n\n${letter.postscript}` : '') +
       `\n\nCurated with love at whitsden.com`;
 
-    navigator.clipboard.writeText(text);
+    if (!(await copyText(text))) return;
     setCopiedNote(true);
     setTimeout(() => setCopiedNote(false), 2500);
   };

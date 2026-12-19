@@ -151,3 +151,11 @@ html[data-theme="day"] .wd-light button[aria-pressed="true"]{border-color:#a8531
   .sitebar-nav.open{display:flex}
   .sitebar-nav a{padding:1rem .4rem;border-bottom:1px solid rgba(58,45,34,.6);border-radius:0;font-size:.9rem}
 }
+
+/* Print just the exported packing list, including items from collapsed sections. */
+.wd-print-sheet { display: none; }
+@media print {
+  body.wd-print-only > :not(.wd-print-sheet) { display: none !important; }
+  body.wd-print-only { background: white !important; color: black !important; }
+  .wd-print-sheet { display: block; color: black; font: 11pt/1.5 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+}

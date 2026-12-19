@@ -1244,7 +1244,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     carrierType: 'Waxed Canvas Weekend Duffle',
     story:
       'This is the classic family bag packed when heading down the mountain to Memaw & Papaw’s house. It focuses on warmth, screen-free road trip games, cozy slippers for hardwood floors, and keeping family memories alive.',
-    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/photos/1544816155-12df9643f363.webp',
     badge: '🏡 Family Classic',
     items: [
       {
@@ -1308,7 +1308,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     carrierType: 'Mini Cotton Drawstring Backpack',
     story:
       'Created so little ones have their own special pack to carry into Memaw’s house. Contains gentle bedtime reading light, non-slip fox paw socks, a treat tin for acorns and river stones, and beeswax crayons for fridge drawings.',
-    image: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/photos/1502086223501-7ea6ecd79368.webp',
     badge: '🦊 Little Paws',
     items: [
       {
@@ -1372,7 +1372,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     carrierType: 'Heavy Waxed Duck Canvas Roll',
     story:
       'Passed down from Papaw’s bench in the backyard shed. Used for whittling little pine birds, repairing wooden screen door latches, and teaching the Whits Kits how to respect sharp edges and good wood grain.',
-    image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/photos/1504148455328-c376907d081c.webp',
     badge: '🪵 Workshop Heirloom',
     items: [
       {
@@ -1435,7 +1435,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     carrierType: 'Heritage Cotton Canvas Knapsack',
     story:
       'For the afternoon drives Papaw takes after church through the North Georgia High Country. No GPS needed—just a paper county map, a steel thermos of sweet tea, two enamel mugs, and binoculars for spotting hawks over the mountain valley.',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+    image: '/assets/photos/1464822759023-fed622ff2c3b.webp',
     badge: '🌄 Mountain Explorer',
     items: [
       {
@@ -3226,7 +3226,7 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     location: 'Memaw’s Front Porch, North Georgia',
     caption: 'Fireflies started blinking across the clover yard right as Uncle C picked up the acoustic guitar.',
     tags: ['Porch', 'Acoustic', 'Fireflies', 'Family'],
-    imageUrl: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/assets/photos/1511632765486-a01980e01a18.webp',
     favoriteMoments: [
       'Eating warm blackberry cobbler right on the porch steps',
       'Catching fireflies in old mason jars with punctured tin lids',
@@ -3240,7 +3240,7 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     location: 'The Den Files Workshop',
     caption: 'Measuring twice and cutting once. Used reclaimed cedar planks from the old barn fence.',
     tags: ['Workshop', 'Makers', 'Woodworking'],
-    imageUrl: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/assets/photos/1504148455328-c376907d081c.webp',
     favoriteMoments: [
       'Teaching hand-saw technique to little hands, with a grown-up’s hands right alongside',
       'The smell of fresh cedar sawdust in the morning breeze',
@@ -3254,7 +3254,7 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     location: 'North Georgia High Country Overlook',
     caption: 'Stopped at every single scenic overlook to test the field compass and pour a cup from the thermos of sweet tea.',
     tags: ['RoadTrip', 'Mountains', 'SweetTea', 'Foliage'],
-    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+    imageUrl: '/assets/photos/1464822759023-fed622ff2c3b.webp',
     favoriteMoments: [
       'Warm cinnamon sugar pecans shared from the mason jar',
       'Spotting a red-tailed hawk soaring over the valley',

@@ -4,7 +4,8 @@
  */
 
 import SiteBar from './components/SiteBar';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { downloadText } from './utils/export';
 import { 
   NavSection, 
   TraditionBag, 
@@ -36,21 +37,78 @@ import { GuestbookView } from './components/GuestbookView';
 import { AboutContactModal } from './components/AboutContactModal';
 import { Footer } from './components/Footer';
 
+const NAV_SECTIONS = ['home', 'memaws', 'letters', 'kitchen', 'traditions', 'custom-list', 'journal', 'ledger', 'kits', 'kit-builder'] as const;
+function sectionFromHash(): NavSection {
+  const section = window.location.hash.slice(1);
+  return NAV_SECTIONS.includes(section as typeof NAV_SECTIONS[number]) ? section as NavSection : 'home';
+}
+
 export default function App() {
-  const [activeSection, setActiveSection] = useState<NavSection>('home');
+  const [activeSection, setSection] = useState<NavSection>(sectionFromHash);
+  function setActiveSection(section: NavSection) {
+    if (section === 'home') window.location.hash = 'home';
+    else window.location.hash = section;
+    setSection(section);
+  }
+  useEffect(() => {
+    const onHashChange = () => setSection(sectionFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const readFailures = useRef(new Set<string>());
+  const [storageIssues, setStorageIssues] = useState<string[]>([]);
+  function readArray(key: string): unknown[] | null {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return null;
+      const data = JSON.parse(raw);
+      if (!Array.isArray(data) || !data.every(item => item && typeof item === 'object' && typeof item.id === 'string')) {
+        throw new Error('Expected an array of records');
+      }
+      if (key === 'whitsden_custom_lists' && !data.every(list =>
+        Array.isArray(list.items) && typeof list.title === 'string' && typeof list.plannerName === 'string' &&
+        typeof list.introNote === 'string' && typeof list.createdAt === 'string' &&
+        ['day', 'overnight', 'weekend'].includes(list.tripLength) &&
+        ['ruled', 'parchment', 'yellow-pad'].includes(list.paperStyle))) {
+        throw new Error('Invalid notebook data');
+      }
+      return data;
+    } catch {
+      readFailures.current.add(key);
+      return null;
+    }
+  }
+  function persist(key: string, data: unknown): boolean {
+    let success = false;
+    try {
+      // Never overwrite unreadable existing data with fallback defaults.
+      if (readFailures.current.has(key)) throw new Error('Existing data could not be read');
+      localStorage.setItem(key, JSON.stringify(data));
+      success = true;
+    } catch { /* show the warning below */ }
+    setStorageIssues(previous => {
+      const present = previous.includes(key);
+      if (success && present) return previous.filter(item => item !== key);
+      if (!success && !present) return [...previous, key];
+      return previous;
+    });
+    return success;
+  }
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [selectedBag, setSelectedBag] = useState<TraditionBag | null>(null);
 
   // Welcome Letters State
   const [welcomeLetters, setWelcomeLetters] = useState<WelcomeLetter[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_welcome_letters');
+      const saved = readArray('whitsden_welcome_letters');
       if (!saved) return WELCOME_LETTERS;
       // Built-in letters always come fresh from the site, so edits and seasonal letters reach returning visitors.
       // Only letters a visitor wrote themselves are kept from their saved copy.
-      const mine = (JSON.parse(saved) as WelcomeLetter[]).filter((l) => !BUILT_IN_LETTER_IDS.includes(l.id));
+      const mine = (saved as WelcomeLetter[]).filter((l) => !BUILT_IN_LETTER_IDS.includes(l.id));
       return [...mine, ...WELCOME_LETTERS];
     } catch {
+      readFailures.current.add('whitsden_welcome_letters');
       return WELCOME_LETTERS;
     }
   });
@@ -58,8 +116,8 @@ export default function App() {
   // Saved Custom Packing Lists
   const [customLists, setCustomLists] = useState<CustomPackingList[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_custom_lists');
-      return saved ? JSON.parse(saved) : [];
+      const saved = readArray('whitsden_custom_lists');
+      return saved ? saved as CustomPackingList[] : [];
     } catch {
       return [];
     }
@@ -68,15 +126,16 @@ export default function App() {
   // Packing Items State
   const [packingItems, setPackingItems] = useState<PackingItem[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_packing_items_v5');
+      const saved = readArray('whitsden_packing_items_v5');
       if (saved) {
-        const old = JSON.parse(saved) as PackingItem[];
+        const old = saved as PackingItem[];
         const packedIds = new Set(old.filter((i) => i.packed).map((i) => i.id));
         const mine = old.filter((i) => i.isCustom);
         return [...INITIAL_PACKING_ITEMS.map((i) => ({ ...i, packed: packedIds.has(i.id) })), ...mine];
       }
       return INITIAL_PACKING_ITEMS;
     } catch {
+      readFailures.current.add('whitsden_packing_items_v5');
       return INITIAL_PACKING_ITEMS;
     }
   });
@@ -84,8 +143,8 @@ export default function App() {
   // Memories State
   const [memories, setMemories] = useState<ScrapbookMemory[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_memories');
-      return saved ? JSON.parse(saved) : SCRAPBOOK_MEMORIES;
+      const saved = readArray('whitsden_memories');
+      return saved ? saved as ScrapbookMemory[] : SCRAPBOOK_MEMORIES;
     } catch {
       return SCRAPBOOK_MEMORIES;
     }
@@ -94,56 +153,34 @@ export default function App() {
   // Guestbook Entries State
   const [guestEntries, setGuestEntries] = useState<GuestbookEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_guestbook_v2');
-      return saved ? JSON.parse(saved) : INITIAL_GUESTBOOK_ENTRIES;
+      const saved = readArray('whitsden_guestbook_v2');
+      return saved ? saved as GuestbookEntry[] : INITIAL_GUESTBOOK_ENTRIES;
     } catch {
       return INITIAL_GUESTBOOK_ENTRIES;
     }
   });
 
-  // LocalStorage sync effects
-  useEffect(() => {
-    try {
-      localStorage.setItem('whitsden_welcome_letters', JSON.stringify(welcomeLetters));
-    } catch {}
-  }, [welcomeLetters]);
+  // Keep local data in memory if a write fails, and expose a backup action.
+  useEffect(() => { persist('whitsden_welcome_letters', welcomeLetters); }, [welcomeLetters]);
+  useEffect(() => { persist('whitsden_custom_lists', customLists); }, [customLists]);
+  useEffect(() => { persist('whitsden_packing_items_v5', packingItems); }, [packingItems]);
+  useEffect(() => { persist('whitsden_memories', memories); }, [memories]);
+  useEffect(() => { persist('whitsden_guestbook_v2', guestEntries); }, [guestEntries]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem('whitsden_custom_lists', JSON.stringify(customLists));
-    } catch {}
-  }, [customLists]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('whitsden_packing_items_v5', JSON.stringify(packingItems));
-    } catch {}
-  }, [packingItems]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('whitsden_memories', JSON.stringify(memories));
-    } catch {}
-  }, [memories]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('whitsden_guestbook_v2', JSON.stringify(guestEntries));
-    } catch {}
-  }, [guestEntries]);
+  const backupData = () => downloadText('WhitsDen-local-backup.json',
+    JSON.stringify({ welcomeLetters, customLists, packingItems, memories, guestEntries }, null, 2), 'application/json');
 
   // Handlers
   const handleAddCustomLetter = (newLetter: WelcomeLetter) => {
     setWelcomeLetters([newLetter, ...welcomeLetters]);
   };
 
-  const handleSaveCustomList = (newList: CustomPackingList) => {
-    setCustomLists((previous) => {
-      const exists = previous.some((list) => list.id === newList.id);
-      return exists
-        ? previous.map((list) => list.id === newList.id ? newList : list)
-        : [newList, ...previous];
-    });
+  const handleSaveCustomList = (newList: CustomPackingList): boolean => {
+    const next = customLists.some(list => list.id === newList.id)
+      ? customLists.map(list => list.id === newList.id ? newList : list)
+      : [newList, ...customLists];
+    setCustomLists(next);
+    return persist('whitsden_custom_lists', next);
   };
 
   const handleTogglePackingItem = (id: string) => {
@@ -218,6 +255,13 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+        {storageIssues.length > 0 && (
+          <aside role="alert" className="mb-6 rounded-2xl border border-amber-500/50 bg-stone-900 p-4 text-sm text-amber-200">
+            <strong>Local storage could not be read or saved.</strong> Some changes may be available only in this tab.
+            Unreadable existing data has been left untouched.
+            <button type="button" onClick={backupData} className="ml-2 underline font-bold">Download current data backup</button>
+          </aside>
+        )}
         {activeSection === 'home' && (
           <HeroHome
             setActiveSection={setActiveSection}

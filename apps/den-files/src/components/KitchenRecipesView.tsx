@@ -1,3 +1,4 @@
+import { copyText } from '../utils/export';
 import React, { useState } from 'react';
 import { MemawRecipe } from '../types';
 import { 
@@ -35,7 +36,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
     return r.category === activeCategory;
   });
 
-  const handleCopyRecipe = (recipe: MemawRecipe) => {
+  const handleCopyRecipe = async (recipe: MemawRecipe) => {
     const text = `MEMAW'S KITCHEN HEIRLOOM RECIPE: ${recipe.title.toUpperCase()}\n` +
       `Category: ${recipe.category} • Prep: ${recipe.prepTime} • Cook: ${recipe.cookTime} • ${recipe.yieldText || `Serves: ${recipe.servings}`}\n\n` +
       `THE STORY:\n${recipe.story}\n\n` +
@@ -48,7 +49,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
       recipe.tips.map((t) => `• ${t}`).join('\n') +
       `\n\nPassed down with love at whitsden.com`;
 
-    navigator.clipboard.writeText(text);
+    if (!(await copyText(text))) return;
     setCopiedRecipe(true);
     setTimeout(() => setCopiedRecipe(false), 2500);
   };
