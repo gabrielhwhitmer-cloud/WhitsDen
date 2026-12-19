@@ -501,6 +501,7 @@ def build():
     sm = "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("build-info.txt", "Whit’s Den build marker: auto-update test 2026-12-18\n")
 
     red = ["# Old Google Sites addresses -> new pages",
            "/home /  301",
