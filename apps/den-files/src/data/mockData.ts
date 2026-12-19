@@ -543,6 +543,7 @@ const ALL_MEMAW_RECIPES: MemawRecipe[] = [
       'Pour into glasses and sprinkle with a little nutmeg.',
     ],
     tips: [
+      'Extra careful? Use pasteurized eggs, which the grocery store sells in the egg section. They add a layer of safety, but still cook the eggnog to 160°F as written.',
       'It thickens more as it chills. If it gets too thick, whisk in a splash of cold milk.',
       'Keep it refrigerated and drink it within 3 days. Throw it out if it smells sour.',
       'Contains eggs and milk. Let hot custard cool before serving to children, since a hot mug can burn.',
