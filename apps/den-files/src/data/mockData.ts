@@ -1019,7 +1019,7 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     title: 'The Mountain Lookout Road Trip Drive',
     date: 'Autumn 2024',
     location: 'North Georgia High Country Overlook',
-    caption: 'Stopped at every single scenic overlook to test out the field compass and thermos of sweet tea.',
+    caption: 'Stopped at every single scenic overlook to test the field compass and pour a cup from the thermos of sweet tea.',
     tags: ['RoadTrip', 'Mountains', 'SweetTea', 'Foliage'],
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
     favoriteMoments: [
