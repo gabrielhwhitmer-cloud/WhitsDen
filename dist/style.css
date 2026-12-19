@@ -18,6 +18,7 @@
   --poem:"Cormorant Garamond",Georgia,serif;
   --body:"EB Garamond",Georgia,"Times New Roman",serif;
   --wrap:1120px; --read:40rem;
+  --ink:#f4ead4; --poemink:#f1e7d0; --bgrgb:12,10,9; --hover:#ffb15f; --shadow:rgba(0,0,0,.5); --tshadow:#000;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -25,8 +26,8 @@ body{margin:0;background:var(--bg);color:var(--parch);font:400 1.2rem/1.7 var(--
   background-image:radial-gradient(1200px 520px at 50% -140px,rgba(229,144,63,.13),transparent 70%)}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--ember);text-decoration-thickness:1px;text-underline-offset:.2em}
-a:hover{color:#ffb15f}
-h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2;margin:0;letter-spacing:.02em;color:#f4ead4}
+a:hover{color:var(--hover)}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.2;margin:0;letter-spacing:.02em;color:var(--ink)}
 p{margin:0 0 1.1em}
 .wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
 .skip{position:absolute;left:-999px;top:0;background:var(--ember);color:#1a0f05;padding:.6rem 1rem;z-index:100}
@@ -36,7 +37,7 @@ p{margin:0 0 1.1em}
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(12,10,9,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,164,92,.18)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
-.brand{display:flex;align-items:center;gap:.7rem;color:#f4ead4;text-decoration:none}
+.brand{display:flex;align-items:center;gap:.7rem;color:var(--ink);text-decoration:none}
 .brand img{height:42px;width:auto}
 .brand span{font:600 1.15rem/1 var(--head);letter-spacing:.06em}
 .nav{display:flex;flex-wrap:wrap;gap:.2rem .3rem;justify-content:flex-end}
@@ -57,9 +58,9 @@ p{margin:0 0 1.1em}
 /* hero */
 .hero{position:relative;overflow:hidden;text-align:center;padding:clamp(3rem,9vw,6.5rem) 0 clamp(3rem,8vw,5.5rem);isolation:isolate}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 40%;z-index:-2;filter:saturate(1.05)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(12,10,9,.35),rgba(12,10,9,.9) 75%),linear-gradient(180deg,rgba(12,10,9,.35),var(--bg) 98%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(var(--bgrgb),.35),rgba(var(--bgrgb),.9) 75%),linear-gradient(180deg,rgba(var(--bgrgb),.35),var(--bg) 98%)}
 .hero-logo{width:clamp(150px,34vw,260px);height:auto;margin:0 auto 1rem;filter:drop-shadow(0 0 28px rgba(229,144,63,.35))}
-.hero h1{font-size:clamp(2.3rem,8vw,4.4rem);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 24px #000}
+.hero h1{font-size:clamp(2.3rem,8vw,4.4rem);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 24px var(--tshadow)}
 .hero-tag{font:500 clamp(1rem,2.6vw,1.35rem)/1.4 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:.9rem 0 0}
 .hero-tag i{font-style:normal;color:var(--ember);margin:0 .35em}
 .hero-sub{max-width:34rem;margin:1.2rem auto 1.8rem;color:var(--parch2);font-size:1.25rem}
@@ -81,7 +82,7 @@ p{margin:0 0 1.1em}
 .cards.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .cards.one{grid-template-columns:1fr;max-width:52rem;margin-inline:auto}
 .card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--parch);transition:transform .2s,border-color .2s,box-shadow .2s}
-a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(229,144,63,.15);color:var(--parch)}
+a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-shadow:0 16px 40px var(--shadow),0 0 0 1px rgba(229,144,63,.15);color:var(--parch)}
 .card-img{aspect-ratio:16/8;background-size:cover;background-position:center;border-bottom:1px solid var(--line)}
 .kits-img{background-position:center 30%}
 .card-body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;flex:1}
@@ -110,7 +111,7 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-sh
 .denfire-hero img{width:100%;max-height:430px;object-fit:cover;object-position:center}
 .kits-hero,.plain-hero{padding:clamp(3rem,8vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);background:radial-gradient(800px 320px at 50% 0,rgba(229,144,63,.16),transparent 70%),var(--bg2);border-bottom:1px solid var(--line)}
 .kits-hero{position:relative;isolation:isolate;background-size:cover;background-position:center 60%}
-.kits-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,9,.55),rgba(12,10,9,.92))}
+.kits-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--bgrgb),.55),rgba(var(--bgrgb),.92))}
 .page-hero h1{font-size:clamp(2.2rem,7vw,3.6rem)}
 .page-hero.short{padding:3rem 0 1.8rem}
 .page-hero.short h1{font-size:clamp(1.9rem,6vw,2.8rem)}
@@ -127,7 +128,7 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-sh
 .ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.6),transparent)}
 .flame{width:18px;height:24px;filter:drop-shadow(0 0 8px rgba(229,144,63,.7));animation:flick 3.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.06,1.1) rotate(-2deg)}60%{transform:scale(.97,1.03) rotate(2deg)}}
-.poem{font-family:var(--poem);font-weight:500;font-size:clamp(1.3rem,3.6vw,1.55rem);line-height:1.6;text-align:center;color:#f1e7d0}
+.poem{font-family:var(--poem);font-weight:500;font-size:clamp(1.3rem,3.6vw,1.55rem);line-height:1.6;text-align:center;color:var(--poemink)}
 .poem .stanza{margin:0 0 1.7em}
 .prose-poem{text-align:left;font-size:clamp(1.25rem,3.4vw,1.45rem)}
 .prose-poem p{margin:0 0 1.4em}
@@ -177,6 +178,27 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-sh
 .legal{border-top:1px solid var(--line);padding:1.4rem 0 2.4rem;color:var(--muted);font-size:.92rem;line-height:1.55}
 .legal p{margin:0 0 .5em}
 @media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* time-of-day themes: dark by default; the script in <head> sets data-theme to day, dusk or night.
+   The header, branch section and footer stay dark in every theme. */
+.site-header,.site-footer,.branch{--bg:#0c0a09;--bg2:#13100d;--panel:#1a1511;--panel2:#211a14;--line:#3a2d22;--parch:#eadfc8;--parch2:#d8c9ad;--muted:#a89b86;--ember:#e5903f;--gold:#c9a45c;--ink:#f4ead4;--hover:#ffb15f}
+.site-footer{--bg2:#100c09}
+.site-footer,.branch{color:var(--parch)}
+html[data-theme="dusk"]{--bg:#1a110b;--bg2:#120b07;--panel:#241710;--panel2:#2a1b13;--line:#4a3622;--parch:#f1e4c9;--parch2:#cfbf9f;--muted:#b9a584;--ember:#f0a04b;--gold:#e0b968;--ink:#fbefd6;--poemink:#f5e9d0;--bgrgb:26,17,11}
+html[data-theme="dusk"] body{background-image:radial-gradient(#2a1c12 1px,transparent 1px),radial-gradient(1200px 520px at 50% -140px,rgba(240,160,75,.38),transparent 70%);background-size:22px 22px,auto}
+html[data-theme="day"]{--bg:#f4ecdb;--bg2:#ebdfc4;--panel:#fbf6ea;--panel2:#fffaf0;--line:#d9c9a8;--parch:#2a1d12;--parch2:#3f2f1f;--muted:#5c4a36;--ember:#a8531b;--ember2:#b4531c;--gold:#7a5a12;--ink:#2a1d12;--poemink:#2a1d12;--bgrgb:244,236,219;--hover:#6e2f0b;--shadow:rgba(60,40,20,.22);--tshadow:rgba(255,248,232,.8)}
+html[data-theme="day"] body{background-image:radial-gradient(1200px 520px at 50% -140px,rgba(229,144,63,.18),transparent 70%)}
+html[data-theme="day"] .hero-logo{background:#1a110b;border-radius:50%;padding:7%;filter:none;box-shadow:0 10px 30px rgba(60,40,20,.3)}
+html[data-theme="day"] .btn.ghost{border-color:rgba(42,29,18,.45)}
+html[data-theme="day"] .btn{color:#fff7e8;background:linear-gradient(180deg,#b9611f,#8f3f12)}
+html[data-theme="day"] .btn:hover{color:#fff7e8}
+html[data-theme="day"] .branch-img{box-shadow:0 20px 60px rgba(0,0,0,.45)}
+/* light picker (footer) */
+.theme-pick{display:none;margin-top:1rem;font:600 .72rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.js .theme-pick{display:block}
+.theme-pick b{font-weight:600;margin-right:.5rem}
+.theme-pick button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid var(--line);color:var(--parch2);border-radius:999px;padding:.6rem .8rem;margin:.2rem .15rem 0 0;cursor:pointer}
+.theme-pick button[aria-pressed="true"]{border-color:var(--ember);color:var(--ember)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-header,.site-footer,.prevnext,.nav-toggle{display:none}body{background:#fff;color:#000}.poem,.prose{color:#000}}
