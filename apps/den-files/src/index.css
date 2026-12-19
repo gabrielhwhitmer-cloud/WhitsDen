@@ -1,16 +1,24 @@
 @import "tailwindcss";
+@font-face{font-family:"Cinzel";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/cinzel-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cinzel";font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/cinzel-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/eb-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(/fonts/eb-garamond-latin-400-italic.woff2) format("woff2")}
 
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1.08rem;
   }
 
   h1, h2, h3, .font-serif-heading {
-    font-family: 'Fraunces Variable', Georgia, serif;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: .02em;
   }
 
   .font-mono-code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: .08em;
   }
 
   .font-handwriting {
@@ -121,7 +129,17 @@ html[data-theme] .text-amber-900\/80{color:#5a2e0a}
 html[data-theme] .bg-amber-500.text-stone-950,html[data-theme] .bg-amber-400.text-stone-950,html[data-theme] .bg-amber-600.text-stone-950{color:#1a110b}
 
 /* theme picker */
-.wd-light{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font:600 .7rem/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.wd-light{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font:600 .7rem/1 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase}
 .wd-light button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid currentColor;opacity:.7;color:inherit;border-radius:999px;padding:.55rem .8rem;cursor:pointer}
 .wd-light button[aria-pressed="true"]{opacity:1;border-color:#e5903f;color:#e5903f}
 html[data-theme="day"] .wd-light button[aria-pressed="true"]{border-color:#a8531b;color:#a8531b}
+
+.sitebar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 1rem;background:#0c0a09;border-bottom:1px solid #3a2a1d;font-family:'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.sitebar a{color:#f1e4c9;text-decoration:none}
+.sitebar a:hover{color:#e5903f}
+.sitebar-brand{display:flex;align-items:center;gap:.6rem;font-weight:600}
+.sitebar-brand span{font-size:.85rem}
+.sitebar-links{display:flex;gap:1rem}
+@media(max-width:520px){.sitebar-links a:not(:last-child){display:none}}
+
+@theme { --font-sans: 'EB Garamond', Georgia, serif; }

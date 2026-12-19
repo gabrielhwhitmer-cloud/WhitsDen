@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import SiteBar from './components/SiteBar';
 import React, { useState, useEffect } from 'react';
 import { 
   NavSection, 
@@ -189,6 +190,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-stone-950 text-stone-100 font-sans selection:bg-amber-800 selection:text-white">
       {/* Top Navigation Bar */}
+      <SiteBar />
       <Header
         activeSection={activeSection}
         setActiveSection={(sec) => {
