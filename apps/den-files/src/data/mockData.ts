@@ -86,7 +86,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
       'The wild blackberry jam in the mason jar was put up just last Tuesday from the brambles behind the garden shed. Pair it with the whipped wildflower honey butter on the butter dish.',
       'Papaw is already on the porch reading the county gazette. Grab a mug and go sit with him while the morning mist burns off the ridge.',
     ],
-    postscript: 'P.S. Save room for lunch—the pot roast goes into the oven with the carrots right after breakfast.',
+    postscript: 'P.S. Save room for lunch—the pot roast goes into the oven right after breakfast, and the carrots join it later.',
   },
   {
     id: 'let-papaw-shop',
