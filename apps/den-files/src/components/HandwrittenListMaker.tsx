@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CustomPackingList } from '../types';
 import { 
   PenTool, 
@@ -41,6 +41,33 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
   const [newItemCategory, setNewItemCategory] = useState('General');
   const [newItemNote, setNewItemNote] = useState('');
   const [copiedList, setCopiedList] = useState(false);
+  const [selectedListId, setSelectedListId] = useState('');
+  const [openedList, setOpenedList] = useState<Pick<CustomPackingList, 'id' | 'createdAt'> | null>(null);
+
+  const draft = { title: listTitle, plannerName, tripLength, paperStyle, introNote, items };
+  const baseline = useRef(JSON.stringify(draft));
+
+  const handleOpenList = () => {
+    const list = savedLists.find((entry) => entry.id === selectedListId);
+    if (!list) return;
+    if (JSON.stringify(draft) !== baseline.current &&
+        !window.confirm('Open this saved list and discard unsaved changes to the current notebook?')) return;
+
+    setListTitle(list.title);
+    setPlannerName(list.plannerName);
+    setTripLength(list.tripLength);
+    setPaperStyle(list.paperStyle);
+    setIntroNote(list.introNote);
+    setItems(list.items.map((item) => ({ ...item })));
+    setNewItemText('');
+    setNewItemNote('');
+    setNewItemCategory('General');
+    setOpenedList({ id: list.id, createdAt: list.createdAt });
+    baseline.current = JSON.stringify({
+      title: list.title, plannerName: list.plannerName, tripLength: list.tripLength,
+      paperStyle: list.paperStyle, introNote: list.introNote, items: list.items,
+    });
+  };
 
   const handleAddItem = (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,19 +96,28 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
     setItems(items.filter((it) => it.id !== id));
   };
 
-  const handleSaveCurrentList = () => {
+  const handleSaveCurrentList = (asNew = false) => {
     const list: CustomPackingList = {
-      id: `list-${Date.now()}`,
+      id: !asNew && openedList ? openedList.id : `list-${crypto.randomUUID()}`,
       title: listTitle.trim() || 'My Family Packing List',
       plannerName: plannerName.trim() || 'Whit Family',
       tripLength,
       paperStyle,
       introNote: introNote.trim(),
       items,
-      createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      createdAt: !asNew && openedList ? openedList.createdAt : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     };
 
     onSaveList(list);
+    setListTitle(list.title);
+    setPlannerName(list.plannerName);
+    setIntroNote(list.introNote);
+    setOpenedList({ id: list.id, createdAt: list.createdAt });
+    setSelectedListId(list.id);
+    baseline.current = JSON.stringify({
+      title: list.title, plannerName: list.plannerName, tripLength: list.tripLength,
+      paperStyle: list.paperStyle, introNote: list.introNote, items: list.items,
+    });
     alert('List saved to your family archives!');
   };
 
@@ -125,6 +161,32 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
           </p>
         </div>
       </div>
+
+      {/* Saved notebooks */}
+      <section aria-label="Saved notebooks" className="bg-stone-900/80 rounded-3xl p-6 border border-stone-800 space-y-3 shadow-lg">
+        <h2 className="font-serif-heading text-xl font-bold text-stone-100">Saved Lists</h2>
+        {savedLists.length === 0 ? (
+          <p className="text-sm text-stone-400">Save a notebook to reopen it here later on this device.</p>
+        ) : (
+          <div className="flex flex-wrap items-end gap-2">
+            <div className="flex-1 min-w-0">
+              <label htmlFor="saved-notebook" className="block text-xs font-mono-code text-stone-400 mb-1">Choose a saved list</label>
+              <select id="saved-notebook" value={selectedListId} onChange={(e) => setSelectedListId(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 text-sm">
+                <option value="">Select a notebook</option>
+                {savedLists.map((list) => (
+                  <option key={list.id} value={list.id}>{list.title} — {list.createdAt}</option>
+                ))}
+              </select>
+            </div>
+            <button type="button" onClick={handleOpenList} disabled={!selectedListId}
+              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+              Open List
+            </button>
+          </div>
+        )}
+        {openedList && <p className="text-xs text-stone-400">Editing a saved notebook. Save Changes updates it; Save as New keeps a separate copy.</p>}
+      </section>
 
       {/* Main Grid: Controls vs Paper Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -280,11 +342,11 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
 
         {/* Right Column: Real-Time Handwritten Paper Preview */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-mono-code text-stone-400">
               Checklist Readiness: <strong className="text-amber-300">{checkedCount}/{totalCount} Packed</strong>
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleExportText}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-850 hover:bg-stone-800 text-stone-300 text-xs font-medium border border-stone-700 transition-colors"
@@ -300,11 +362,17 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                 <span>Print</span>
               </button>
               <button
-                onClick={handleSaveCurrentList}
+                onClick={() => handleSaveCurrentList()}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs transition-colors"
               >
-                <span>Save to Den</span>
+                <span>{openedList ? 'Save Changes' : 'Save to Den'}</span>
               </button>
+              {openedList && (
+                <button type="button" onClick={() => handleSaveCurrentList(true)}
+                  className="px-3 py-1.5 rounded-lg bg-stone-850 hover:bg-stone-800 text-stone-300 text-xs font-medium border border-stone-700 transition-colors">
+                  Save as New
+                </button>
+              )}
             </div>
           </div>
 

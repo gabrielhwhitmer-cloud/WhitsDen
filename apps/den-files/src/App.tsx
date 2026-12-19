@@ -138,7 +138,12 @@ export default function App() {
   };
 
   const handleSaveCustomList = (newList: CustomPackingList) => {
-    setCustomLists([newList, ...customLists]);
+    setCustomLists((previous) => {
+      const exists = previous.some((list) => list.id === newList.id);
+      return exists
+        ? previous.map((list) => list.id === newList.id ? newList : list)
+        : [newList, ...previous];
+    });
   };
 
   const handleTogglePackingItem = (id: string) => {
@@ -180,7 +185,7 @@ export default function App() {
   };
 
   const handleResetPackingList = () => {
-    setPackingItems(INITIAL_PACKING_ITEMS.map((item) => ({ ...item, packed: false })));
+    setPackingItems((previous) => previous.map((item) => ({ ...item, packed: false })));
   };
 
   const handleAddMemory = (memory: ScrapbookMemory) => {
