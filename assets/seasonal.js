@@ -1,5 +1,5 @@
 /* Whit's Den seasonal touches.
-   Christmas (lights + Christmas content): December only.
+   Christmas (lights around the screen + Christmas content): December only.
    Winter (falling snow): December through February.
    Preview any time with ?season=christmas, ?season=winter or ?season=off */
 (function () {
@@ -24,12 +24,7 @@
   try { snowOff = localStorage.getItem("wd-snow") === "off"; } catch (e) {}
 
   var css = [
-    ".wd-lights{position:fixed;top:0;left:0;right:0;height:22px;z-index:2147483000;pointer-events:none;overflow:hidden}",
-    ".wd-lights svg{display:block;width:100%;height:22px}",
-    ".wd-bulb{animation:wd-twinkle 2.4s ease-in-out infinite}",
-    ".wd-bulb.b2{animation-delay:.6s}.wd-bulb.b3{animation-delay:1.2s}.wd-bulb.b4{animation-delay:1.8s}",
-    "@keyframes wd-twinkle{0%,100%{opacity:1}50%{opacity:.45}}",
-    "@media (prefers-reduced-motion:reduce){.wd-bulb{animation:none}}",
+    ".wd-lights{position:fixed;top:0;left:0;z-index:2147483000;pointer-events:none}",
     ".wd-snow{position:fixed;inset:0;width:100%;height:100%;z-index:2147482000;pointer-events:none}",
     ".wd-snowbtn{position:fixed;left:12px;bottom:12px;z-index:2147483001;width:40px;height:40px;border-radius:50%;",
     "border:1px solid rgba(160,185,215,.6);background:rgba(15,25,45,.72);color:#e8f1fb;font-size:19px;line-height:1;",
@@ -47,31 +42,90 @@
   }
 
   ready(function () {
-    /* ---------- Christmas lights ---------- */
+    /* ---------- Christmas lights: a string all the way around the screen ---------- */
     if (season === "christmas") {
-      var colors = ["#ff4d4d", "#ffc233", "#4dd16b", "#4da3ff", "#ff8a3d"];
-      var w = 1200, step = 40, bulbs = "", i, x, y, c;
-      var wire = "M0,3";
-      for (i = 0; i <= w / step; i++) {
-        x = i * step;
-        y = 3 + (i % 2 === 0 ? 0 : 4);
-        wire += " Q" + (x - step / 2) + "," + (y + 5) + " " + x + "," + y;
+      var lc = document.createElement("canvas");
+      lc.className = "wd-lights";
+      lc.setAttribute("aria-hidden", "true");
+      var lx = lc.getContext("2d");
+      if (lx) {
+        document.body.appendChild(lc);
+        var colors = ["#ff4d4d", "#ffc233", "#4dd16b", "#4da3ff", "#ff8a3d"];
+        var LW = 0, LH = 0, pts = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var pat = 0, prevPat = 0, fade = 1, nextSwitch = 0, startT = performance.now();
+        var seeds = [];
+        function build() {
+          LW = window.innerWidth; LH = window.innerHeight;
+          lc.width = LW * dpr; lc.height = LH * dpr;
+          lc.style.width = LW + "px"; lc.style.height = LH + "px";
+          lx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var gap = LW < 600 ? 30 : 38, e = 7, list = [], t;
+          var nx = Math.max(2, Math.round(LW / gap)), ny = Math.max(2, Math.round(LH / gap));
+          for (t = 0; t < nx; t++) list.push([e + (LW - 2 * e) * t / nx, e, 0]);
+          for (t = 0; t < ny; t++) list.push([LW - e, e + (LH - 2 * e) * t / ny, 1]);
+          for (t = 0; t < nx; t++) list.push([LW - e - (LW - 2 * e) * t / nx, LH - e, 2]);
+          for (t = 0; t < ny; t++) list.push([e, LH - e - (LH - 2 * e) * t / ny, 3]);
+          pts = list;
+          while (seeds.length < pts.length) seeds.push(Math.random() * 6.283);
+        }
+        /* brightness 0.2 to 1 for bulb i at time t, for each flicker pattern */
+        function level(p, i, n, t) {
+          var v;
+          switch (p) {
+            case 0: /* gentle random twinkle */
+              v = 0.62 + 0.38 * Math.sin(t * 2.6 + seeds[i] * 3); break;
+            case 1: /* light chases around the string */
+              v = 0.3 + 0.7 * Math.pow(0.5 + 0.5 * Math.sin(t * 3.2 - i * 0.55), 2); break;
+            case 2: /* alternate: odd and even trade places */
+              v = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 2.2 + (i % 2) * Math.PI)); break;
+            case 3: /* sparkle: steady glow with little pops */
+              v = 0.8 + 0.2 * Math.sin(t * 1.1 + seeds[i]);
+              if (Math.sin(t * 5.5 + seeds[i] * 7) > 0.93) v = 0.25;
+              break;
+            case 4: /* slow breathing, color groups take turns */
+              v = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.4 + (i % 5) * 1.256)); break;
+            default: /* wave rolling in from the top corners */
+              v = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 3 - (i / n) * 18.85));
+          }
+          return v;
+        }
+        var NPAT = 6;
+        function draw(now) {
+          var t = (now - startT) / 1000, n = pts.length, i, p, v, r, c;
+          if (!reduce && t > nextSwitch) {
+            prevPat = pat;
+            do { pat = Math.floor(Math.random() * NPAT); } while (pat === prevPat);
+            fade = 0;
+            nextSwitch = t + 30 + Math.random() * 10; /* new pattern every 30 to 40 seconds */
+          }
+          if (fade < 1) fade = Math.min(1, fade + 0.012);
+          lx.clearRect(0, 0, LW, LH);
+          /* wire */
+          lx.strokeStyle = "rgba(25,25,25,.75)"; lx.lineWidth = 1.4;
+          lx.beginPath(); lx.rect(3, 3, LW - 6, LH - 6); lx.stroke();
+          for (i = 0; i < n; i++) {
+            c = colors[i % colors.length];
+            if (reduce) v = 0.9;
+            else v = level(pat, i, n, t) * fade + level(prevPat, i, n, t) * (1 - fade);
+            r = LW < 600 ? 4 : 5;
+            lx.globalAlpha = 0.18 * v; lx.fillStyle = c;
+            lx.beginPath(); lx.arc(pts[i][0], pts[i][1], r * 2.3, 0, 6.2832); lx.fill();
+            lx.globalAlpha = 0.35 + 0.65 * v;
+            lx.beginPath(); lx.arc(pts[i][0], pts[i][1], r, 0, 6.2832); lx.fill();
+            lx.globalAlpha = 0.5 * v; lx.fillStyle = "#fff";
+            lx.beginPath(); lx.arc(pts[i][0] - r * 0.3, pts[i][1] - r * 0.3, r * 0.35, 0, 6.2832); lx.fill();
+          }
+          lx.globalAlpha = 1;
+        }
+        var lastDraw = 0;
+        function loop(now) {
+          if (!document.hidden && now - lastDraw > 70) { lastDraw = now; draw(now); } /* about 14 steps a second */
+          if (!reduce) requestAnimationFrame(loop);
+        }
+        build();
+        window.addEventListener("resize", function () { build(); if (reduce) draw(performance.now()); });
+        if (reduce) draw(performance.now()); else requestAnimationFrame(loop);
       }
-      for (i = 0; i <= w / step; i++) {
-        x = i * step;
-        y = 3 + (i % 2 === 0 ? 0 : 4);
-        c = colors[i % colors.length];
-        bulbs += '<g class="wd-bulb b' + ((i % 4) + 1) + '">' +
-          '<rect x="' + (x - 2) + '" y="' + y + '" width="4" height="3" fill="#2b2b2b"/>' +
-          '<ellipse cx="' + x + '" cy="' + (y + 8) + '" rx="4" ry="5.5" fill="' + c + '"/>' +
-          '<ellipse cx="' + (x - 1.5) + '" cy="' + (y + 6) + '" rx="1.2" ry="1.8" fill="#fff" opacity=".55"/></g>';
-      }
-      var lights = document.createElement("div");
-      lights.className = "wd-lights";
-      lights.setAttribute("aria-hidden", "true");
-      lights.innerHTML = '<svg viewBox="0 0 ' + w + ' 22" preserveAspectRatio="xMidYMin slice">' +
-        '<path d="' + wire + '" fill="none" stroke="#1d1d1d" stroke-width="1.6"/>' + bulbs + "</svg>";
-      document.body.appendChild(lights);
     }
 
     /* ---------- Falling snow ---------- */
