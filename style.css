@@ -215,3 +215,13 @@ html[data-theme="day"] .branch-img{box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .gg-shot-link .gg-shot{margin:0;width:100%;transition:transform .2s}
 .gg-shot-link:hover .gg-shot,.gg-shot-link:focus-visible .gg-shot{transform:translateY(-3px)}
 .gg-tap{display:block;margin-top:1rem;font:600 .75rem/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--ember)}
+
+/* winter and Christmas backdrop: sunset cabin by day and dusk, moonlit cabin at night */
+html[data-season] .hero-bg{background-image:url('/assets/winter-cabin-dusk.webp')!important;background-position:center 45%}
+html[data-season][data-theme="night"] .hero-bg{background-image:url('/assets/winter-cabin-night.webp')!important}
+html[data-season] .hero::after{background:radial-gradient(ellipse at 50% 42%,rgba(var(--bgrgb),.5),rgba(var(--bgrgb),.12) 80%),linear-gradient(180deg,rgba(var(--bgrgb),.0) 55%,var(--bg) 99%)}
+html[data-season][data-theme="day"] .hero::after{background:radial-gradient(ellipse at 50% 42%,rgba(var(--bgrgb),.72),rgba(var(--bgrgb),.2) 85%),linear-gradient(180deg,rgba(var(--bgrgb),.0) 55%,var(--bg) 99%)}
+html[data-season] .hero-bg{background-position:center 50%}
+html[data-season][data-theme="night"] .hero::after,html[data-season][data-theme="dusk"] .hero::after{background:radial-gradient(ellipse at 50% 45%,rgba(var(--bgrgb),.72),rgba(var(--bgrgb),.2) 85%),linear-gradient(180deg,rgba(var(--bgrgb),.0) 55%,var(--bg) 99%)}
+html[data-season] .hero-tag,html[data-season] .hero-sub{text-shadow:0 1px 10px var(--tshadow,rgba(0,0,0,.9)),0 0 3px var(--tshadow,rgba(0,0,0,.9))}
+html[data-season][data-theme="night"] .hero-tag,html[data-season][data-theme="night"] .hero-sub{--tshadow:rgba(0,0,0,.95)}
