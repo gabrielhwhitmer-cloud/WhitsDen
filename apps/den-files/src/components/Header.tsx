@@ -6,7 +6,7 @@ import {
   UtensilsCrossed, 
   Compass, 
   PenTool, 
-  Menu, 
+  ChevronDown, 
   X, 
   Sparkles,
   ExternalLink,
@@ -136,10 +136,11 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-stone-800 focus:outline-none"
-              aria-label="Toggle navigation menu"
+              className="flex items-center gap-2 px-3 py-2 rounded-full border border-amber-700/50 text-amber-200 hover:bg-stone-800 focus:outline-none"
+              aria-label="Toggle Den Files sections menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <span className="text-sm font-semibold tracking-wide">Sections</span>
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
           </div>
         </div>

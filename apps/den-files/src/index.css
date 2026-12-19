@@ -134,12 +134,20 @@ html[data-theme] .bg-amber-500.text-stone-950,html[data-theme] .bg-amber-400.tex
 .wd-light button[aria-pressed="true"]{opacity:1;border-color:#e5903f;color:#e5903f}
 html[data-theme="day"] .wd-light button[aria-pressed="true"]{border-color:#a8531b;color:#a8531b}
 
-.sitebar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 1rem;background:#0c0a09;border-bottom:1px solid #3a2a1d;font-family:'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
-.sitebar a{color:#f1e4c9;text-decoration:none}
-.sitebar a:hover{color:#e5903f}
-.sitebar-brand{display:flex;align-items:center;gap:.6rem;font-weight:600}
-.sitebar-brand span{font-size:.85rem}
-.sitebar-links{display:flex;gap:1rem}
-@media(max-width:520px){.sitebar-links a:not(:last-child){display:none}}
 
 @theme { --font-sans: 'EB Garamond', Georgia, serif; }
+
+.sitebar{position:relative;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 1.25rem;background:#0c0a09;border-bottom:1px solid #3a2d22;font-family:'Cinzel',serif}
+.sitebar-brand{display:flex;align-items:center;gap:.7rem;color:#f1e4c9;text-decoration:none;font-weight:600;font-size:1rem;letter-spacing:.06em;font-variant:small-caps}
+.sitebar-brand img{width:42px;height:52px;object-fit:contain}
+.sitebar-toggle{display:none;background:none;border:1px solid #3a2d22;border-radius:8px;width:46px;height:42px;padding:0;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.sitebar-toggle span{display:block;width:22px;height:2px;background:#f1e4c9}
+.sitebar-nav{display:flex;flex-wrap:wrap;gap:.2rem .3rem;justify-content:flex-end}
+.sitebar-nav a{font-weight:600;font-size:.8rem;line-height:1;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#d9c9a6;padding:.7rem .85rem;border-radius:6px}
+.sitebar-nav a:hover,.sitebar-nav a[aria-current]{color:#e5903f;background:rgba(229,144,63,.08)}
+@media(max-width:860px){
+  .sitebar-toggle{display:flex}
+  .sitebar-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:rgba(12,10,9,.98);border-bottom:1px solid #3a2d22;padding:.4rem 1.25rem 1rem}
+  .sitebar-nav.open{display:flex}
+  .sitebar-nav a{padding:1rem .4rem;border-bottom:1px solid rgba(58,45,34,.6);border-radius:0;font-size:.9rem}
+}
