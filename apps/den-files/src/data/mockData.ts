@@ -25,7 +25,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
     stampIcon: '🏡',
     content: [
       'Welcome to the Den, sweetheart! We are so grateful you made it safely down the mountain road.',
-      'The extra patchwork quilts are folded inside the cedar chest right at the foot of your bed. If the room gets chilly before dawn, pull the star-pattern one up over your shoulders—it was stitched by Aunt Clara in 1964 and holds heat like a woodstove.',
+      'The extra patchwork quilts are folded inside the cedar chest right at the foot of your bed. If the room gets chilly before dawn, pull the star-pattern one up over your shoulders—it was stitched by Aunt Clara in 1989 and holds heat like a woodstove.',
       'Don’t mind the grandfather clock downstairs chiming on the half hour; it’s just keeping watch over the porch. The water in the bathroom takes about thirty seconds to get truly steaming, so let it run while you brush your teeth.',
       'There is fresh cold sweet tea in the glass pitcher in the fridge, and the cookie tin on the second shelf has cinnamon shortbread. Help yourself whenever your belly rumbles.',
     ],
@@ -44,7 +44,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
     content: [
       'If you’re reading this and the screen door is unlocked, we’re just out in the backyard checking on the clover honeybees by the creek bank.',
       'Come on in! Don’t stand out there in the heat. Kick your shoes off onto the woven jute mat by the shoe bench (Papaw tracked in enough sawdust this morning for all of us).',
-      'The porch swing is oiled and silent, and the pitcher of sun tea on the table was brewed with fresh spearmint from the brick walkway about an hour ago. Pour yourself a tall glass over crushed ice.',
+      'The porch swing is oiled and silent, and the pitcher of sweet tea on the table was brewed with fresh spearmint from the brick walkway about an hour ago. Pour yourself a tall glass over crushed ice.',
       'If you hear tapping near the chimney, that’s just the pileated woodpecker that thinks the cedar siding is his personal drum kit.',
     ],
     postscript: 'P.S. Dinner is at 5:00 sharp. Bring an appetite because Memaw made twice as many buttermilk biscuits as there are people.',
@@ -384,7 +384,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
     category: 'Porch Refreshments',
     isHoneyTreat: true,
     story:
-      'Memaw still calls it sun tea, even though these days she brews it hot before carrying the big glass pitcher out to the porch table.',
+      'Memaw brews it hot, then carries the big glass pitcher out to the porch table.',
     handwrittenSecret:
       '“Add just a tiny pinch (1/8 tsp) of baking soda to the brew. It takes the sharp edge off strong black tea and helps keep the pitcher smooth and clear. But mind me, just a pinch!” — Memaw',
     ingredients: [
@@ -410,7 +410,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Dissolving the sugar and honey while the concentrate is hot ensures a completely smooth, never-gritty pitcher.',
       'The wildflower honey adds a gentle floral undertone that ordinary white-sugar tea lacks.',
       'Always pour over packed crushed ice right before sipping on the porch.',
-      'Why hot-brewed: tea left to sit in the sun stays lukewarm for hours, which can let bacteria grow. Brewing hot is the safer way. Keeps 3–4 days in the refrigerator; toss it if it looks cloudy or smells off.',
+      'Brew it hot, never in the sun: tea that sits lukewarm for hours can let bacteria grow. Keeps 3–4 days in the refrigerator; toss it if it looks cloudy or smells off.',
       'Honey is not safe for babies under 12 months old.',
     ],
   },
@@ -625,7 +625,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     items: [
       {
         id: 'item-back-1',
-        name: 'Insulated Sun Tea Thermos & 2 Enamel Mugs',
+        name: 'Insulated Sweet Tea Thermos & 2 Enamel Mugs',
         category: 'kitchen',
         storyWhy: 'Keeps sweet tea frosty cold for hours at the scenic mountain overlook.',
         memorySnippet: 'Speckled blue mugs that have seen twenty summers.',
@@ -984,7 +984,7 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     title: 'The Great Sunday Porch Singalong',
     date: 'Summer 2025',
     location: 'Memaw’s Front Porch, North Georgia',
-    caption: 'Fireflies started blinking across the clover yard right as Uncle Dave picked up the acoustic guitar.',
+    caption: 'Fireflies started blinking across the clover yard right as Uncle C picked up the acoustic guitar.',
     tags: ['Porch', 'Acoustic', 'Fireflies', 'Family'],
     imageUrl: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
     favoriteMoments: [

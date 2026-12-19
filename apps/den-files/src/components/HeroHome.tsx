@@ -97,7 +97,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
           <div className="pt-4 border-t border-stone-800/80 flex flex-wrap items-center gap-6 text-xs text-stone-400 font-mono-code">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="text-stone-300">Front Porch: Swing Oiled & Sun Tea Cold</span>
+              <span className="text-stone-300">Front Porch: Swing Oiled & Sweet Tea Cold</span>
             </div>
             <div className="flex items-center gap-2">
               <Heart className="w-3.5 h-3.5 text-amber-400" />

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "dist"
 SITE = "https://whitsden.com"
-EMAIL = "papabear@whitsden.com"
+EMAIL = "papawhit@whitsden.com"
 FORM = ("https://docs.google.com/forms/d/e/"
         "1FAIpQLSflAk67HYCef4-f6I36mRLnwMPiSLT1Q7-wNcg87pJxrvGyJA/viewform")
 YEAR_RANGE = "2022–2026"

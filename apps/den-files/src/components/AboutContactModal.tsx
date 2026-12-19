@@ -61,11 +61,11 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
           <p className="text-stone-400">Questions, a story to share, or just a hello from the porch? Email is the best way to reach the den.</p>
           <div className="flex flex-wrap gap-2">
             <a
-              href="mailto:papabear@whitsden.com"
+              href="mailto:papawhit@whitsden.com"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold"
             >
               <Send className="w-4 h-4" />
-              <span>papabear@whitsden.com</span>
+              <span>papawhit@whitsden.com</span>
             </a>
             <a
               href="https://whitsden.com/contact/"
