@@ -550,6 +550,43 @@ const ALL_MEMAW_RECIPES: MemawRecipe[] = [
     ],
   },
   {
+    id: 'rec-christmas-eggnog-nocook',
+    season: 'christmas',
+    title: 'Memaw’s Quick No-Cook Eggnog (Pasteurized Eggs)',
+    subtitle: 'The speedy version, made only with pasteurized eggs from the store',
+    prepTime: '10 mins (+ 2 hours chilling)',
+    cookTime: 'No cooking',
+    servings: 6,
+    yieldUnit: 'cups',
+    yieldText: 'Yield: About 4 1/2 cups, 6 small servings',
+    category: 'Porch Refreshments',
+    story:
+      'When the kitchen is full and there is no time to stand at the stove, Memaw reaches for the pasteurized eggs. Same creamy eggnog, no cooking.',
+    handwrittenSecret:
+      '“Check the carton says pasteurized before you buy. Regular eggs are never for this one. If you are not sure, make the cooked eggnog instead.” — Memaw',
+    ingredients: [
+      { amount: '6', unit: 'large', item: 'PASTEURIZED egg yolks', note: 'Look for “pasteurized” on the carton. Pasteurized liquid yolks or whole eggs from a carton also work' },
+      { amount: '1/2', unit: 'cup', item: 'Granulated sugar' },
+      { amount: '2', unit: 'cups', item: 'Whole milk' },
+      { amount: '1', unit: 'cup', item: 'Heavy cream' },
+      { amount: '1', unit: 'tsp', item: 'Pure vanilla extract' },
+      { amount: '1/2', unit: 'tsp', item: 'Freshly grated or ground nutmeg', note: 'Plus more for sprinkling on top' },
+      { amount: '1', unit: 'pinch', item: 'Fine salt' },
+    ],
+    instructions: [
+      'SAFETY: Only use eggs that say “pasteurized” on the package. Do not make this recipe with regular eggs.',
+      'In a large bowl, whisk the pasteurized egg yolks and sugar until pale, thick, and the sugar has dissolved, about 2 minutes.',
+      'Whisk in the milk, cream, vanilla, nutmeg, and salt until smooth.',
+      'Cover and chill in the refrigerator for at least 2 hours until very cold.',
+      'Whisk again before serving, pour into glasses, and sprinkle with a little nutmeg.',
+    ],
+    tips: [
+      'Pasteurized eggs lower the risk of salmonella a lot, but nothing is a perfect guarantee. Little children, older folks, and anyone expecting a baby should have the cooked eggnog instead.',
+      'Keep it refrigerated and drink it within 2 days. Throw it out if it smells sour.',
+      'Contains eggs and milk.',
+    ],
+  },
+  {
     id: 'rec-christmas-cocoa',
     season: 'christmas',
     title: 'Memaw’s Woodstove Hot Cocoa',
