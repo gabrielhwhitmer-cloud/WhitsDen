@@ -27,7 +27,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
   const [plannerName, setPlannerName] = useState('Papa Whit');
   const [tripLength, setTripLength] = useState<'day' | 'overnight' | 'weekend'>('day');
   const [paperStyle, setPaperStyle] = useState<'ruled' | 'parchment' | 'yellow-pad'>('ruled');
-  const [introNote, setIntroNote] = useState('Remember to bring the peach cobbler dish back and check the tire air pressure!');
+  const [introNote, setIntroNote] = useState('Remember to bring the cobbler dish back and check the tire air pressure!');
   
   const [items, setItems] = useState<{ id: string; text: string; category: string; checked: boolean; note?: string }[]>([
     { id: '1', text: 'Fresh flowers & buttermilk biscuit flour for the counter', category: 'Kitchen', checked: true, note: 'From the morning farm stand' },

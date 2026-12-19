@@ -183,6 +183,12 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
               Registered Entries ({entries.length}):
             </h3>
           </div>
+          <p className="text-xs text-stone-500">Entries are kept on this device only. Nobody else will see them.</p>
+          {entries.length === 0 && (
+            <div className="p-6 rounded-2xl border border-dashed border-stone-700 text-sm text-stone-400">
+              The ledger is empty. Be the first to leave a note.
+            </div>
+          )}
 
           <div className="space-y-4 max-h-[600px] overflow-y-auto pr-1">
             {entries.map((entry) => {

@@ -41,7 +41,7 @@ export const JournalView: React.FC<JournalViewProps> = ({ articles }) => {
           </h1>
 
           <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-            Essays on making, gear philosophies, and timeless family traditions from the workbench at Whit’s Den, nestled in the Blue Ridge backcountry of North Georgia.
+            Essays on making, kitchen lore, and timeless family traditions from the workbench at Whit’s Den, nestled in the Blue Ridge backcountry of North Georgia.
           </p>
 
           {/* Category Filters */}

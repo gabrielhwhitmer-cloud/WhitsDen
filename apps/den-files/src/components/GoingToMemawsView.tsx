@@ -245,7 +245,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
 
   // Recipe viewer state
   const [selectedRecipe, setSelectedRecipe] = useState<MemawRecipe>(recipes[0]);
-  const [servingMultiplier, setServingMultiplier] = useState(1);
   const [recipeTimerSeconds, setRecipeTimerSeconds] = useState<number | null>(null);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
 
@@ -1286,29 +1285,13 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                 <span className="flex items-center gap-1">
                   <Users className="w-3.5 h-3.5 text-amber-400" />
                   {selectedRecipe.yieldUnit === 'pieces'
-                    ? `Yield: ~${Math.round(selectedRecipe.servings * servingMultiplier)} pcs`
+                    ? `Yield: ~${selectedRecipe.servings} pcs`
                     : selectedRecipe.yieldUnit
-                    ? `Yield: ${Math.round(selectedRecipe.servings * servingMultiplier)} ${selectedRecipe.yieldUnit}`
-                    : `Serves: ${Math.round(selectedRecipe.servings * servingMultiplier)}`}
+                    ? `Yield: ${selectedRecipe.servings} ${selectedRecipe.yieldUnit}`
+                    : `Serves: ${selectedRecipe.servings}`}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="text-stone-400 font-mono-code">Yield / Multiplier:</span>
-                {[0.5, 1, 2].map((mult) => (
-                  <button
-                    key={mult}
-                    onClick={() => setServingMultiplier(mult)}
-                    className={`px-2.5 py-1 rounded-lg font-mono-code text-xs font-bold transition-colors ${
-                      servingMultiplier === mult
-                        ? 'bg-amber-600 text-stone-950'
-                        : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
-                    }`}
-                  >
-                    {mult}x
-                  </button>
-                ))}
-              </div>
             </div>
 
             {/* Ingredients */}

@@ -86,7 +86,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
       'The wild blackberry jam in the mason jar was put up just last Tuesday from the brambles behind the garden shed. Pair it with the whipped wildflower honey butter on the butter dish.',
       'Papaw is already on the porch reading the county gazette. Grab a mug and go sit with him while the morning mist burns off the ridge.',
     ],
-    postscript: 'P.S. Save room for lunch—the pot roast has been simmering with baby carrots since 5:30 AM.',
+    postscript: 'P.S. Save room for lunch—the pot roast goes into the oven with the carrots right after breakfast.',
   },
   {
     id: 'let-papaw-shop',
@@ -127,7 +127,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
     story:
       'Every autumn after the final honey harvest, Memaw would clear the kitchen table to make batch after batch of golden pulled taffy. While adults handle the boiling kettle, once the candy cools to a safe, pliable warmth, everyone gets buttered hands to help pull the ribbon until it turns from glassy amber to shimmering pearl.',
     handwrittenSecret:
-      '“Don’t rush the boil—target 265°F to 270°F (upper hard-ball range) so it sets into firm, chewable pillows instead of sticky puddle candy! When buttered hands pull and fold rhythmically, countless microscopic air bubbles transform the dark honey candy into a lighter, opaque taffy with its signature satiny sheen.” — Memaw',
+      '“Don’t rush the boil—target 255°F to 260°F (firm- to hard-ball range) so it sets into firm, chewable pillows instead of sticky puddle candy! When buttered hands pull and fold rhythmically, countless microscopic air bubbles transform the dark honey candy into a lighter, opaque taffy with its signature satiny sheen.” — Memaw',
     ingredients: [
       { amount: '1', unit: 'cup', item: 'Pure wildflower or clover honey', note: 'Local floral honey gives the richest aroma and golden color' },
       { amount: '1', unit: 'cup', item: 'Granulated pure cane sugar' },
@@ -141,7 +141,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Generously butter a heavy marble slab, rimmed baking sheet, or large ceramic heatproof platter. Set aside in a safe spot away from little hands.',
       'In a heavy 3-quart copper or stainless saucepan, combine the honey, sugar, 2 tbsp butter, cider vinegar, and salt.',
       'Clip a reliable candy thermometer to the side of the pot (ensuring the bulb does not touch the metal bottom). Bring to a rolling boil over medium heat, stirring gently until the sugar completely dissolves.',
-      'Boil without stirring until the thermometer registers 265°F–270°F (upper hard-ball range). For a firmer taffy, particularly in humid weather, cook toward the upper end of the range. COLD-WATER TEST: A drop in ice water should form a firm ball that holds its shape but still slightly yields and deforms when pressed firmly between fingers.',
+      'Boil without stirring until the thermometer registers 255°F–260°F (firm- to hard-ball stage). For a firmer taffy, particularly in humid weather, cook toward the upper end of the range. COLD-WATER TEST: a drop in ice water should form a firm ball that holds its shape but still yields when pressed between your fingers. If it turns hard and rigid, it has cooked too far.',
       'Remove pot from heat. Immediately stir in vanilla extract with a long-handled wooden spoon (caution: it will bubble and spatter vigorously).',
       'SAFETY FIRST: Adults should carefully pour the molten syrup onto the buttered platter. Molten sugar adheres to skin and causes severe burns—never touch freshly poured syrup. Let it cool undisturbed until the outer edges can be safely handled with buttered hands while the center remains warm and pliable (the center stays hotter much longer than the edges!).',
       'FOLDING & PREP: Using a buttered metal spatula or buttered hands, gently lift and fold the cooler outside edges toward the warm center repeatedly so the candy cools evenly into a pliable mass.',
@@ -151,7 +151,9 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Wrap each piece individually in candy parchment or wax paper squares and twist the ends tightly to seal out moisture. Store in an airtight tin at room temperature.',
     ],
     tips: [
-      'Temperature Precision: 265°F–270°F produces a firm, individually wrapped taffy. Lower temperatures produce a softer, stickier candy, while going much above 275°F can make the finished candy increasingly hard or brittle.',
+      'Temperature Precision: 255°F–260°F produces a firm, individually wrapped taffy. Lower temperatures produce a softer, stickier candy, while going above about 270°F can make the finished candy hard or brittle instead of chewy.',
+      'Check Your Thermometer: Test it in boiling water first. It should read about 212°F at sea level (a little lower in the mountains). Adjust your target by the same amount.',
+      'Little Ones: Honey is not safe for babies under 12 months old, and hard candy is a choking hazard for children under 4.',
       'Optical Chemistry: The dramatic color change doesn’t require added coloring. Pulling incorporates countless microscopic air bubbles that scatter light, making the candy appear much lighter and more opaque with a pearlescent sheen.',
       'Kitchen Safety: Children can join in once the candy is thoroughly cooled to warm, pliable handling temperature. Never let kids near the molten boiling pot or freshly poured platter.',
       'Wrapping: If making taffy on a rainy or humid day, parchment squares or waxed candy wrappers prevent pieces from sticking together.',
@@ -196,6 +198,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Separation is key: parting the pecans with forks while the glaze is still warm keeps them from sticking together into a solid block.',
       'Airtight Storage: Honey-coated nuts absorb ambient moisture over time; sealing them in an airtight container preserves that crisp crunch.',
       'Great for road trip snack pouches and tucking into the Little Paws overnighter bag.',
+      'Contains tree nuts. Honey is not safe for babies under 12 months old.',
     ],
   },
   {
@@ -237,6 +240,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'The Chemistry: Baking soda reacts with acids in the hot honey syrup and also breaks down under the intense heat, rapidly releasing carbon dioxide gas. The thick sugar syrup traps those bubbles as it cools, creating honeycomb’s airy structure.',
       'Chocolate Dip: Dip half of each honeycomb nugget into melted dark chocolate for a delicious seafoam confection.',
       'Moisture Sensitivity: Always store in an airtight tin or jar at room temperature; humidity softens the crisp bubbles.',
+      'Make a single batch at a time and use a deep pot: the foam rises fast and doubling the recipe can overflow it. Honey is not safe for babies under 12 months old, and hard candy is a choking hazard for children under 4.',
     ],
   },
   {
@@ -259,9 +263,9 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       { amount: '1/2', unit: 'cup (1 stick)', item: 'Real salted butter (melted in the cast iron skillet)' },
       { amount: '1', unit: 'cup', item: 'All-purpose unbleached flour' },
       { amount: '1', unit: 'cup', item: 'Granulated cane sugar (plus 3 tbsp for macerating berries)' },
-      { amount: '1', unit: 'cup', item: 'Whole buttermilk', note: 'Provides a tender crumb and classic Southern tang (if using whole milk instead, omit baking soda and use 2 tsp baking powder)' },
-      { amount: '1 1/2', unit: 'tsp', item: 'Baking powder' },
-      { amount: '1/2', unit: 'tsp', item: 'Baking soda', note: 'Reacts with buttermilk acidity for optimal lift and golden browning' },
+      { amount: '1', unit: 'cup', item: 'Whole buttermilk', note: 'Provides a tender crumb and classic Southern tang (if using whole milk instead, omit the baking soda and use 1 1/2 tsp baking powder)' },
+      { amount: '1', unit: 'tsp', item: 'Baking powder' },
+      { amount: '1/4', unit: 'tsp', item: 'Baking soda', note: 'Reacts with buttermilk acidity for optimal lift and golden browning' },
       { amount: '1/2', unit: 'tsp', item: 'Ground cinnamon' },
       { amount: '1/4', unit: 'tsp', item: 'Freshly grated nutmeg' },
       { amount: '1', unit: 'tbsp', item: 'Fresh lemon juice' },
@@ -275,7 +279,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Carefully remove the hot skillet from the oven. Pour the batter directly over the hot melted butter. DO NOT STIR.',
       'Spoon the macerated blackberries and their deep purple juices evenly across the top of the batter (again, do not stir—the batter will rise through the fruit as it bakes).',
       'Sprinkle the coarse turbinado sugar evenly across the top for a crackly crust.',
-      'Bake for 40–45 minutes until the top is golden brown and the berry juices bubble thickly around the perimeter. Serve warm with homemade vanilla ice cream.',
+      'Bake for 40–45 minutes until the top is golden brown, the berry juices bubble thickly around the perimeter, and a toothpick pushed into the cakey part comes out clean. Let it rest 10 minutes (the berries are extremely hot), then serve warm with vanilla ice cream.',
     ],
     tips: [
       'Cast iron holds heat exceptionally well, creating beautifully browned, crisp, caramelized edges around the cobbler.',
@@ -316,13 +320,14 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
     ],
     tips: [
       'Keep everything cold: cold bowl, frozen grated butter, fridge buttermilk.',
+      'No self-rising flour? For each cup, whisk 1 1/2 tsp baking powder and 1/4 tsp salt into 1 cup of all-purpose flour.',
       'Never twist the cutter: a clean vertical cut lets steam push the biscuit layers sky-high.',
       'Serve warm with Memaw’s wild blackberry jam or country sausage gravy.',
     ],
   },
   {
     id: 'rec-pot-roast',
-    title: 'Sunday Braised Pot Roast with Golden Carrots & Pan Gravy',
+    title: 'Sunday Braised Pot Roast with Carrots & Pan Gravy',
     subtitle: 'Slow-simmered chuck roast with rosemary, baby carrots, and Papaw’s secret apple cider splash',
     prepTime: '25 mins',
     cookTime: '3.5 hours',
@@ -346,7 +351,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       { amount: '2', unit: 'sprigs', item: 'Fresh rosemary' },
       { amount: '4', unit: 'sprigs', item: 'Fresh thyme' },
       { amount: '2', unit: 'whole', item: 'Dried bay leaves' },
-      { amount: '2', unit: 'lbs', item: 'Whole carrots, peeled and cut into 2-inch chunks' },
+      { amount: '2', unit: 'lbs', item: 'Carrots, peeled and cut into 2-inch chunks (or whole baby carrots)' },
       { amount: '1 1/2', unit: 'lbs', item: 'Baby Yukon gold potatoes, halved' },
       { amount: '2', unit: 'tbsp', item: 'Cornstarch mixed with 2 tbsp cold water', note: 'Slurry for thickening the savory pan gravy' },
     ],
@@ -354,9 +359,9 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Pat chuck roast completely dry with paper towels. Season generously on all sides with kosher salt and freshly cracked black pepper.',
       'Heat bacon drippings in a 6-to-7-quart enameled Dutch oven over medium-high heat. Sear 4–5 minutes on each broad side, then brown the edges briefly, until deeply browned with a dark mahogany crust. Transfer roast to a plate.',
       'Add sliced onions and smashed garlic to the pot. Sauté for 3–4 minutes until golden and fragrant. Pour in apple cider and beef broth, scraping up all the savory browned bits stuck to the bottom.',
-      'Return roast to the Dutch oven with fresh rosemary sprigs, thyme sprigs, and bay leaves. The braising liquid should come about halfway up the side of the meat.',
+      'Return roast to the Dutch oven with fresh rosemary sprigs, thyme sprigs, and bay leaves. The braising liquid should come about one-third to halfway up the side of the meat; add a splash more broth if it looks low.',
       'Cover tightly with the lid and transfer to a 300°F (150°C) oven. Braise undisturbed for 2 hours.',
-      'Carefully arrange the carrots and baby Yukon gold potatoes around the roast. Cover and continue braising for another 1 to 1.5 hours until the meat is fork-tender and vegetables are spoon-soft.',
+      'Carefully arrange the carrots and baby Yukon gold potatoes around the roast. Cover and continue braising for another 1 to 1.5 hours until the meat is fork-tender (about 195–205°F inside) and the vegetables are spoon-soft.',
       'Transfer the roast and vegetables to a warm serving platter and tent with foil. Discard herb stems and bay leaves, then skim excess surface fat from the braising liquid. Bring the liquid to a gentle simmer on the stovetop.',
       'Slowly whisk the cornstarch-water slurry into the simmering liquid. Cook for 2–3 minutes until glossy and thick enough to coat the back of a spoon. Taste and adjust salt and pepper, then ladle the warm pan gravy over the roast and vegetables.',
     ],
@@ -364,6 +369,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Use a 6–7 quart Dutch oven so there is plenty of room for all the carrots and potatoes around the roast.',
       'Tastes even richer the next day—Memaw always packs containers for you to take home.',
       'Serve alongside warm skillet cornbread or flaky buttermilk biscuits.',
+      'Leftovers: refrigerate within 2 hours of serving and eat within 3–4 days.',
     ],
   },
   {
@@ -382,7 +388,7 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
     handwrittenSecret:
       '“Add just a tiny pinch (1/8 tsp) of baking soda to the brew. It takes the sharp edge off strong black tea and helps keep the pitcher smooth and clear. But mind me, just a pinch!” — Memaw',
     ingredients: [
-      { amount: '4', unit: 'family-size (or 16 regular)', item: 'Luzianne or Orange Pekoe black tea bags' },
+      { amount: '4', unit: 'family-size (or 12 regular)', item: 'Luzianne or Orange Pekoe black tea bags' },
       { amount: '4', unit: 'cups', item: 'Boiling spring water (for hot concentrate)' },
       { amount: '1/8', unit: 'tsp', item: 'Baking soda', note: 'Takes the sharp edge off strong tea and may help reduce cloudiness' },
       { amount: '1', unit: 'cup', item: 'Granulated pure cane sugar' },
@@ -404,6 +410,8 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Dissolving the sugar and honey while the concentrate is hot ensures a completely smooth, never-gritty pitcher.',
       'The wildflower honey adds a gentle floral undertone that ordinary white-sugar tea lacks.',
       'Always pour over packed crushed ice right before sipping on the porch.',
+      'Why hot-brewed: tea left to sit in the sun stays lukewarm for hours, which can let bacteria grow. Brewing hot is the safer way. Keeps 3–4 days in the refrigerator; toss it if it looks cloudy or smells off.',
+      'Honey is not safe for babies under 12 months old.',
     ],
   },
 ];
@@ -469,7 +477,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
       },
     ],
     familyMemories: [
-      'Sitting on the porch steps eating warm peach cobbler as fireflies blink',
+      'Sitting on the porch steps eating warm blackberry cobbler as fireflies blink',
       'The double-spring slap of the wooden screen door closing behind cousins',
       'Sunday morning hymn whistling from Papaw in the workshop',
     ],
@@ -482,7 +490,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     subtitle: 'Bedtime stories, porch art, secret river pebbles & honey treats',
     tagline: 'Lightweight, gentle, and made specifically for little paws visiting Memaw.',
     traditionCategory: 'Kids & Little Paws',
-    carrierType: 'Mini Cotton Drawstring Backpack (14.5 oz)',
+    carrierType: 'Mini Cotton Drawstring Backpack',
     story:
       'Created so little ones have their own special pack to carry into Memaw’s house. Contains gentle bedtime reading light, non-slip fox paw socks, a treat tin for acorns and river stones, and beeswax crayons for fridge drawings.',
     image: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80',
@@ -510,7 +518,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
         id: 'item-kid-3',
         name: 'Secret River Pebble & Honey Treat Tin',
         category: 'keepsake',
-        storyWhy: 'An embossed pocket tin for smooth river stones, shiny acorns, and after-dinner honey taffy.',
+        storyWhy: 'An embossed pocket tin for smooth river stones, shiny acorns, and an after-dinner honey treat (for kids old enough for chewy candy).',
         memorySnippet: 'Papaw always slips a special smooth pebble inside before you leave.',
         tag: 'Treasures',
         essential: true,
@@ -543,10 +551,10 @@ export const TRADITION_BAGS: TraditionBag[] = [
   {
     id: 'bag-papaw-workshop',
     title: 'Papaw’s Woodshop & Whittling Roll',
-    subtitle: 'Cedar shavings, hand-sharpened slip knives & forty years of maker wisdom',
+    subtitle: 'Cedar shavings, hand-sharpened carving knives & forty years of maker wisdom',
     tagline: 'The tools and traditions Papaw uses to teach carving on the backyard bench.',
     traditionCategory: 'Papaw’s Woodshop',
-    carrierType: 'Heavy 14oz Waxed Duck Canvas Roll',
+    carrierType: 'Heavy Waxed Duck Canvas Roll',
     story:
       'Passed down from Papaw’s bench in the backyard shed. Used for whittling little pine birds, repairing wooden screen door latches, and teaching grandchildren how to respect sharp edges and good wood grain.',
     image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
@@ -584,6 +592,15 @@ export const TRADITION_BAGS: TraditionBag[] = [
         storyWhy: 'Protects tool handles, conditions leather rolls, and soothes working hands.',
         memorySnippet: 'Smells like fresh mountain pine and clean bee hives.',
         tag: 'Care',
+      },
+      {
+        id: 'item-pap-5',
+        name: 'Cut-Resistant Carving Glove & Thumb Guard',
+        category: 'comfort',
+        storyWhy: 'Whittling is done with the blade moving away from your body, and the glove protects the hand that holds the wood.',
+        memorySnippet: 'Papaw’s rule: the glove goes on before the knife comes out.',
+        tag: 'Safety',
+        essential: true,
       },
     ],
     familyMemories: [
@@ -628,12 +645,12 @@ export const TRADITION_BAGS: TraditionBag[] = [
         name: 'Field Journal & Pressed Leaf Book',
         category: 'keepsake',
         storyWhy: 'For pressing wildflowers and writing down roadside farm stand locations.',
-        memorySnippet: 'Preserving sugar maple leaves from autumn road trips.',
+        memorySnippet: 'Pressing maple leaves from autumn road trips.',
         tag: 'Memories',
       },
       {
         id: 'item-back-4',
-        name: 'Compact 8x25 Porro-Prism Binoculars',
+        name: 'Compact 8x25 Binoculars',
         category: 'outdoor',
         storyWhy: 'For spotting red-tailed hawks, wild turkeys, and deer on the ridge.',
         memorySnippet: 'Passing the binoculars around the truck cab.',
@@ -669,8 +686,8 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     subType: 'essentials',
     tripType: 'both',
     forWhom: 'all',
-    packed: true,
-    tip: 'Keep in the glove compartment or front pocket of your go-bag.',
+    packed: false,
+    tip: 'Keep them within reach, not in a hot glove box (heat can spoil medicine), and store them out of children’s reach once you arrive.',
   },
   {
     id: 'p-df-clothes-change',
@@ -681,7 +698,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'both',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'Essential for when the porch games get lively.',
   },
   {
@@ -703,7 +720,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     subType: 'essentials',
     tripType: 'both',
     forWhom: 'grownups',
-    packed: true,
+    packed: false,
     tip: 'For GPS on the backroads and charging up the porch photo camera.',
   },
   {
@@ -714,7 +731,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     subType: 'essentials',
     tripType: 'both',
     forWhom: 'all',
-    packed: true,
+    packed: false,
     tip: 'Cold water for the winding stretch of backroads.',
   },
   {
@@ -741,7 +758,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'both',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: "So the clean shoes don't become sacrificial offerings to the mud gods.",
   },
   {
@@ -753,7 +770,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'both',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'This one is surprisingly useful after rock-skipping down by the creek.',
   },
   {
@@ -766,7 +783,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     forWhom: 'kids',
     isKidEssential: true,
     packed: false,
-    tip: "Even if swimming isn't specifically planned.",
+    tip: "Even if swimming isn't specifically planned. Little ones always need a grown-up watching at the creek.",
   },
   {
     id: 'p-adv-sunscreen-bug',
@@ -777,7 +794,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'both',
     forWhom: 'all',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'Especially with the mountain/creek/porch setting and dusk fireflies.',
   },
   {
@@ -789,7 +806,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'both',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: "Memaw may have an entire pantry waiting, but that doesn't help 37 minutes into the drive. 😂",
   },
   {
@@ -813,7 +830,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'both',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'Drawings always end up magnetized to Memaw’s refrigerator door.',
   },
 
@@ -837,7 +854,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     subType: 'keepsakes',
     tripType: 'both',
     forWhom: 'all',
-    packed: true,
+    packed: false,
     tip: 'Take candid smiling photos on the double rocker and porch swing.',
   },
   {
@@ -872,7 +889,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     subType: 'clothing',
     tripType: 'overnight',
     forWhom: 'all',
-    packed: true,
+    packed: false,
     tip: 'Flannel or soft cotton for cool mountain nights.',
   },
   {
@@ -884,7 +901,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'overnight',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'Helps little ones settle right to sleep in the guest room bed.',
   },
   {
@@ -918,7 +935,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'overnight',
     forWhom: 'kids',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'Memaw loves doing the funny voices for the animal characters.',
   },
   {
@@ -930,7 +947,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     tripType: 'overnight',
     forWhom: 'all',
     isKidEssential: true,
-    packed: true,
+    packed: false,
     tip: 'Keeps bare feet warm on the morning trek to the sweet tea pitcher.',
   },
   {
@@ -953,7 +970,7 @@ export const INITIAL_PACKING_ITEMS: PackingItem[] = [
     subType: 'essentials',
     tripType: 'overnight',
     forWhom: 'all',
-    packed: true,
+    packed: false,
     tip: 'Keep in a waterproof travel kit on the bathroom washstand.',
   },
 ];
@@ -966,7 +983,7 @@ export const SCRAPBOOK_MEMORIES: ScrapbookMemory[] = [
     id: 'mem-1',
     title: 'The Great Sunday Porch Singalong',
     date: 'Summer 2025',
-    location: 'Memaw’s Front Porch, Tennessee',
+    location: 'Memaw’s Front Porch, North Georgia',
     caption: 'Fireflies started blinking across the clover yard right as Uncle Dave picked up the acoustic guitar.',
     tags: ['Porch', 'Acoustic', 'Fireflies', 'Family'],
     imageUrl: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
@@ -1037,7 +1054,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       'There is no store-bought confection that can replace the sight of golden honey turning satiny white under buttered hands.',
     content: [
       'Every autumn, after the final honey harvest, our kitchen counter gets transformed into a confectionery workshop.',
-      'Boiling honey to 265°F–270°F and pulling it rhythmically creates millions of microscopic air pockets that soften the chew and give it that satiny sheen. But more importantly, it requires family working together around the table.',
+      'Cooking honey and sugar to about 255°F–260°F and pulling it rhythmically creates millions of microscopic air pockets that soften the chew and give it that satiny sheen. But more importantly, it requires family working together around the table.',
       'When you eat a piece of pulled honey taffy, you are tasting patience, clover fields, and four generations of kitchen laughter.',
     ],
     tags: ['Honey', 'Tradition', 'Recipes', 'MemawsKitchen'],
@@ -1131,37 +1148,5 @@ export const MEMAW_BIG_RULE = '“In this house, you are loved. Even when you ma
 // ==========================================
 // 8. VISITOR GUESTBOOK ENTRIES
 // ==========================================
-export const INITIAL_GUESTBOOK_ENTRIES: GuestbookEntry[] = [
-  {
-    id: 'gb-1',
-    author: 'Sarah M.',
-    location: 'Knoxville, TN',
-    message: 'We used the Day Visit checklist and road trip bingo on the drive down to see my grandmother last weekend. Kept the kids laughing and spotting cows the whole way!',
-    stamp: 'heart',
-    date: 'Aug 14, 2026',
-  },
-  {
-    id: 'gb-2',
-    author: 'Caleb R.',
-    location: 'Asheville, NC',
-    message: 'The Den Files has that rare cozy heirloom spirit. The welcome letters left on the nightstand made my eyes water—reminds me so much of my own grandparents’ mountain cabin.',
-    stamp: 'cabin',
-    date: 'Aug 10, 2026',
-  },
-  {
-    id: 'gb-3',
-    author: 'Evelyn W. (Memaw herself!)',
-    location: 'Chattanooga, TN',
-    message: 'So proud of Papa Whit! Don’t forget to butter your hands before pulling that honey taffy just like I showed you. Love you all.',
-    stamp: 'honey',
-    date: 'Aug 04, 2026',
-  },
-  {
-    id: 'gb-4',
-    author: 'Lucas Vance',
-    location: 'Boulder, CO',
-    message: 'Made the skillet blackberry cobbler in my 10-inch cast iron last night. The turbinado sugar crust was out of this world. Pure kitchen magic.',
-    stamp: 'pie',
-    date: 'Jul 28, 2026',
-  },
-];
+// The guestbook starts empty. Entries are saved on the visitor's own device only.
+export const INITIAL_GUESTBOOK_ENTRIES: GuestbookEntry[] = [];

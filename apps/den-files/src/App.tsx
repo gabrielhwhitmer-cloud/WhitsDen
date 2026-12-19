@@ -62,7 +62,7 @@ export default function App() {
   // Packing Items State
   const [packingItems, setPackingItems] = useState<PackingItem[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_packing_items_v4');
+      const saved = localStorage.getItem('whitsden_packing_items_v5');
       if (saved) {
         return JSON.parse(saved);
       }
@@ -85,7 +85,7 @@ export default function App() {
   // Guestbook Entries State
   const [guestEntries, setGuestEntries] = useState<GuestbookEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('whitsden_guestbook');
+      const saved = localStorage.getItem('whitsden_guestbook_v2');
       return saved ? JSON.parse(saved) : INITIAL_GUESTBOOK_ENTRIES;
     } catch {
       return INITIAL_GUESTBOOK_ENTRIES;
@@ -107,7 +107,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('whitsden_packing_items_v4', JSON.stringify(packingItems));
+      localStorage.setItem('whitsden_packing_items_v5', JSON.stringify(packingItems));
     } catch {}
   }, [packingItems]);
 
@@ -119,7 +119,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('whitsden_guestbook', JSON.stringify(guestEntries));
+      localStorage.setItem('whitsden_guestbook_v2', JSON.stringify(guestEntries));
     } catch {}
   }, [guestEntries]);
 
