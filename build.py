@@ -158,6 +158,7 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
   </div>
 </footer>
 <script src="/site.js" defer></script>
+<script src="/assets/seasonal.js" defer></script>
 </body>
 </html>
 """

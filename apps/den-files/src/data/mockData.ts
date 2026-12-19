@@ -10,9 +10,45 @@ import {
 } from '../types';
 
 // ==========================================
+// SEASONAL GATE (Christmas content shows in December only)
+// Preview any time with ?season=christmas
+// ==========================================
+const IS_CHRISTMAS: boolean = (() => {
+  try {
+    const q = new URLSearchParams(window.location.search).get('season');
+    if (q) return q === 'christmas';
+  } catch {}
+  return new Date().getMonth() === 11;
+})();
+
+// ==========================================
 // 1. WELCOME LETTERS FROM MEMAW & PAPAW
 // ==========================================
-export const WELCOME_LETTERS: WelcomeLetter[] = [
+const ALL_WELCOME_LETTERS: WelcomeLetter[] = [
+  {
+    id: 'let-christmas-eve',
+    season: 'christmas',
+    title: 'The Christmas Eve Stocking Note',
+    subtitle: 'Pinned to the mantel above the stockings, right next to the plate for Papaw’s cookies',
+    author: 'Memaw & Papaw',
+    setting: 'The Mantel by the Woodstove',
+    date: 'Christmas Eve',
+    envelopeNote: 'Merry Christmas to every Whits Kit under this roof 🎄',
+    paperTone: 'cream',
+    stampIcon: '🎄',
+    content: [
+      'Merry Christmas, our precious little foxes!',
+      'The woodstove is lit, the stockings are hung by the chimney with care, and Great Aunt Gina’s star-pattern quilt is warming on the back of the rocker. Cousins CD and Holdie have already claimed the best spot by the tree, so scoot in beside them.',
+      'Here is how Christmas Eve goes at Memaw’s house:',
+      '1. A pot of hot cocoa waits on the stove, and a plate of sugar cookies is cooling on the counter. Memaw frosts them with you in the morning.',
+      '2. After supper, Uncle C brings out his guitar for carols around the tree, and Papa Whit and Mama Whit sing the loudest, even when they’re off key.',
+      '3. Papaw reads the Christmas story from Luke chapter two, straight from the big family Bible, while the fire crackles.',
+      '4. Then it’s off to bed, where tonight’s Goodnight Gospel will be read under the covers with the amber book light.',
+      '5. Leave a few cookies out for Papaw. He says it’s for Santa, but we all know better.',
+      'The only flames in this house are the woodstove and the candles at church, and grown-ups tend both. Little paws stay back from the fire, and nobody touches a candle without a grown-up beside them.',
+    ],
+    postscript: 'P.S. If you hear sleigh bells on the roof, stay in bed. Santa never visits the ones who are peeking.',
+  },
   {
     id: 'let-nightstand',
     title: 'The Guest Room Nightstand Note',
@@ -112,10 +148,16 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
   },
 ];
 
+export const WELCOME_LETTERS: WelcomeLetter[] = ALL_WELCOME_LETTERS.filter(
+  (l) => !l.season || (l.season === 'christmas' && IS_CHRISTMAS),
+);
+/** Every built-in letter id, in or out of season. Used to tell built-in letters from visitor-written ones. */
+export const BUILT_IN_LETTER_IDS: string[] = ALL_WELCOME_LETTERS.map((l) => l.id);
+
 // ==========================================
 // 2. AUTHENTIC REAL RECIPES & SWEET TREATS
 // ==========================================
-export const MEMAW_RECIPES: MemawRecipe[] = [
+const ALL_MEMAW_RECIPES: MemawRecipe[] = [
   {
     id: 'rec-pulled-taffy',
     title: 'Memaw’s Old-Fashioned Pulled Taffy',
@@ -424,7 +466,93 @@ export const MEMAW_RECIPES: MemawRecipe[] = [
       'Honey is not safe for babies under 12 months old.',
     ],
   },
+  {
+    id: 'rec-christmas-cookies',
+    season: 'christmas',
+    title: 'Memaw’s Christmas Eve Sugar Cookies',
+    subtitle: 'Rolled, cut, and frosted at the kitchen table with every Whits Kit',
+    prepTime: '30 mins + 1 hour chilling',
+    cookTime: '8–10 mins per batch',
+    servings: 42,
+    yieldUnit: 'cookies',
+    yieldText: 'Yield: About 3 to 4 dozen cookies',
+    category: 'Heirloom Baking',
+    isHoneyTreat: true,
+    story:
+      'The dough gets made on Christmas Eve, the cookies get cut out with Memaw’s tin cutters, and by morning the whole kitchen smells like butter and vanilla. A plate always goes out on the mantel for Papaw.',
+    handwrittenSecret:
+      '“Don’t skip the chill! Cold dough keeps its shape in the oven, and if it gets soft while you’re rolling, slide it back in the icebox for a few minutes. Don’t just add more flour.” — Memaw',
+    ingredients: [
+      { amount: '1/2', unit: 'cup', item: 'Unsalted butter, softened' },
+      { amount: '1/2', unit: 'cup', item: 'Granulated sugar' },
+      { amount: '1', unit: '', item: 'Large egg' },
+      { amount: '1/2', unit: 'tsp', item: 'Pure vanilla extract' },
+      { amount: '1 3/4', unit: 'cups', item: 'All-purpose flour', note: 'Plus extra for rolling. Spoon it into the cup and level it off rather than scooping' },
+      { amount: '1/2', unit: 'tsp', item: 'Fine salt' },
+      { amount: '1/4', unit: 'tsp', item: 'Baking soda' },
+      { amount: 'To decorate', unit: '', item: 'Powdered sugar icing and sprinkles', note: 'Stir a little milk into powdered sugar until it’s thick but spreadable' },
+    ],
+    instructions: [
+      'In a large bowl, beat the butter and sugar with a mixer until light and fluffy. Beat in the egg and vanilla until well combined.',
+      'In a separate bowl, stir together the flour, salt, and baking soda. Add to the butter mixture and mix on low speed until just combined.',
+      'Divide the dough in half, shape each half into a flat disc, and wrap tightly. Chill for at least 1 hour (overnight is fine).',
+      'When ready to bake, preheat the oven to 350°F and line two baking sheets with parchment paper.',
+      'On a lightly floured surface, roll one disc of dough to about 1/8 inch thick. Cut out shapes with cookie cutters (a floured drinking glass works too) and place them on the baking sheets. Keep the other disc cold until you need it.',
+      'Bake for 8–10 minutes, until the cookies are set but not brown. Cool on the baking sheet for a few minutes, then move to a wire rack.',
+      'Cool completely before frosting. Decorate with icing and sprinkles, and let the icing set before stacking.',
+    ],
+    tips: [
+      'Thicker cookies (about 1/4 inch) turn out softer and take a minute or two longer to bake. Thin ones come out crisp.',
+      'Raw dough and raw batter contain raw egg and raw flour. Keep little fingers (and spoons) out of the bowl until the cookies are baked.',
+      'The oven and the baking sheets are hot. Grown-ups handle those, and the Whits Kits handle the cutters and sprinkles.',
+      'Stored in an airtight tin, plain cookies keep for several days. Layer iced cookies between sheets of wax paper.',
+      'Contains wheat, egg, and milk (butter). Sprinkles are a choking hazard for children under 4.',
+    ],
+  },
+  {
+    id: 'rec-christmas-cocoa',
+    season: 'christmas',
+    title: 'Memaw’s Woodstove Hot Cocoa',
+    subtitle: 'Real cocoa, real milk, simmered slow on the back burner',
+    prepTime: '5 mins',
+    cookTime: '10 mins',
+    servings: 5,
+    yieldUnit: 'mugs',
+    yieldText: 'Yield: About 5 mugs',
+    category: 'Porch Refreshments',
+    isHoneyTreat: true,
+    story:
+      'On Christmas Eve a big pot of cocoa sits on the back of the stove, ready for whoever comes in from the cold. It is served in the mismatched mugs from the cupboard, with marshmallows floating on top.',
+    handwrittenSecret:
+      '“Whisk the cocoa and sugar into a little hot water first, and let it bubble for a minute or two. That’s what keeps it smooth instead of lumpy. And never let the milk boil, only steam.” — Memaw',
+    ingredients: [
+      { amount: '1/4', unit: 'cup', item: 'Unsweetened cocoa powder' },
+      { amount: '1/3', unit: 'cup', item: 'Granulated sugar' },
+      { amount: '1', unit: 'pinch', item: 'Fine salt' },
+      { amount: '1/3', unit: 'cup', item: 'Hot water' },
+      { amount: '4', unit: 'cups', item: 'Whole milk', note: 'Whole milk makes the creamiest cocoa' },
+      { amount: '3/4', unit: 'tsp', item: 'Pure vanilla extract' },
+      { amount: 'To top', unit: '', item: 'Marshmallows or whipped cream' },
+    ],
+    instructions: [
+      'In a medium saucepan, whisk together the cocoa powder, sugar, and salt. Add the hot water and whisk until smooth.',
+      'Bring to a gentle boil over medium heat, stirring constantly, and simmer for about 2 minutes.',
+      'Pour in the milk and heat, stirring often, until the cocoa is steaming hot. Do not let it boil.',
+      'Remove from the heat and stir in the vanilla.',
+      'SAFETY: Cocoa straight off the stove is hot enough to scald. Let each mug cool for a few minutes and test a small sip yourself before handing it to a child.',
+      'Pour into mugs and top with marshmallows or whipped cream.',
+    ],
+    tips: [
+      'Keep the heat at medium or lower. Milk scorches on the bottom of the pot quickly, so stir often.',
+      'Leftover cocoa keeps in the refrigerator for a day or two. Reheat gently on the stove.',
+      'Contains milk. Whole marshmallows are a choking hazard for children under 4, so use mini ones or skip them.',
+    ],
+  },
 ];
+
+export const MEMAW_RECIPES: MemawRecipe[] = ALL_MEMAW_RECIPES.filter(
+  (r) => !r.season || (r.season === 'christmas' && IS_CHRISTMAS),
+);
 
 // ==========================================
 // 3. TRADITION BAGS (REPLACED COMMERCIAL GEAR KITS)

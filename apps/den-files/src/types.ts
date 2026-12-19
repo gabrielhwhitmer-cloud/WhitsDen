@@ -25,6 +25,8 @@ export interface WelcomeLetter {
   stampIcon: string;
   paperTone: 'parchment' | 'cream' | 'yellow-pad' | 'kraft';
   audioClipDuration?: string;
+  /** Shown only during this season (December for 'christmas'). */
+  season?: 'christmas';
 }
 
 export interface TraditionItem {
@@ -131,6 +133,8 @@ export interface MemawRecipe {
   yieldText?: string;
   category: 'Sweet Treats & Candy' | 'Sunday Dinner' | 'Heirloom Baking' | 'Porch Refreshments';
   isHoneyTreat?: boolean;
+  /** Shown only during this season (December for 'christmas'). */
+  season?: 'christmas';
   story: string;
   handwrittenSecret: string;
   ingredients: { amount: string; unit?: string; item: string; note?: string }[];

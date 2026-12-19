@@ -19,6 +19,7 @@ import {
   INITIAL_PACKING_ITEMS, 
   MEMAW_RECIPES, 
   WELCOME_LETTERS, 
+  BUILT_IN_LETTER_IDS, 
   SCRAPBOOK_MEMORIES, 
   JOURNAL_ARTICLES, 
   INITIAL_GUESTBOOK_ENTRIES 
@@ -44,7 +45,11 @@ export default function App() {
   const [welcomeLetters, setWelcomeLetters] = useState<WelcomeLetter[]>(() => {
     try {
       const saved = localStorage.getItem('whitsden_welcome_letters');
-      return saved ? JSON.parse(saved) : WELCOME_LETTERS;
+      if (!saved) return WELCOME_LETTERS;
+      // Built-in letters always come fresh from the site, so edits and seasonal letters reach returning visitors.
+      // Only letters a visitor wrote themselves are kept from their saved copy.
+      const mine = (JSON.parse(saved) as WelcomeLetter[]).filter((l) => !BUILT_IN_LETTER_IDS.includes(l.id));
+      return [...mine, ...WELCOME_LETTERS];
     } catch {
       return WELCOME_LETTERS;
     }
