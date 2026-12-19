@@ -65,7 +65,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
       'A few quick reminders for our sleepover:',
       '1. Fox paw grip socks must be worn if you plan on sliding across the polished dining room floor.',
       '2. You may have a honey drop treat... AFTER you eat something real for dinner (Rule #4 applies to grandkids too!).',
-      '3. Tonight’s bedtime story will be read under the covers with the amber book light. Pick out your favorite book from the wicker basket by the rocker.',
+      '3. Tonight’s Goodnight Gospel will be read under the covers with the amber book light. And once that’s done, pick out your favorite book from the wicker basket by the rocker, and we’ll read that one too.',
       '4. If you wake up before the sun, come tap on Memaw’s door softly—you can help stir the pancake batter.',
     ],
     postscript: 'P.S. Hugs are always free and always waiting for you. We love you so much!',
