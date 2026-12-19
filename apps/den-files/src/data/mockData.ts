@@ -25,7 +25,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
     stampIcon: '🏡',
     content: [
       'Welcome to the Den, sweetheart! We are so grateful you made it safely down the mountain road.',
-      'The extra patchwork quilts are folded inside the cedar chest right at the foot of your bed. If the room gets chilly before dawn, pull the star-pattern one up over your shoulders—it was stitched by Aunt Gina in 1963 and holds heat like a woodstove.',
+      'The extra patchwork quilts are folded inside the cedar chest right at the foot of your bed. If the room gets chilly before dawn, pull the star-pattern one up over your shoulders—it was stitched by Great Aunt Gina in 1963 and holds heat like a woodstove.',
       'Don’t mind the grandfather clock downstairs chiming on the half hour; it’s just keeping watch over the porch. The water in the bathroom takes about thirty seconds to get truly steaming, so let it run while you brush your teeth.',
       'There is fresh cold sweet tea in the glass pitcher in the fridge, and the cookie tin on the second shelf has cinnamon shortbread. Help yourself whenever your belly rumbles.',
     ],
@@ -93,7 +93,7 @@ export const WELCOME_LETTERS: WelcomeLetter[] = [
     id: 'let-papaw-shop',
     title: 'Papaw’s Woodshop Door Note',
     subtitle: 'Nailed to the pine jamb next to the hand-crank pencil sharpener',
-    author: 'Papaw Whit',
+    author: 'Papaw',
     setting: 'The Backyard Woodshop & Den',
     date: 'Always Posted',
     envelopeNote: 'Rules of the Woodshop & Tool Bench 🪵',
@@ -485,7 +485,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     ],
     familyMemories: [
       'Sitting on the porch steps eating warm blackberry cobbler as fireflies blink',
-      'The double-spring slap of the wooden screen door closing behind cousins',
+      'The double-spring slap of the wooden screen door closing behind cousins CD and Holdie',
       'Sunday morning hymn whistling from Papaw in the workshop',
     ],
     memawAdvice: '“Pack light on clothes, but bring a big heart and leave plenty of room in your belly.”',
@@ -549,7 +549,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     ],
     familyMemories: [
       'Finding the hidden treasure Papaw left in the bedside trundle drawer',
-      'Reading three bedtime stories instead of just one',
+      'Reading Goodnight Gospel, then two more bedtime stories instead of just one',
       'Helping Memaw carry napkins to the Sunday dinner table',
     ],
     memawAdvice: '“Wipe your paws on the woven rug, and come get a warm biscuit.”',
@@ -563,7 +563,7 @@ export const TRADITION_BAGS: TraditionBag[] = [
     traditionCategory: 'Papaw’s Woodshop',
     carrierType: 'Heavy Waxed Duck Canvas Roll',
     story:
-      'Passed down from Papaw’s bench in the backyard shed. Used for whittling little pine birds, repairing wooden screen door latches, and teaching grandchildren how to respect sharp edges and good wood grain.',
+      'Passed down from Papaw’s bench in the backyard shed. Used for whittling little pine birds, repairing wooden screen door latches, and teaching the Whits Kits how to respect sharp edges and good wood grain.',
     image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
     badge: '🪵 Workshop Heirloom',
     items: [
@@ -1138,7 +1138,7 @@ export const MEMAW_HOUSE_RULES = [
   },
   {
     rule: 'Stories before bed are mandatory.',
-    subtext: 'One story may mysteriously turn into two.',
+    subtext: 'Goodnight Gospel counts, and one story may mysteriously turn into two.',
     icon: '📖',
   },
   {

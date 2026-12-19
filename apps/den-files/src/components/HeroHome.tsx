@@ -331,7 +331,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
           “In this house, you are loved. Even when you make a mistake.”
         </h2>
         <p className="text-xs sm:text-sm text-stone-300 max-w-xl mx-auto italic">
-          The core tenet of Memaw’s house, passed down through every grandchild, bedtime story, and front porch conversation.
+          The core tenet of Memaw’s house, passed down through every Whits Kit, every Goodnight Gospel bedtime story, and every front porch conversation.
         </p>
         <div className="pt-2">
           <button

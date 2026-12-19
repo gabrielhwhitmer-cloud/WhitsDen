@@ -38,9 +38,9 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
         {/* Pillars Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div className="p-3.5 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-1">
-            <span className="font-serif-heading font-bold text-amber-300 text-sm">Whit’s Kits</span>
+            <span className="font-serif-heading font-bold text-amber-300 text-sm">Whits Kits</span>
             <p className="text-stone-400">
-              Bedtime adventures with Maisie and Archie, told in short stories for the whole family.
+              Bedtime adventures with the fox kits Maisie and Archie, told in short stories for the whole family.
             </p>
           </div>
 
