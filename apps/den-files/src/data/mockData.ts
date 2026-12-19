@@ -475,7 +475,7 @@ const ALL_MEMAW_RECIPES: MemawRecipe[] = [
     yieldText: 'Yield: Two 9-inch pies, 8 slices each',
     category: 'Heirloom Baking',
     story:
-      'An old recipe card that has been passed around the family for years. It makes two pies, so one goes on the table for company and the second waits in the refrigerator for tomorrow. Papa Whit says: “I’ve been eating this pie since I was a little kit, and it’s still one of my absolute favorites. Banana and blueberry together is wonderful, and cream cheese pie is my favorite kind of pie to begin with.” Thank you to Miss Elizabeth, one of Memaw’s dearest friends from her teaching days, for introducing us to this pie.',
+      'An old recipe card that has been passed around the family for years. It makes two pies, so one goes on the table for company and the second waits in the refrigerator for tomorrow. Papa Whit says: “I’ve been eating this pie since I was a little kit, and it’s still one of my absolute favorites. Banana and blueberry together is wonderful, and cream cheese pie is my favorite kind of pie to begin with.” Thank you to Miss Elizabeth, one of Memaw’s dearest friends from her teaching days, who has become a part of the family and an aunt to us all, for introducing us to this pie.',
     handwrittenSecret:
       '“Use firm bananas, the ones that are still a little yellow-green at the tips. Soft, spotty ones turn to mush in the cream.” — Memaw',
     ingredients: [
