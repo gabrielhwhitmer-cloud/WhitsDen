@@ -1,0 +1,7 @@
+Existing Den Files photos, now served locally. Original Unsplash CDN references:
+https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80
+https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80
+https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80
+https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1600&q=80
+https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80
+https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80

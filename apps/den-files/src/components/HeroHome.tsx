@@ -43,7 +43,7 @@ export const HeroHome: React.FC<HeroHomeProps> = ({
         {/* Ambient atmospheric overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-900/90 to-amber-950/40 z-10" />
         <img
-          src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1600&q=80"
+          src="/assets/photos/1510312305653-8ed496efae75.webp"
           alt="The Den Files Workshop & Family Hearth"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105"
         />

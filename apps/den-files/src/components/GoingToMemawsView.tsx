@@ -1,3 +1,4 @@
+import { copyText, downloadText, printText } from '../utils/export';
 import React, { useState, useEffect } from 'react';
 import { PackingItem, MemawRecipe, ScrapbookMemory } from '../types';
 import { MEMAW_HOUSE_RULES, MEMAW_BIG_RULE } from '../data/mockData';
@@ -488,7 +489,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
     setNewItemTip('');
   };
 
-  const handleCopyPackingList = () => {
+  const getPackingListText = () => {
     const tripLabel = tripTypeFilter === 'day' ? 'DAY VISIT' : tripTypeFilter === 'overnight' ? 'OVERNIGHT SLEEPOVER' : 'COMPLETE TRIP';
     
     let text = `ROAD TRIP PACKING LIST — ${tripLabel}\n` +
@@ -508,7 +509,11 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
 
     text += `\n“In this house, you are loved. Even when you make a mistake.”\nCurated with love at whitsden.com`;
 
-    navigator.clipboard.writeText(text);
+    return text;
+  };
+
+  const handleCopyPackingList = async () => {
+    if (!(await copyText(getPackingListText()))) return;
     setCopiedChecklist(true);
     setTimeout(() => setCopiedChecklist(false), 2500);
   };
@@ -524,7 +529,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
       location: newMemLocation.trim() || 'Memaw’s House',
       caption: newMemCaption.trim() || 'Another unforgettable family moment.',
       tags: ['Family', 'Memaw', 'The Den Files'],
-      imageUrl: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',
+      imageUrl: '/assets/photos/1511632765486-a01980e01a18.webp',
       favoriteMoments: newMemMoments.split(',').map((s) => s.trim()).filter(Boolean),
     };
 
@@ -606,15 +611,23 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={handleCopyPackingList}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium transition-colors border border-stone-700/50"
                   >
                     {copiedChecklist ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
-                    <span>{copiedChecklist ? 'Copied!' : 'Export / Print'}</span>
+                    <span>{copiedChecklist ? 'Copied!' : 'Copy'}</span>
                   </button>
 
+                  <button type="button" onClick={() => downloadText('Road Trip Packing List.txt', getPackingListText())}
+                    className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium border border-stone-700/50">
+                    Download
+                  </button>
+                  <button type="button" onClick={() => printText(getPackingListText())}
+                    className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium border border-stone-700/50">
+                    Print
+                  </button>
                   <button
                     onClick={onResetPackingList}
                     className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-stone-200 transition-colors border border-stone-700/50"

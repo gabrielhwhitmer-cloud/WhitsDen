@@ -42,4 +42,7 @@
     apply(v);
   });
   apply(stored());
+  function refreshAuto() { if (stored() === 'auto') apply('auto'); }
+  window.setInterval(refreshAuto, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshAuto(); });
 })();

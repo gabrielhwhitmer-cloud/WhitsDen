@@ -1,3 +1,4 @@
+import { copyText } from '../utils/export';
 import React, { useRef, useState } from 'react';
 import { CustomPackingList } from '../types';
 import { 
@@ -16,7 +17,7 @@ import {
 
 interface HandwrittenListMakerProps {
   savedLists: CustomPackingList[];
-  onSaveList: (list: CustomPackingList) => void;
+  onSaveList: (list: CustomPackingList) => boolean;
 }
 
 export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
@@ -108,7 +109,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
       createdAt: !asNew && openedList ? openedList.createdAt : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     };
 
-    onSaveList(list);
+    const persisted = onSaveList(list);
     setListTitle(list.title);
     setPlannerName(list.plannerName);
     setIntroNote(list.introNote);
@@ -118,10 +119,10 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
       title: list.title, plannerName: list.plannerName, tripLength: list.tripLength,
       paperStyle: list.paperStyle, introNote: list.introNote, items: list.items,
     });
-    alert('List saved to your family archives!');
+    alert(persisted ? 'List saved to your family archives!' : 'List is available in this tab, but browser storage failed. Download a backup before closing.');
   };
 
-  const handleExportText = () => {
+  const handleExportText = async () => {
     const text = `📝 ${listTitle.toUpperCase()}\n` +
       `Planner: ${plannerName} • Trip: ${tripLength.toUpperCase()}\n` +
       (introNote ? `Note: "${introNote}"\n\n` : '\n') +
@@ -129,7 +130,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
       items.map((it) => `[${it.checked ? 'X' : ' '}] ${it.text} (${it.category})${it.note ? ` — Note: ${it.note}` : ''}`).join('\n') +
       `\n\nCurated with love at whitsden.com`;
 
-    navigator.clipboard.writeText(text);
+    if (!(await copyText(text))) return;
     setCopiedList(true);
     setTimeout(() => setCopiedList(false), 2500);
   };

@@ -1,3 +1,4 @@
+import { copyText } from '../utils/export';
 import React, { useState } from 'react';
 import { TraditionBag, TraditionItem } from '../types';
 import { 
@@ -48,7 +49,7 @@ export const TraditionsView: React.FC<TraditionsViewProps> = ({
 
   const currentBag = selectedBag || filteredBags[0] || bags[0];
 
-  const handleCopyTradition = (bag: TraditionBag) => {
+  const handleCopyTradition = async (bag: TraditionBag) => {
     const text = `THE DEN FILES — FAMILY TRADITION PACKING GUIDE: ${bag.title.toUpperCase()}\n` +
       `Category: ${bag.traditionCategory} • Carrier: ${bag.carrierType}\n` +
       `Tagline: ${bag.tagline}\n\n` +
@@ -58,7 +59,7 @@ export const TraditionsView: React.FC<TraditionsViewProps> = ({
       `\n\nMEMAW'S ADVICE:\n${bag.memawAdvice}\n\n` +
       `Curated with love at whitsden.com`;
 
-    navigator.clipboard.writeText(text);
+    if (!(await copyText(text))) return;
     setCopiedManifest(true);
     setTimeout(() => setCopiedManifest(false), 2500);
   };

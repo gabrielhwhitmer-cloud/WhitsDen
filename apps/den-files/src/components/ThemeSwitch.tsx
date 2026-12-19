@@ -28,7 +28,15 @@ export default function ThemeSwitch() {
   const [choice, setChoice] = useState<Choice>(stored);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', choice === 'auto' ? autoTheme() : choice);
+    const apply = () => document.documentElement.setAttribute('data-theme', choice === 'auto' ? autoTheme() : choice);
+    apply();
+    if (choice !== 'auto') return;
+    const interval = window.setInterval(apply, 60000);
+    document.addEventListener('visibilitychange', apply);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', apply);
+    };
   }, [choice]);
 
   const pick = (c: Choice) => {
