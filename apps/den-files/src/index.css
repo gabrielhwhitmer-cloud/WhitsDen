@@ -2,11 +2,11 @@
 
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   h1, h2, h3, .font-serif-heading {
-    font-family: 'Fraunces', serif;
+    font-family: 'Fraunces Variable', Georgia, serif;
   }
 
   .font-mono-code {
@@ -67,3 +67,61 @@
   background-size: 30px 30px;
   background-position: 0 0, 15px 15px;
 }
+
+/* ===== Whit's Den lighting (matches the main site) =====
+   Night = the app's native dark look. Dusk and Day remap the stone palette. */
+html[data-theme="dusk"]{
+  --color-stone-950:#1a110b; --color-stone-900:#241710; --color-stone-800:#3a2a1d; --color-stone-700:#4a3622;
+  --color-stone-600:#6b5640; --color-stone-500:#9c8868; --color-stone-400:#b9a584; --color-stone-300:#cfbf9f;
+  --color-stone-200:#e4d6b8; --color-stone-100:#f1e4c9;
+}
+html[data-theme="day"]{
+  --color-stone-950:#f4ecdb; --color-stone-900:#fbf6ea; --color-stone-800:#e6d9bb; --color-stone-700:#d9c9a8;
+  --color-stone-600:#bfae8c; --color-stone-500:#7a6a54; --color-stone-400:#5c4a36; --color-stone-300:#4a3a28;
+  --color-stone-200:#3a2c1d; --color-stone-100:#2a1d12;
+  --color-amber-950:#ecdcb6; --color-amber-900:#e3cf9f;
+  color-scheme:light;
+}
+html[data-theme="night"]{color-scheme:dark}
+html[data-theme="dusk"]{color-scheme:dark}
+html[data-theme="day"] ::-webkit-scrollbar-track{background:#ebdfc4}
+html[data-theme="day"] .group:hover .group-hover\:text-amber-200{color:#5e330c}
+html[data-theme="day"] .group:hover .group-hover\:text-amber-300{color:#7d430d}
+html[data-theme="day"] .hover\:text-amber-100:hover{color:#3d250f}
+html[data-theme="day"] .hover\:text-amber-300:hover{color:#7d430d}
+html[data-theme="day"] .text-amber-100{color:#3d250f}
+html[data-theme="day"] .text-amber-100\/90{color:#3d250f}
+html[data-theme="day"] .text-amber-200{color:#5e330c}
+html[data-theme="day"] .text-amber-200\/80{color:#5e330c}
+html[data-theme="day"] .text-amber-200\/90{color:#5e330c}
+html[data-theme="day"] .text-amber-300{color:#7d430d}
+html[data-theme="day"] .text-amber-300\/80{color:#7d430d}
+html[data-theme="day"] .text-amber-300\/90{color:#7d430d}
+html[data-theme="day"] .text-amber-400{color:#8f4d0f}
+html[data-theme="day"] .text-amber-400\/80{color:#8f4d0f}
+html[data-theme="day"] .text-amber-400\/90{color:#8f4d0f}
+html[data-theme="day"] .text-amber-50{color:#3a2410}
+html[data-theme="day"] .text-emerald-400{color:#047857}
+html[data-theme="day"] .text-emerald-300{color:#047857}
+html[data-theme="day"] .text-rose-400{color:#be123c}
+html[data-theme="day"] .text-rose-300{color:#be123c}
+html[data-theme="day"] .text-yellow-400{color:#a16207}
+html[data-theme="day"] .text-yellow-200{color:#854d0e}
+html[data-theme="day"] .text-orange-400{color:#c2410c}
+html[data-theme] .text-stone-950{color:#1a110b}
+html[data-theme] .text-stone-900{color:#2a1d12}
+html[data-theme] .text-stone-800{color:#3f2f1f}
+html[data-theme] .text-stone-700{color:#4d3a26}
+html[data-theme] .text-stone-600{color:#5c4a36}
+html[data-theme] .text-amber-950{color:#3b1d08}
+html[data-theme] .text-amber-900{color:#5a2e0a}
+html[data-theme] .text-amber-950\/60{color:#6b4a2a}
+html[data-theme] .text-amber-900\/80{color:#5a2e0a}
+/* buttons with dark label on amber must stay readable */
+html[data-theme] .bg-amber-500.text-stone-950,html[data-theme] .bg-amber-400.text-stone-950,html[data-theme] .bg-amber-600.text-stone-950{color:#1a110b}
+
+/* theme picker */
+.wd-light{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font:600 .7rem/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.wd-light button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:1px solid currentColor;opacity:.7;color:inherit;border-radius:999px;padding:.55rem .8rem;cursor:pointer}
+.wd-light button[aria-pressed="true"]{opacity:1;border-color:#e5903f;color:#e5903f}
+html[data-theme="day"] .wd-light button[aria-pressed="true"]{border-color:#a8531b;color:#a8531b}

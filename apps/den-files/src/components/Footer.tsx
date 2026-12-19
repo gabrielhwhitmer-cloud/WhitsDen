@@ -1,4 +1,5 @@
 import React from 'react';
+import ThemeSwitch from './ThemeSwitch';
 import { NavSection } from '../types';
 import { Compass, Heart, HeartHandshake, Mail, UtensilsCrossed, PenTool, BookHeart, ExternalLink, Luggage } from 'lucide-react';
 
@@ -120,6 +121,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveSection, onOpenAbout })
           </div>
         </div>
 
+        <div className="pb-6"><ThemeSwitch /></div>
         <div className="pt-8 border-t border-stone-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
           <div>
             © {new Date().getFullYear()} The Den Files (whitsden.com) • A Family Heirloom Gathering Space.

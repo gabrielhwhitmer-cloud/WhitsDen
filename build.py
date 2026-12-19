@@ -310,13 +310,6 @@ def build():
   <div class="cards three">
     {''.join(poem_card(p) for p in [x for x in poems if x['slug'] in ('dawn','courage','times-like-these')])}
   </div>
-  <div class="soon">
-    <p class="eyebrow">On the way</p>
-    <ul>
-      <li><strong>Celestia</strong> <span>Lyra’s Story</span></li>
-      <li><strong>Blueberry Muffins</strong> <span>A new Whits Kits tale</span></li>
-    </ul>
-  </div>
 </section>
 """
     org = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite",'
@@ -377,13 +370,6 @@ def build():
 </section>
 <section class="wrap section">
   <div class="cards one">{''.join(scards)}</div>
-  <div class="soon">
-    <p class="eyebrow">Coming soon</p>
-    <ul>
-      <li><strong>Blueberry Muffins</strong> <span>The next Whits Kits tale</span></li>
-      <li><strong>Celestia</strong> <span>Lyra’s Story</span></li>
-    </ul>
-  </div>
 </section>"""
     write("whits-kits/index.html", page(title="Whits Kits", desc="Whits Kits: adventures with Maisie and Archie. Going to Memaw’s, Badger Lawrence, Meeting Toby, The Purple Slide and Olaf the Gnome.",
                                         path="/whits-kits/", body=kits, active="/whits-kits/"))
