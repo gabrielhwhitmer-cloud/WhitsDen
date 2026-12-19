@@ -168,7 +168,20 @@ export const WelcomeLettersView: React.FC<WelcomeLettersViewProps> = ({
             <div className="space-y-4 pt-2 text-stone-900 text-base sm:text-lg leading-relaxed">
               {selectedLetter.content.map((paragraph, idx) => (
                 <p key={idx} className="font-handwriting text-xl sm:text-2xl text-stone-950 leading-relaxed">
-                  {paragraph}
+                  {paragraph.split('Goodnight Gospel').map((part, i, arr) => (
+                    <React.Fragment key={i}>
+                      {part}
+                      {i < arr.length - 1 && (
+                        <a
+                          href="https://bedtime.whitsden.com"
+                          className="underline decoration-2 underline-offset-4 decoration-amber-700 font-bold"
+                          title="Open tonight’s Goodnight Gospel"
+                        >
+                          Goodnight Gospel
+                        </a>
+                      )}
+                    </React.Fragment>
+                  ))}
                 </p>
               ))}
             </div>
