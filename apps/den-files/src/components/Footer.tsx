@@ -122,6 +122,9 @@ export const Footer: React.FC<FooterProps> = ({ setActiveSection, onOpenAbout })
         </div>
 
         <div className="pb-6"><ThemeSwitch /></div>
+        <p className="pb-6 text-[11px] leading-relaxed text-stone-500 max-w-3xl">
+          The Den Files is a work of family fiction and fun. The people, places and stories are imagined. The recipes and tips are shared in good faith for general information and are not professional advice. Cooking, tools, fire, outdoor activities and trips carry real risks, so use your own judgment, follow food-safety and allergy precautions, supervise children, and take any activity at your own risk. See the <a href="/terms-of-use/" className="underline hover:text-amber-300">Terms of Use</a>.
+        </p>
         <div className="pt-8 border-t border-stone-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
           <div>
             © {new Date().getFullYear()} The Den Files (whitsden.com) • A Family Heirloom Gathering Space.
