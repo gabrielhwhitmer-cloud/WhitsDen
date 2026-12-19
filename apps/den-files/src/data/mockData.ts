@@ -1062,6 +1062,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     content: [
       'Every autumn, after the final honey harvest, our kitchen counter gets transformed into a confectionery workshop.',
       'Cooking honey and sugar to about 255°F–260°F and pulling it rhythmically creates millions of microscopic air pockets that soften the chew and give it that satiny sheen. But more importantly, it requires family working together around the table.',
+      'Hot sugar burns badly, so grown-ups handle the stove and the pot. Little hands join in only after the taffy has cooled until it is warm, never hot, and with buttered fingers.',
       'When you eat a piece of pulled honey taffy, you are tasting patience, clover fields, and four generations of kitchen laughter.',
     ],
     tags: ['Honey', 'Tradition', 'Recipes', 'MemawsKitchen'],
