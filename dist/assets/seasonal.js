@@ -20,8 +20,10 @@
 
   var reduce = false;
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  var snowOff = false;
-  try { snowOff = localStorage.getItem("wd-snow") === "off"; } catch (e) {}
+  /* data-calm on <html> (set by the bedtime site): snow starts off, lights glow steadily instead of flickering */
+  var calm = d.hasAttribute("data-calm");
+  var snowOff = calm;
+  try { var sv = localStorage.getItem("wd-snow"); snowOff = calm ? sv !== "on" : sv === "off"; } catch (e) {}
 
   var css = [
     ".wd-lights{position:fixed;top:0;left:0;z-index:2147483000;pointer-events:none}",
@@ -36,6 +38,7 @@
     ".wd-scene .wd-tree{margin:0}",
     ".wd-pine{width:clamp(70px,21vw,150px);height:auto;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}",
     ".wd-pine.flip{transform:scaleX(-1)}",
+    ".wd-night{margin:.6rem 0 0}.wd-stockings{width:min(56vw,300px);height:auto;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.45)}",
     /* garland divider (Christmas only) */
     ".wd-garland{text-align:center;margin:.2rem auto .6rem;padding:0 .6rem;pointer-events:none}",
     ".wd-garland img{display:block;margin:0 auto;width:min(100%,900px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}",
@@ -87,6 +90,21 @@
       scene.appendChild(pineImg(true));
       hero.parentNode.insertBefore(scene, hero.nextSibling);
     }
+    /* ---------- Bedtime site: pines (and the stockings in December) on the "Good night" step ---------- */
+    var gn = document.querySelector('.step[data-step="5"] .big.center');
+    if (gn) {
+      var gs = document.createElement("div");
+      gs.className = "wd-scene wd-night";
+      gs.appendChild(pineImg(false));
+      if (xmas) {
+        var st5 = document.createElement("img");
+        st5.className = "wd-stockings"; st5.src = "/assets/stockings-hearth.webp"; st5.width = 1200; st5.height = 800;
+        st5.alt = "Stockings hung on a stone fireplace mantel by a warm fire"; st5.loading = "lazy"; st5.decoding = "async";
+        gs.appendChild(st5);
+      }
+      gs.appendChild(pineImg(true));
+      gn.parentNode.insertBefore(gs, gn.nextSibling);
+    }
     /* ---------- Garland divider (Christmas only) ---------- */
     if (xmas) {
       var gw = document.createElement("div");
@@ -98,6 +116,7 @@
       if (scene) scene.parentNode.insertBefore(gw, scene.nextSibling);
       else if (rootEl) rootEl.parentNode.insertBefore(gw, rootEl);
       else if (document.querySelector(".page-hero")) { var ph = document.querySelector(".page-hero"); ph.parentNode.insertBefore(gw, ph.nextSibling); }
+      else if (document.querySelector(".app > .top")) { var tp = document.querySelector(".app > .top"); tp.parentNode.insertBefore(gw, tp.nextSibling); }
       else if (foot) foot.parentNode.insertBefore(gw, foot);
     }
     /* ---------- Christmas lights: a string all the way around the screen ---------- */
@@ -150,7 +169,7 @@
         var NPAT = 6;
         function draw(now) {
           var t = (now - startT) / 1000, n = pts.length, i, p, v, r, c;
-          if (!reduce && t > nextSwitch) {
+          if (!reduce && !calm && t > nextSwitch) {
             prevPat = pat;
             do { pat = Math.floor(Math.random() * NPAT); } while (pat === prevPat);
             fade = 0;
@@ -164,6 +183,7 @@
           for (i = 0; i < n; i++) {
             c = colors[i % colors.length];
             if (reduce) v = 0.9;
+            else if (calm) v = 0.82 + 0.1 * Math.sin(t * 0.5 + seeds[i]);
             else v = level(pat, i, n, t) * fade + level(prevPat, i, n, t) * (1 - fade);
             r = LW < 600 ? 4 : 5;
             lx.globalAlpha = 0.18 * v; lx.fillStyle = c;
