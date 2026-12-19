@@ -204,3 +204,10 @@ html[data-theme="day"] .branch-img{box-shadow:0 20px 60px rgba(0,0,0,.45)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-header,.site-footer,.prevnext,.nav-toggle{display:none}body{background:#fff;color:#000}.poem,.prose{color:#000}}
+
+.gg-row{padding-top:0}
+.gg-card .card-img{aspect-ratio:16/7}
+.gg-page{text-align:center}
+.gg-shot{width:min(100%,300px);height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 18px 50px var(--shadow);margin:0 auto 2rem;display:block}
+.gg-cta{margin:1.6rem 0}
+.gg-page .muted{opacity:.75;font-size:.95em}

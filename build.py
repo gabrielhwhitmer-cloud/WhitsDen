@@ -76,6 +76,7 @@ NAV = [
     ("The Denfire", "/denfire/"),
     ("Whits Kits", "/whits-kits/"),
     ("The Den Files", "/den-files/"),
+    ("Goodnight Gospel", "/goodnight-gospel/"),
     ("Contact", "/contact/"),
 ]
 
@@ -291,6 +292,18 @@ def build():
   </div>
 </section>
 
+<section class="wrap section gg-row">
+  <a class="card feature gg-card" href="/goodnight-gospel/">
+    <div class="card-img" style="background-image:url('/assets/goodnight-art.webp')"></div>
+    <div class="card-body">
+      <p class="eyebrow">A bedtime story every night</p>
+      <h2>Goodnight Gospel</h2>
+      <p>A five-minute Bible story for the family: a story, a few verses, a question and a prayer. A new one every night.</p>
+      <span class="more">Meet Goodnight Gospel →</span>
+    </div>
+  </a>
+</section>
+
 <section class="branch">
   <div class="wrap branch-grid">
     <div class="branch-text">
@@ -419,6 +432,25 @@ def build():
 </section>"""
     # /den-files/ is the React app in apps/den-files, built and copied in by build_all.sh
 
+
+    # ---- goodnight gospel
+    gg = f"""
+<section class="page-hero plain-hero">
+  <div class="wrap">
+    <p class="eyebrow">A bedtime story every night</p>
+    <h1>Goodnight Gospel</h1>
+    <p class="lede">A short Bible story to end the day, made for reading together.</p>
+  </div>
+</section>
+<section class="wrap section narrow gg-page">
+  <img class="gg-shot" src="/assets/goodnight-app.webp" width="584" height="900" alt="Goodnight Gospel on a phone, showing tonight’s story">
+  <h2>About five minutes</h2>
+  <p>Each night has a story, a few Bible verses, a question to talk about, and a prayer. There is a calendar to find any night, and a button to go back to last night’s story.</p>
+  <p class="gg-cta"><a class="btn" href="https://bedtime.whitsden.com">Open tonight’s story</a></p>
+  <p class="muted">Goodnight Gospel opens on its own page at bedtime.whitsden.com. Add it to your phone’s home screen to have it ready each evening.</p>
+</section>"""
+    write("goodnight-gospel/index.html", page(title="Goodnight Gospel", desc="Goodnight Gospel: a five-minute Bible story, a few verses, a question and a prayer, every night.", path="/goodnight-gospel/", body=gg, active="/goodnight-gospel/"))
+    urls.append("/goodnight-gospel/")
 
     # ---- contact
     contact = f"""
