@@ -1,0 +1,6 @@
+{
+  "name": "The Den Files",
+  "description": "Stories, recipes, and traditions from Whit’s Den, tucked away in the Blue Ridge backcountry of North Georgia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

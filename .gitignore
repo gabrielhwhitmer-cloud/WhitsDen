@@ -1,2 +1,4 @@
 node_modules/
 __pycache__/
+apps/*/dist/
+apps/*/node_modules/

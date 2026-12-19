@@ -429,8 +429,8 @@ def build():
     <p class="rule">“In this house, you are loved. Even when you make a mistake.” <span>Memaw’s core rule</span></p>
   </div>
 </section>"""
-    write("den-files/index.html", page(title="The Den Files", desc="The Den Files: the family archive of Whit’s Den. Welcome letters from Memaw and Papaw, honey taffy and traditions passed down.",
-                                       path="/den-files/", body=den, active="/den-files/"))
+    # /den-files/ is the React app in apps/den-files, built and copied in by build_all.sh
+
 
     # ---- contact
     contact = f"""
