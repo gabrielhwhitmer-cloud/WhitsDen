@@ -225,3 +225,6 @@ html[data-season] .hero-bg{background-position:center 50%}
 html[data-season][data-theme="night"] .hero::after,html[data-season][data-theme="dusk"] .hero::after{background:radial-gradient(ellipse at 50% 45%,rgba(var(--bgrgb),.72),rgba(var(--bgrgb),.2) 85%),linear-gradient(180deg,rgba(var(--bgrgb),.0) 55%,var(--bg) 99%)}
 html[data-season] .hero-tag,html[data-season] .hero-sub{text-shadow:0 1px 10px var(--tshadow,rgba(0,0,0,.9)),0 0 3px var(--tshadow,rgba(0,0,0,.9))}
 html[data-season][data-theme="night"] .hero-tag,html[data-season][data-theme="night"] .hero-sub{--tshadow:rgba(0,0,0,.95)}
+.wd-tree{text-align:center;margin:-1.5rem 0 .5rem;position:relative;z-index:1}
+.wd-tree img{width:clamp(150px,42vw,240px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.wd-tree img{display:block;margin:0 auto}

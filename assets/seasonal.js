@@ -42,6 +42,16 @@
   }
 
   ready(function () {
+    /* ---------- Christmas tree under the home page hero ---------- */
+    if (season === "christmas") {
+      var hero = document.querySelector(".hero");
+      if (hero && hero.parentNode) {
+        var tw = document.createElement("div");
+        tw.className = "wd-tree";
+        tw.innerHTML = '<img src="/assets/christmas-tree.webp" width="240" height="360" alt="A decorated Christmas tree with lights, bows and a gold star" loading="lazy" decoding="async">';
+        hero.parentNode.insertBefore(tw, hero.nextSibling);
+      }
+    }
     /* ---------- Christmas lights: a string all the way around the screen ---------- */
     if (season === "christmas") {
       var lc = document.createElement("canvas");
