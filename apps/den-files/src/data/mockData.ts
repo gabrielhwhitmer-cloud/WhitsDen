@@ -1078,7 +1078,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     content: [
       'The best lessons I ever learned about patience weren’t in a classroom; they were on a two-legged wooden stool in Papaw’s shop.',
       'When you carve wood, you have to follow the grain. You cannot force a blade against the direction the tree grew for fifty years. Life, it turns out, works much the same way.',
-      'In this dispatch, we share Papaw’s favorite whittling strokes and how to care for your own family tools.',
+      'In this dispatch, we share Papaw’s favorite whittling cuts and how to care for your own family tools.',
+      'Start with the simplest one, the push cut: sit down, hold the wood in one hand, and push the blade away from your body in short, shallow shavings that follow the grain. Keep your thumb behind the blade, never in front of it. A sharp knife is safer than a dull one, because a dull one slips. Little ones whittle only with a grown-up sitting right beside them.',
       'One shop rule worth repeating: rags soaked in linseed oil can heat up and catch fire on their own. Lay them flat outdoors to dry, or soak them in water in a sealed metal can before they go in the trash.',
     ],
     tags: ['Woodworking', 'HandTools', 'Heirlooms', 'Papaw'],
