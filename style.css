@@ -102,11 +102,11 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-sh
 
 /* branch */
 .branch{background:radial-gradient(900px 500px at 75% 50%,rgba(229,144,63,.1),transparent 70%),var(--bg2);border-block:1px solid var(--line);padding:clamp(2.5rem,6vw,4.5rem) 0}
-.branch-grid{display:grid;gap:2rem;align-items:center;grid-template-columns:1.2fr .8fr}
+.branch-grid{display:grid;gap:2rem;align-items:center;grid-template-columns:1fr}
 .branch-text h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1rem}
 .branch-text .w{font-family:var(--head);color:var(--ember)}
-.branch-img{border-radius:16px;max-height:640px;width:auto;margin-inline:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-@media(max-width:760px){.branch-grid{grid-template-columns:1fr}.branch-img{max-height:520px}}
+.branch-img{border-radius:16px;width:100%;max-width:1100px;height:auto;margin-inline:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.branch-text{max-width:62ch}
 
 /* page heroes */
 .page-hero{text-align:center}
