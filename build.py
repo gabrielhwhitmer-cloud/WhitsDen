@@ -353,7 +353,7 @@ def build():
     <h1>{esc(p["title"])}</h1>
     {ORNAMENT}
   </header>
-  <img class="poem-art" src="/assets/poems/{p['slug']}.svg" width="1200" height="520" alt="Illustration for the poem {esc(p['title'])}">
+  <img class="poem-art" src="/assets/poems/{p['slug']}.webp" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
   {render_poem(p)}
   {ORNAMENT}
   {prevnext(poems, i, "/denfire/", "poems")}
@@ -368,6 +368,7 @@ def build():
     for s in stories:
         scards.append(f"""
 <a class="card story-card" href="/whits-kits/{s['slug']}/">
+  <div class="card-img story-thumb" style="background-image:url('/assets/stories/{s['slug']}.webp')" role="img" aria-label="Illustration for {esc(s['title'])}"></div>
   <div class="card-body">
     <p class="eyebrow">Whits Kits · {s['order']} of {len(stories)}</p>
     <h2>{esc(s['title'])}</h2>
@@ -401,6 +402,7 @@ def build():
     <h1>{esc(s["title"])}</h1>
     {ORNAMENT}
   </header>
+  <img class="story-art" src="/assets/stories/{s['slug']}.webp" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
   <div class="prose">{ptml}</div>
   {ORNAMENT}
   <p class="the-end">The end</p>
@@ -543,7 +545,7 @@ def build():
 
 def poem_card(p):
     return f"""<a class="card poem-card" href="/denfire/{p['slug']}/">
-  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/{p['slug']}.svg')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/{p['slug']}.webp')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
   <div class="card-body"><h3>{esc(p['title'])}</h3><p class="first-line">{esc(p['teaser'])}</p><span class="more">Read →</span></div>
 </a>"""
 
