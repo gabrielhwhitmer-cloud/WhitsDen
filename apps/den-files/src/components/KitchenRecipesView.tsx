@@ -1,6 +1,7 @@
 import { copyText } from '../utils/export';
 import React, { useState } from 'react';
 import { MemawRecipe } from '../types';
+import { ChristmasDinnerPost } from './ChristmasDinnerPost';
 import { 
   UtensilsCrossed, 
   Clock, 
@@ -102,8 +103,17 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
         </div>
       </div>
 
+      {/* Christmas dinner story with a skip-to-recipes button (December only: needs the Christmas recipes) */}
+      <ChristmasDinnerPost
+        recipes={recipes}
+        onPickRecipe={(r) => {
+          setActiveCategory('All');
+          setSelectedRecipe(r);
+        }}
+      />
+
       {/* Main Grid: Recipe Selection & Detailed Recipe Card */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div id="recipe-index" className="grid grid-cols-1 lg:grid-cols-12 gap-8 scroll-mt-24">
         {/* Left Column: Recipe Selection Cards */}
         <div className="lg:col-span-4 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-stone-800">
@@ -169,7 +179,7 @@ export const KitchenRecipesView: React.FC<KitchenRecipesViewProps> = ({ recipes 
         </div>
 
         {/* Right Column: The Heirloom Recipe Card */}
-        <div className="lg:col-span-8 space-y-6">
+        <div id="recipe-card" className="lg:col-span-8 space-y-6 scroll-mt-24">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono-code uppercase text-amber-400 font-bold tracking-wider flex items-center gap-1.5">
