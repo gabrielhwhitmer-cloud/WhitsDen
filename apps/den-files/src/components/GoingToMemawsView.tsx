@@ -349,6 +349,12 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const [openTips, setOpenTips] = useState<Record<string, boolean>>({});
   const [showMore, setShowMore] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
+  const readFlag = (k: string) => { try { return localStorage.getItem(k) === '1'; } catch { return false; } };
+  const saveFlag = (k: string, v: boolean) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* ignore */ } };
+  const [withLittleOnes, setWithLittleOnes] = useState(() => readFlag('whitsden_pack_littleones'));
+  const [withPets, setWithPets] = useState(() => readFlag('whitsden_pack_pets'));
+  const [hidePacked, setHidePacked] = useState(() => readFlag('whitsden_pack_hidepacked'));
+  const [showExtras, setShowExtras] = useState(false);
 
   // Custom Item Form
   const [newItemText, setNewItemText] = useState('');
@@ -392,6 +398,9 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
       return false;
     }
 
+    if (itemSec === 'little-ones' && !withLittleOnes) return false;
+    if (itemSec === 'pets' && !withPets) return false;
+
     // Trip type check
     const matchTrip = 
       tripTypeFilter === 'all' || 
@@ -404,6 +413,15 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const packedCount = filteredPackingItems.filter((i) => i.packed).length;
   const totalCount = filteredPackingItems.length;
   const progressPercent = totalCount > 0 ? Math.round((packedCount / totalCount) * 100) : 0;
+
+  // Keep the falling snow off the packing list so it never sits over the words
+  useEffect(() => {
+    if (activeTab !== 'pack') return;
+    const st = document.createElement('style');
+    st.textContent = '.wd-snow{display:none!important}';
+    document.head.appendChild(st);
+    return () => { st.remove(); };
+  }, [activeTab]);
 
   // Celebrate on 100% packed
   useEffect(() => {
@@ -552,9 +570,9 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   return (
     <div className="space-y-8 pb-16">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950/80 rounded-3xl p-6 sm:p-10 border border-amber-900/50 relative overflow-hidden shadow-xl">
+      <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950/80 rounded-3xl p-4 sm:p-10 border border-amber-900/50 relative overflow-hidden shadow-xl">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono-code">
+          <div className={`${activeTab === 'pack' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono-code`}>
             <HeartHandshake className="w-3.5 h-3.5 text-amber-400" />
             <span>HEIRLOOM TRADITIONS & TRAVEL HUB</span>
           </div>
@@ -563,12 +581,12 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
             Going To Memaw’s
           </h1>
 
-          <p className="text-amber-100/90 text-sm sm:text-base leading-relaxed">
+          <p className={`${activeTab === 'pack' ? 'hidden sm:block' : ''} text-amber-100/90 text-sm sm:text-base leading-relaxed`}>
             Whether you're packing for the road, playing car bingo on the backroads, baking Sweet Treats, or logging porch memories — everything you need for the journey is right here.
           </p>
 
           {/* Sub Navigation Tabs */}
-          <div className="pt-2 flex flex-wrap gap-2">
+          <div className="pt-2 flex gap-2 overflow-x-auto sm:flex-wrap -mx-1 px-1 pb-1">
             {[
               { id: 'pack', label: 'Road Trip Packing List', icon: <CheckSquare className="w-4 h-4" /> },
               { id: 'rules', label: 'Memaw’s House Rules', icon: <Home className="w-4 h-4" /> },
@@ -580,7 +598,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                 key={tab.id}
                 id={`memaw-tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'bg-amber-500 text-stone-950 shadow-md scale-[1.02]'
                     : 'bg-stone-900/80 text-stone-300 hover:bg-stone-800 hover:text-white border border-stone-800'
@@ -664,6 +682,26 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                 </button>
               </div>
 
+              {/* Who is coming */}
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-stone-400 mr-1">Bringing:</span>
+                {[
+                  { label: '🍼 Little ones', on: withLittleOnes, set: (v: boolean) => { setWithLittleOnes(v); saveFlag('whitsden_pack_littleones', v); } },
+                  { label: '🐾 A pet', on: withPets, set: (v: boolean) => { setWithPets(v); saveFlag('whitsden_pack_pets', v); } },
+                  { label: '✅ Hide packed', on: hidePacked, set: (v: boolean) => { setHidePacked(v); saveFlag('whitsden_pack_hidepacked', v); } },
+                ].map((c) => (
+                  <button
+                    key={c.label}
+                    type="button"
+                    aria-pressed={c.on}
+                    onClick={() => c.set(!c.on)}
+                    className={`px-3 py-2 rounded-xl border transition-all ${c.on ? 'bg-amber-600 text-stone-950 font-bold border-amber-500' : 'bg-stone-900 text-stone-300 border-stone-800'}`}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+
               {/* Progress bar */}
               <div className="sticky top-24 z-20 px-4 py-2.5 rounded-xl bg-stone-950/95 border border-stone-800 backdrop-blur space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-mono-code">
@@ -688,11 +726,12 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                   </div>
                 ) : (
                   PACKING_SECTIONS_CONFIG.map((sec) => {
-                    const secItems = filteredPackingItems.filter((i) => getItemSection(i) === sec.id);
-                    if (secItems.length === 0) return null;
+                    const secAll = filteredPackingItems.filter((i) => getItemSection(i) === sec.id);
+                    if (secAll.length === 0) return null;
+                    const secItems = hidePacked ? secAll.filter((i) => !i.packed) : secAll;
 
-                    const secPackedCount = secItems.filter((i) => i.packed).length;
-                    const secTotalCount = secItems.length;
+                    const secPackedCount = secAll.filter((i) => i.packed).length;
+                    const secTotalCount = secAll.length;
                     const isAllSecPacked = secPackedCount === secTotalCount;
                     const isOpen = sectionFilter !== 'all' || !!openSections[sec.id];
 
@@ -707,14 +746,14 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                           type="button"
                           onClick={() => toggleSection(sec.id)}
                           aria-expanded={isOpen}
-                          className={`w-full text-left p-4 bg-gradient-to-r ${sec.headerGradient} ${isOpen ? 'border-b border-stone-800/80' : ''} flex items-center justify-between gap-3 cursor-pointer`}
+                          className={`w-full text-left p-4 bg-gradient-to-r ${isAllSecPacked ? 'from-emerald-950/70 to-emerald-900/30' : sec.headerGradient} ${isOpen ? 'border-b border-stone-800/80' : ''} flex items-center justify-between gap-3 cursor-pointer`}
                         >
                           <div className="flex items-center gap-2.5">
                             <span className="text-xl">{sec.icon}</span>
                             <div>
                               <div className="flex items-center gap-2">
                                 <h4 className="font-serif-heading text-lg font-bold text-stone-100">
-                                  {sec.title}
+                                  {isAllSecPacked && <span className="text-emerald-400 mr-1.5">✓</span>}{sec.title}
                                 </h4>
                               </div>
                             </div>
@@ -730,6 +769,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
 
                         {/* Items in Section */}
                         {isOpen && (<div className="p-3 space-y-2">
+                          {secItems.length === 0 && (<p className="text-sm text-emerald-300/90 px-1 py-2">All packed here. 🎉</p>)}
                           {secItems.map((item) => (
                             <div
                               key={item.id}
@@ -874,7 +914,17 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
           </div>
 
           {/* Right Column: Kid-Friendly Kits & Memaw's House Rules */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-4 space-y-4">
+            <button
+              type="button"
+              onClick={() => setShowExtras((v) => !v)}
+              aria-expanded={showExtras}
+              className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-stone-900/80 border border-stone-800 text-sm text-amber-300"
+            >
+              <span>Little Paws Explorer Kit and Memaw’s House Rules</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${showExtras ? 'rotate-180' : ''}`} />
+            </button>
+            {showExtras && (<div className="space-y-6">
             {/* The Little Paws Child Kit Callout */}
             <div className="bg-gradient-to-b from-amber-950/80 to-stone-900/90 rounded-3xl p-6 border border-amber-600/40 space-y-4 shadow-lg relative overflow-hidden">
               <div className="flex items-center justify-between">
@@ -966,6 +1016,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                 <span>Read All {MEMAW_HOUSE_RULES.length} House Rules</span>
               </button>
             </div>
+            </div>)}
           </div>
         </div>
       )}
