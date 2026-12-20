@@ -310,8 +310,9 @@ def build():
     <div class="branch-text">
       <p class="eyebrow">The family branch</p>
       <h2>One branch, one family</h2>
-      <p>The fox and the <span class="w">W</span> are where it all begins. From there a branch grows out across the page, and every little figure resting on it stands for one of us.</p>
-      <p>That is the heart of Whit’s Den: a place where the stories, poems and traditions of one family are written down and kept.</p>
+      <p>Every family has a story, and this is ours.</p>
+      <p>Each figure along the golden branch represents a member of our family, unique in who we are yet rooted in the same love.</p>
+      <p>Whit’s Den is where our adventures are remembered, our traditions are treasured, and our stories are kept for the generations to come.</p>
     </div>
     <img class="branch-img" src="/assets/family-branch-wide.webp" width="1400" height="425" loading="lazy"
          alt="A glowing golden branch growing out from the Whit’s Den fox logo, with a mermaid, a gnome girl, a small dinosaur and an owl resting on its leaves">
