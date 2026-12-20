@@ -132,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveSection, onOpenAbout })
           <div className="flex items-center gap-4 text-stone-500">
             <span>Preserving mountain stories since 1989</span>
             <a
-              href="https://whitsden.com"
+              href="https://www.whitsden.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-amber-400 hover:underline flex items-center gap-1"

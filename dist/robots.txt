@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whitsden.com/sitemap.xml
+Sitemap: https://www.whitsden.com/sitemap.xml

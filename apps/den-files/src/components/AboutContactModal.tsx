@@ -78,7 +78,7 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
               <span>papawhit@whitsden.com</span>
             </a>
             <a
-              href="https://whitsden.com/contact/"
+              href="https://www.whitsden.com/contact/"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-700 text-stone-200 hover:border-amber-600/60"
             >
               <span>Contact page</span>

@@ -49,22 +49,22 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 bg-stone-900/95 backdrop-blur-md border-b border-amber-900/30 text-stone-100 shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3">
           {/* Logo / Brand */}
           <div 
             id="brand-logo-button"
             onClick={() => setActiveSection('home')}
-            className="flex items-center gap-3 cursor-pointer group select-none"
+            className="flex flex-1 min-w-0 items-center gap-3 cursor-pointer group select-none"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-700 to-amber-900 flex items-center justify-center text-amber-100 shadow-inner border border-amber-500/30 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-amber-700 to-amber-900 flex items-center justify-center text-amber-100 shadow-inner border border-amber-500/30 group-hover:scale-105 transition-transform">
               <Compass className="w-5 h-5 text-amber-300" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="font-serif-heading text-xl font-bold tracking-tight text-amber-100 group-hover:text-amber-300 transition-colors">
                   The Den Files
                 </span>
-                <span className="text-[10px] font-mono-code uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 hidden sm:inline-block">
+                <span className="text-[10px] font-mono-code uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 hidden sm:inline-block shrink-0">
                   whitsden.com
                 </span>
               </div>
@@ -75,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav aria-label="Den Files sections" className="order-last hidden w-full xl:flex flex-wrap items-center justify-center gap-1 border-t border-amber-900/30 pt-2">
             {navItems.map((item) => {
               const isActive = 
                 activeSection === item.id || 
@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
                   key={item.id}
                   id={`nav-btn-${item.id}`}
                   onClick={() => setActiveSection(item.id)}
-                  className={`relative flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                  className={`relative flex shrink-0 items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                     isActive
                       ? 'bg-amber-900/60 text-amber-200 shadow-sm border border-amber-700/40'
                       : 'text-stone-300 hover:text-amber-100 hover:bg-stone-800/60'
@@ -110,7 +110,7 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Header Actions */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden lg:flex shrink-0 items-center gap-2">
             <button
               id="header-about-btn"
               onClick={onOpenAbout}
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span>About the Den</span>
             </button>
             <a
-              href="https://whitsden.com"
+              href="https://www.whitsden.com"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 px-2.5 py-1.5 text-xs text-stone-400 hover:text-stone-200 transition-colors"
@@ -132,12 +132,14 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Mobile menu trigger */}
-          <div className="flex xl:hidden items-center gap-2">
+          <div className="flex xl:hidden shrink-0 items-center gap-2">
             <button
               id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="flex items-center gap-2 px-3 py-2 rounded-full border border-amber-700/50 text-amber-200 hover:bg-stone-800 focus:outline-none"
               aria-label="Toggle Den Files sections menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="den-files-mobile-sections"
             >
               <span className="text-sm font-semibold tracking-wide">Sections</span>
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -148,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-amber-950/80 bg-stone-900 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+        <div id="den-files-mobile-sections" className="xl:hidden border-t border-amber-950/80 bg-stone-900 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
