@@ -8,25 +8,20 @@
 .denfire-library{padding-top:1rem;scroll-margin-top:6rem}
 .denfire-library-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
 .denfire-library-head h2{font-size:2rem;margin:0}
-.denfire-count,.denfire-local-note{color:var(--muted);font-size:1rem}
+.denfire-count{color:var(--muted);font-size:1rem}
 .denfire-filters,.reader-actions{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
 .denfire-filters{margin:0 0 .6rem}
-.denfire-filters button,.reader-tools button,.denfire-save{font:inherit;font-size:1rem;line-height:1.2;min-height:44px;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;color:var(--parch);background:var(--panel)}
-.denfire-filters button[aria-pressed=true],.reader-tools button[aria-pressed=true],.denfire-save[aria-pressed=true]{border-color:var(--ember);color:var(--ember);background:var(--panel2)}
-.denfire-filters button:focus-visible,.reader-tools button:focus-visible,.denfire-save:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
-.denfire-local-note{margin:0 0 1.2rem}
+.denfire-filters button,.reader-tools button{font:inherit;font-size:1rem;line-height:1.2;min-height:44px;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;color:var(--parch);background:var(--panel)}
+.denfire-filters button[aria-pressed=true],.reader-tools button[aria-pressed=true][aria-pressed=true]{border-color:var(--ember);color:var(--ember);background:var(--panel2)}
+.denfire-filters button:focus-visible,.reader-tools button:focus-visible:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 .denfire-grid{align-items:stretch}
 .denfire-entry{display:flex;flex-direction:column;gap:.4rem;min-width:0}
 .denfire-entry .card{flex:1}
-.denfire-save{align-self:flex-end}
 .denfire-empty{padding:1.5rem 0;color:var(--muted)}
 .reader-tools{margin:0 0 1.4rem;border:1px solid var(--line);border-radius:12px;padding:.75rem;background:var(--panel)}
 .reader-actions{justify-content:center}
 .reader-progress{display:flex;align-items:center;gap:.75rem;margin-top:.65rem;color:var(--muted);font-size:.95rem}
 .reader-progress progress{accent-color:var(--ember);width:100%;height:7px}
-.reader-status{margin:0;text-align:center;color:var(--muted);font-size:.95rem}
-.reader-status:empty{display:none}
-.reader-tools [data-action=resume]{margin:.65rem auto 0;display:block}
 .reader-text{--reading-scale:1}
 .reader-text .poem{font-size:calc(clamp(1.3rem,3.6vw,1.55rem) * var(--reading-scale))}
 .reader-text .prose-poem{font-size:calc(clamp(1.25rem,3.4vw,1.45rem) * var(--reading-scale))}
@@ -37,4 +32,4 @@ body.denfire-quiet .site-header,body.denfire-quiet .site-footer,body.denfire-qui
 body.denfire-quiet .reader-tools{position:sticky;top:0;z-index:40}
 .denfire-library-page [hidden],.denfire-poem-page [hidden]{display:none!important}
 @media(max-width:650px){.denfire-welcome{grid-template-columns:1fr;gap:1.5rem}.denfire-welcome img{max-height:none;object-fit:contain}.denfire-library-head h2{font-size:1.6rem}.reader-actions{justify-content:flex-start}}
-@media print{.reader-tools,.denfire-save,.denfire-filters{display:none!important}}
+@media print{.reader-tools,.denfire-filters{display:none!important}}
