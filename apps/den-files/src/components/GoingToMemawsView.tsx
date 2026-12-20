@@ -340,12 +340,15 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const [activeTab, setActiveTab] = useState<'pack' | 'rules' | 'roadtrip' | 'kitchen' | 'scrapbook'>('pack');
 
   // Packing list state & filtering
-  const [tripTypeFilter, setTripTypeFilter] = useState<'all' | 'day' | 'overnight'>('all');
+  const [tripTypeFilter, setTripTypeFilter] = useState<'all' | 'day' | 'overnight'>('day');
   const [sectionFilter, setSectionFilter] = useState<'all' | PackingSectionId>('all');
 
   // Which checklist sections are open
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({ 'absolutes': true });
-  const toggleSection = (id: string) => setOpenSections((p) => ({ ...p, [id]: !p[id] }));
+  const toggleSection = (id: string) => setOpenSections((p) => (p[id] ? {} : { [id]: true }));
+  const [openTips, setOpenTips] = useState<Record<string, boolean>>({});
+  const [showMore, setShowMore] = useState(false);
+  const [showAddForm, setShowAddForm] = useState(false);
 
   // Custom Item Form
   const [newItemText, setNewItemText] = useState('');
@@ -597,177 +600,79 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
           {/* Packing checklist */}
           <div className="lg:col-span-8 space-y-6">
             <div className="bg-stone-900/80 rounded-3xl p-6 sm:p-8 border border-stone-800 space-y-6 shadow-lg">
-              {/* Header & Mode Switcher */}
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
+              {/* Header */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xl">🧳</span>
-                    <h3 className="font-serif-heading text-2xl font-bold text-stone-100">
+                    <span className="text-xl shrink-0">🧳</span>
+                    <h3 className="font-serif-heading text-xl sm:text-2xl font-bold text-stone-100 leading-tight">
                       Road Trip Packing Checklist
                     </h3>
                   </div>
                   <p className="text-xs text-stone-400">
-                    Pick a day trip or an overnight, then tick things off as you pack. Your checkmarks stay on your own phone and are never sent anywhere.
+                    Tick things off as you pack. Your checkmarks stay on your own phone.
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="relative shrink-0">
                   <button
-                    onClick={handleCopyPackingList}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium transition-colors border border-stone-700/50"
+                    type="button"
+                    onClick={() => setShowMore((v) => !v)}
+                    aria-expanded={showMore}
+                    className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium border border-stone-700/50"
                   >
-                    {copiedChecklist ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
-                    <span>{copiedChecklist ? 'Copied!' : 'Copy'}</span>
+                    More
                   </button>
-
-                  <button type="button" onClick={() => downloadText('Road Trip Packing List.txt', getPackingListText())}
-                    className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium border border-stone-700/50">
-                    Download
-                  </button>
-                  <button type="button" onClick={() => printText(getPackingListText())}
-                    className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium border border-stone-700/50">
-                    Print
-                  </button>
-                  <button
-                    onClick={onResetPackingList}
-                    className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-400 hover:text-stone-200 transition-colors border border-stone-700/50"
-                    title="Reset All Checkboxes"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                  </button>
+                  {showMore && (
+                    <div className="absolute right-0 mt-2 w-40 rounded-xl bg-stone-900 border border-stone-700 shadow-xl z-30 overflow-hidden text-sm text-stone-200">
+                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800" onClick={() => { handleCopyPackingList(); setShowMore(false); }}>
+                        {copiedChecklist ? 'Copied!' : 'Copy list'}
+                      </button>
+                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800" onClick={() => { downloadText('Road Trip Packing List.txt', getPackingListText()); setShowMore(false); }}>
+                        Download
+                      </button>
+                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800" onClick={() => { printText(getPackingListText()); setShowMore(false); }}>
+                        Print
+                      </button>
+                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800 border-t border-stone-800" onClick={() => { if (window.confirm('Clear all your checkmarks and start over?')) onResetPackingList(); setShowMore(false); }}>
+                        Start over
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Filters & Control Bar */}
-              <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-4">
-                {/* 1. Category / Section Tabs */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono-code uppercase text-amber-400 font-bold tracking-wider">
-                      Browse By Category:
-                    </span>
-                    <span className="text-[11px] text-stone-500 font-mono-code">
-                      15 Checklists
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <button
-                      onClick={() => setSectionFilter('all')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
-                        sectionFilter === 'all'
-                          ? 'bg-amber-500 text-stone-950 font-bold shadow'
-                          : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
-                      }`}
-                    >
-                      All Categories ({packingItems.length})
-                    </button>
-                    {PACKING_SECTIONS_CONFIG.map((sec) => {
-                      const count = packingItems.filter((i) => getItemSection(i) === sec.id).length;
-                      const isSelected = sectionFilter === sec.id;
-                      return (
-                        <button
-                          key={sec.id}
-                          onClick={() => setSectionFilter(sec.id)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5 ${
-                            isSelected
-                              ? 'bg-amber-600 text-stone-950 font-bold shadow'
-                              : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
-                          }`}
-                        >
-                          <span>{sec.icon}</span>
-                          <span>{sec.title}</span>
-                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-stone-950/40 text-stone-950' : 'bg-stone-800 text-stone-400'}`}>
-                            {count}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 2. Trip Type, Audience, and Diaper Stage Toggles */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-stone-850">
-                  <div className="flex flex-wrap items-center gap-3">
-                    {/* Trip Mode */}
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono-code uppercase text-stone-400 font-medium">Trip:</span>
-                      <div className="inline-flex rounded-xl bg-stone-900 p-1 border border-stone-800 text-xs">
-                        <button
-                          onClick={() => setTripTypeFilter('all')}
-                          className={`px-2.5 py-1 rounded-lg transition-all ${
-                            tripTypeFilter === 'all' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'text-stone-400'
-                          }`}
-                        >
-                          Both
-                        </button>
-                        <button
-                          onClick={() => setTripTypeFilter('day')}
-                          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
-                            tripTypeFilter === 'day' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'text-stone-400'
-                          }`}
-                        >
-                          <span>☀️</span>
-                          <span>Day Only</span>
-                        </button>
-                        <button
-                          onClick={() => setTripTypeFilter('overnight')}
-                          className={`px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 ${
-                            tripTypeFilter === 'overnight' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'text-stone-400'
-                          }`}
-                        >
-                          <span>🌙</span>
-                          <span>Overnight</span>
-                        </button>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* Helpful mode descriptor */}
-                <div className="text-[11px] text-stone-400 bg-stone-900/60 px-3.5 py-2.5 rounded-xl border border-stone-850 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {sectionFilter !== 'all' ? (
-                      <span>{PACKING_SECTIONS_CONFIG.find((s) => s.id === sectionFilter)?.icon} <strong>{PACKING_SECTIONS_CONFIG.find((s) => s.id === sectionFilter)?.title}:</strong> {PACKING_SECTIONS_CONFIG.find((s) => s.id === sectionFilter)?.subtitle}.</span>
-                    ) : tripTypeFilter === 'day' ? (
-                      <span>☀️ <strong>Day Trip:</strong> Only the items you need for a trip home the same day.</span>
-                    ) : tripTypeFilter === 'overnight' ? (
-                      <span>🌙 <strong>Overnight:</strong> Everything for the trip, including pajamas and bedtime items.</span>
-                    ) : (
-                      <span>🎒 <strong>Road Trip List:</strong> Fifteen checklists you can open one at a time. Tap a heading to open it.</span>
-                    )}
-                  </div>
-                  <span className="flex items-center gap-3 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setOpenSections(Object.fromEntries(PACKING_SECTIONS_CONFIG.map((s) => [s.id, true])))}
-                      className="text-amber-300 underline underline-offset-2"
-                    >
-                      Open all
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setOpenSections({})}
-                      className="text-amber-300 underline underline-offset-2"
-                    >
-                      Close all
-                    </button>
-                    <span className="text-amber-400/90 font-mono-code font-bold">
-                      {filteredPackingItems.length} items shown
-                    </span>
-                  </span>
-                </div>
+              {/* Trip type */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTripTypeFilter('day')}
+                  className={`py-3 rounded-xl text-sm transition-all ${
+                    tripTypeFilter === 'day' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'bg-stone-900 text-stone-300 border border-stone-800'
+                  }`}
+                >
+                  ☀️ Day trip
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTripTypeFilter('overnight')}
+                  className={`py-3 rounded-xl text-sm transition-all ${
+                    tripTypeFilter === 'overnight' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'bg-stone-900 text-stone-300 border border-stone-800'
+                  }`}
+                >
+                  🌙 Overnight
+                </button>
               </div>
 
               {/* Progress bar */}
-              <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 space-y-2">
+              <div className="sticky top-24 z-20 px-4 py-2.5 rounded-xl bg-stone-950/95 border border-stone-800 backdrop-blur space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-mono-code">
-                  <span className="text-stone-400">Packed & Ready to Load:</span>
+                  <span className="text-stone-400">Packed</span>
                   <span className="font-bold text-amber-300">
-                    {packedCount} / {totalCount} Packed ({progressPercent}%)
+                    {packedCount} of {totalCount}
                   </span>
                 </div>
-                <div className="w-full h-3 rounded-full bg-stone-900 overflow-hidden border border-stone-800">
+                <div className="w-full h-1.5 rounded-full bg-stone-900 overflow-hidden">
                   <div
                     className="h-full bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-500 rounded-full transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
@@ -802,7 +707,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                           type="button"
                           onClick={() => toggleSection(sec.id)}
                           aria-expanded={isOpen}
-                          className={`w-full text-left p-4 bg-gradient-to-r ${sec.headerGradient} ${isOpen ? 'border-b border-stone-800/80' : ''} flex flex-wrap items-center justify-between gap-3 cursor-pointer`}
+                          className={`w-full text-left p-4 bg-gradient-to-r ${sec.headerGradient} ${isOpen ? 'border-b border-stone-800/80' : ''} flex items-center justify-between gap-3 cursor-pointer`}
                         >
                           <div className="flex items-center gap-2.5">
                             <span className="text-xl">{sec.icon}</span>
@@ -811,19 +716,13 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                                 <h4 className="font-serif-heading text-lg font-bold text-stone-100">
                                   {sec.title}
                                 </h4>
-                                <span className={`text-[10px] font-mono-code px-2 py-0.5 rounded-full border ${sec.badgeColor} uppercase font-bold`}>
-                                  {sec.badge}
-                                </span>
                               </div>
-                              <p className="text-[11px] text-stone-400 leading-tight">
-                                {sec.subtitle}
-                              </p>
                             </div>
                           </div>
 
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-mono-code text-stone-400 bg-stone-900/80 px-2.5 py-1 rounded-lg border border-stone-800">
-                              <strong className="text-amber-300">{secPackedCount}</strong>/{secTotalCount} Packed
+                              <strong className="text-amber-300">{secPackedCount}</strong>/{secTotalCount}
                             </span>
                             <ChevronDown className={`w-5 h-5 text-amber-300 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                           </div>
@@ -836,7 +735,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                               key={item.id}
                               id={`packing-item-${item.id}`}
                               onClick={() => onTogglePackingItem(item.id)}
-                              className={`p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                              className={`px-3 py-2.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
                                 item.packed
                                   ? 'bg-amber-950/15 border-amber-900/30 text-stone-400'
                                   : 'bg-stone-900/70 border-stone-800 hover:border-amber-700/50 text-stone-200'
@@ -853,41 +752,32 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
 
                                 <div className="space-y-1">
                                   <span className={`text-sm block leading-snug ${item.packed ? 'line-through opacity-70' : 'font-medium'}`}>
-                                    {item.text}
+                                    {item.isKidEssential && <span className="mr-1" title="Kid essential">🦊</span>}{item.text}
                                   </span>
 
-                                  {/* Insightful & humorous tip quote */}
-                                  {item.tip && (
-                                    <div className="text-[11px] text-amber-300/90 italic flex items-center gap-1.5 font-serif-heading">
-                                      <span className="text-amber-400 shrink-0 text-xs">💡</span>
-                                      <span>"{item.tip}"</span>
+                                  {item.tip && openTips[item.id] && (
+                                    <div className="text-[12px] text-amber-300/90 italic font-serif-heading pt-0.5">
+                                      “{item.tip}”
                                     </div>
                                   )}
-
-                                  {/* Badges / metadata */}
-                                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono-code pt-0.5">
-                                    {item.isKidEssential && (
-                                      <span className="text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-600/40 font-bold flex items-center gap-1">
-                                        <span>🦊</span>
-                                        <span>Kid Essential</span>
-                                      </span>
-                                    )}
-                                    {item.tripType === 'overnight' && (
-                                      <span className="text-indigo-300 bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-700/40 flex items-center gap-1">
-                                        <span>🌙</span>
-                                        <span>Overnight Only</span>
-                                      </span>
-                                    )}
-                                    {item.subType && (
-                                      <span className="text-stone-400 bg-stone-800/80 px-2 py-0.5 rounded border border-stone-700/50 uppercase">
-                                        {item.subType}
-                                      </span>
-                                    )}
-                                  </div>
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-2 shrink-0 self-end sm:self-center pl-8 sm:pl-0">
+                              <div className="flex items-center gap-1 shrink-0">
+                                {item.tip && (
+                                  <button
+                                    type="button"
+                                    aria-label="Show Memaw's tip"
+                                    aria-expanded={!!openTips[item.id]}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setOpenTips((p) => ({ ...p, [item.id]: !p[item.id] }));
+                                    }}
+                                    className={`p-1 text-sm leading-none ${openTips[item.id] ? 'opacity-100' : 'opacity-50 hover:opacity-100'}`}
+                                  >
+                                    💡
+                                  </button>
+                                )}
                                 {item.isCustom && (
                                   <button
                                     type="button"
@@ -912,7 +802,15 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
               </div>
 
               {/* Add Custom Item form */}
-              <form onSubmit={handleAddNewItem} className="pt-6 border-t border-stone-800 space-y-3">
+              {!showAddForm && (
+                <div className="pt-4 border-t border-stone-800">
+                  <button type="button" onClick={() => setShowAddForm(true)} className="flex items-center gap-1.5 text-sm text-amber-400 hover:text-amber-300">
+                    <Plus className="w-4 h-4" />
+                    <span>Add your own item</span>
+                  </button>
+                </div>
+              )}
+              {showAddForm && (<form onSubmit={handleAddNewItem} className="pt-6 border-t border-stone-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono-code uppercase text-amber-400 font-semibold flex items-center gap-1.5">
                     <Plus className="w-3.5 h-3.5" />
@@ -971,7 +869,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
                     <span>Add Item</span>
                   </button>
                 </div>
-              </form>
+              </form>)}
             </div>
           </div>
 
