@@ -84,7 +84,7 @@ p{margin:0 0 1.1em}
 .card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--parch);transition:transform .2s,border-color .2s,box-shadow .2s}
 a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-shadow:0 16px 40px var(--shadow),0 0 0 1px rgba(229,144,63,.15);color:var(--parch)}
 .card-img{aspect-ratio:16/8;background-size:cover;background-position:center;border-bottom:1px solid var(--line)}
-.kits-img{background-position:center 30%}
+.kits-img{background-position:center 45%;aspect-ratio:3/2}
 .card-body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;flex:1}
 .card h2{font-size:1.55rem;margin-bottom:.6rem}
 .card h3{font-size:1.3rem;margin-bottom:.5rem}
