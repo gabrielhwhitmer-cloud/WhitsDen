@@ -12,7 +12,7 @@
 <meta property="og:title" content="Despair · Whit’s Den">
 <meta property="og:description" content="“Golgatha, Afar and Bereft: three voices at the foot of the cross.” Despair, a poem from The Denfire at Whit’s Den.">
 <meta property="og:url" content="https://www.whitsden.com/denfire/despair/">
-<meta property="og:image" content="https://www.whitsden.com/assets/og.jpg">
+<meta property="og:image" content="https://www.whitsden.com/assets/poems/despair.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png" sizes="64x64">
@@ -21,9 +21,10 @@
 <link rel="preload" href="/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;d.className+=" js";try{var s=localStorage.getItem("wd-theme");if(s==="day"||s==="dusk"||s==="night"){d.setAttribute("data-theme",s);return}}catch(e){}var n=new Date(),h=n.getHours()+n.getMinutes()/60,y=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5),k=Math.cos(2*Math.PI*(y-172)/365),sr=6.5-1.3*k,ss=18.5+1.5*k,t="night";if(h>=sr+1&&h<ss-1.5)t="day";else if((h>=sr-1&&h<sr+1)||(h>=ss-1.5&&h<ss+1.5))t="dusk";d.setAttribute("data-theme",t)})()</script>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/denfire.css">
 
 </head>
-<body class="">
+<body class="denfire-poem-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
@@ -37,14 +38,27 @@
 </header>
 <main id="main">
 
-<article class="reading poem-page">
+<article class="reading poem-page denfire-reader" data-poem="despair">
   <header class="poem-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/denfire/">The Denfire</a><span class="sep">/</span><span aria-current="page">Despair</span></nav>
     <h1>Despair</h1>
     <div class="ornament" aria-hidden="true"><span></span><svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-6.5.3 2 1.2 3 2.2 3.5C9.5 9 10.5 4.5 12 1z" fill="currentColor"/><path d="M12 15c.6 2.4 3 3.4 3 6a3 3 0 0 1-6 0c0-1.6 1.4-2.6 3-6z" fill="#fff4dc" opacity=".75"/></svg><span></span></div>
   </header>
+  <div class="reader-tools" hidden role="group" aria-label="Reading tools">
+    <div class="reader-actions">
+      <button type="button" data-action="smaller" aria-label="Decrease text size">A−</button>
+      <button type="button" data-action="larger" aria-label="Increase text size">A+</button>
+      <button type="button" data-action="focus" aria-pressed="false">Quiet mode</button>
+      <button type="button" data-action="save" aria-pressed="false">Save poem</button>
+      <button type="button" data-action="listen" hidden>Read aloud</button>
+      <button type="button" data-action="stop" hidden>Stop</button>
+    </div>
+    <div class="reader-progress"><progress max="100" value="0" aria-label="Reading progress"></progress><span>0%</span></div>
+    <button type="button" data-action="resume" hidden>Resume reading</button>
+    <p class="reader-status" role="status"></p>
+  </div>
   <img class="poem-art" src="/assets/poems/despair.webp" width="1400" height="933" alt="Illustration for the poem Despair">
-  <section class="poem-part"><h2>Golgatha</h2>
+  <div class="reader-text"><section class="poem-part"><h2>Golgatha</h2>
 <div class="poem"><p class="stanza">From this cypress cross I hang,<br>My feet pressed against rough wood.<br>The hillside blurs before my eyes,<br>As life drains out like crimson flood.</p><p class="stanza">Once they brought me gifts and praise,<br>Now thorns encircle like a crown.<br>The nails that pierce my hands and feet<br>Hold prophecy's weight, pressing down.</p><p class="stanza">I struggle for each shallow breath.<br>The pain transcends all mortal bounds,<br>Yet through this agony I see<br>My father's plan in all that surrounds.</p><p class="stanza">My mother stands in silent grief,<br>Her robes now stained with mud and tears,<br>While father watches from afar,<br>Across the veil of heaven's spheres.</p><p class="stanza">I feel my strength begin to wane.<br>My mission nearly at its end.<br>The burden of all human sin<br>Upon my broken shoulders bend.</p><p class="stanza">"Father, forgive them," I whisper,<br>Though they know not what they do.<br>My final breath escapes in prayer,<br>This sacrifice both old and new.</p><p class="stanza">Darkness falls across my vision,<br>The veil between worlds grows thin.<br>My body fails its earthly purpose,<br>As death finally enters in.</p><p class="stanza">The soldier's spear finds my side.<br>Blood and water flow as one.<br>The covenant sealed in crimson tide,<br>The father's will at last is done.</p><p class="stanza">My mother's anguished cries aloud<br>As they lower me to the ground.<br>Her hands reach out but are forbidden<br>To touch what soldiers now surround.</p><p class="stanza">Soon she'll wrap me in clean linen,<br>With spices, tears, and tender care,<br>While I traverse the shadowed valley<br>To complete what I came to bear.</p><p class="stanza">This suffering will soon be memory,<br>This cross a symbol, not an end.<br>Three days hence, the dawn will break,<br>And death itself shall I transcend.</p></div>
 </section>
 <section class="poem-part"><h2>Afar</h2>
@@ -52,7 +66,7 @@
 </section>
 <section class="poem-part"><h2>Bereft</h2>
 <div class="poem"><p class="stanza">On a hillside I once stood,<br>In muck and mud that stained my feet,<br>Where my son hung on cypress wood,<br>His precious blood pooling beneath.</p><p class="stanza">The gifts he once received with joy<br>Are now mocked by thorns upon his head.<br>They told me I would bear this boy,<br>But spoke not of this path he'd tread.</p><p class="stanza">I stand transfixed, my heart breaking,<br>As my child struggles for each breath.<br>My arms, that once cradled him, aching,<br>To shield him from approaching death.</p><p class="stanza">"Father, forgive them," he whispers,<br>Then draws his final labored sigh.<br>The light leaves eyes I've loved forever,<br>As I watch my firstborn die.</p><p class="stanza">They pierce the heart I once nurtured,<br>Inside my womb so long ago.<br>My boy, my hope, my cherished treasure,<br>Now cold as evening shadows grow.</p><p class="stanza">My knees give way to crushing grief,<br>I fall, weeping to the ground.<br>My robes now soaked in blood and tears,<br>The son I bore, no more earth-bound.</p><p class="stanza">The guards cut loose his broken body,<br>He falls lifeless where I kneel.<br>The child I carried now lies before me—<br>This nightmare cannot be real.</p><p class="stanza">I reach with trembling mother's hands,<br>To touch the face I've kissed since birth.<br>A soldier blocks with stern command,<br>Denying comfort's final worth.</p><p class="stanza">The spear that pierced my son's pure heart<br>Now threatens should I disobey.<br>Though I formed each perfect part,<br>I'm kept from him in cruel dismay.</p><p class="stanza">I struggle upright, legs unsteady.<br>Another woman lends her strength.<br>Together, in our shared grief, ready<br>To give him peace at day's length.</p><p class="stanza">Through tears that blind, I softly plead,<br>"Let me tend my firstborn son.<br>Let me wrap him as a mother must."<br>My final act of love begun.</p></div>
-</section>
+</section></div>
   <div class="ornament" aria-hidden="true"><span></span><svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-6.5.3 2 1.2 3 2.2 3.5C9.5 9 10.5 4.5 12 1z" fill="currentColor"/><path d="M12 15c.6 2.4 3 3.4 3 6a3 3 0 0 1-6 0c0-1.6 1.4-2.6 3-6z" fill="#fff4dc" opacity=".75"/></svg><span></span></div>
   <nav class="prevnext" aria-label="More poems"><a class="pn-prev" href="/denfire/times-like-these/"><small>← Previous</small><strong>Times Like These</strong></a><a class="pn-next" href="/denfire/courage/"><small>Next →</small><strong>Courage</strong></a></nav>
   <p class="back"><a href="/denfire/">← All poems in The Denfire</a></p>
@@ -88,5 +102,6 @@
 </footer>
 <script src="/site.js" defer></script>
 <script src="/assets/seasonal.js" defer></script>
+<script src="/assets/denfire.js" defer></script>
 </body>
 </html>

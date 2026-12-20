@@ -89,6 +89,8 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
         for label, href in NAV
     )
     canonical = f"{SITE}{path}"
+    denfire_style = '<link rel="stylesheet" href="/assets/denfire.css">' if body_class.startswith("denfire-") else ""
+    denfire_script = '<script src="/assets/denfire.js" defer></script>' if body_class.startswith("denfire-") else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -111,7 +113,7 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
 <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){{var d=document.documentElement;d.className+=" js";try{{var s=localStorage.getItem("wd-theme");if(s==="day"||s==="dusk"||s==="night"){{d.setAttribute("data-theme",s);return}}}}catch(e){{}}var n=new Date(),h=n.getHours()+n.getMinutes()/60,y=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5),k=Math.cos(2*Math.PI*(y-172)/365),sr=6.5-1.3*k,ss=18.5+1.5*k,t="night";if(h>=sr+1&&h<ss-1.5)t="day";else if((h>=sr-1&&h<sr+1)||(h>=ss-1.5&&h<ss+1.5))t="dusk";d.setAttribute("data-theme",t)}})()</script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{denfire_style and chr(10) + denfire_style}
 {jsonld}
 </head>
 <body class="{body_class}">
@@ -158,7 +160,7 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
   </div>
 </footer>
 <script src="/site.js" defer></script>
-<script src="/assets/seasonal.js" defer></script>
+<script src="/assets/seasonal.js" defer></script>{denfire_script and chr(10) + denfire_script}
 </body>
 </html>
 """
@@ -333,35 +335,68 @@ def build():
                               path="/", body=home, body_class="home", jsonld=org))
 
     # ---- denfire index
-    cards = "".join(poem_card(p) for p in poems)
+    cards = "".join(denfire_card(p) for p in poems)
     idx = f"""
-<section class="page-hero denfire-hero">
-  <img src="/assets/banner-denfire.webp" width="1983" height="793" alt="The Denfire: Stories. Poems. Thoughts. From the den.">
+<section class="denfire-welcome wrap">
+  <div class="denfire-welcome-copy">
+    <h1 class="denfire-visually-hidden">The Denfire</h1>
+    <p class="denfire-invitation">Come sit by the fire.</p>
+    <p>A quiet place for poetry, stories and reflections on faith, family and the passing of time.</p>
+    <a class="btn ghost" href="#poetry">Browse the poems</a>
+  </div>
+  <img src="/assets/banner-denfire-16x9.webp" width="1672" height="941" alt="">
 </section>
-<section class="wrap section">
-  <div class="section-head center"><p class="eyebrow">Poems and reflections</p><h1>The Denfire</h1></div>
-  <div class="cards three">{cards}</div>
+<section class="wrap section denfire-library" id="poetry">
+  <div class="denfire-library-head">
+    <h2>Poetry</h2>
+    <span class="denfire-count">{len(poems)} poems</span>
+  </div>
+  <div class="denfire-filters" hidden role="group" aria-label="Browse poems by theme">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="nature" aria-pressed="false">Nature</button>
+    <button type="button" data-filter="faith" aria-pressed="false">Faith</button>
+    <button type="button" data-filter="family" aria-pressed="false">Family</button>
+    <button type="button" data-filter="hope" aria-pressed="false">Hope</button>
+    <button type="button" data-filter="struggle" aria-pressed="false">Struggle</button>
+    <button type="button" data-filter="saved" aria-pressed="false">Saved</button>
+  </div>
+  <p class="denfire-local-note" hidden>Saved poems and reading progress are kept on this device.</p>
+  <div class="cards three denfire-grid">{cards}</div>
+  <p class="denfire-empty" hidden role="status">No poems in this collection yet.</p>
 </section>"""
     write("denfire/index.html", page(title="The Denfire", desc="Poems and reflections from The Denfire at Whit’s Den: Dawn, Dusk, Mountainside, Today, Times Like These, Despair, Courage, Tick Tock and Unchained.",
-                                     path="/denfire/", body=idx, active="/denfire/", og_image="/assets/og.jpg"))
+                                     path="/denfire/", body=idx, active="/denfire/", og_image="/assets/og.jpg", body_class="denfire-library-page"))
 
     # ---- poem pages
     for i, p in enumerate(poems):
         body = f"""
-<article class="reading poem-page">
+<article class="reading poem-page denfire-reader" data-poem="{attr(p['slug'])}">
   <header class="poem-head">
     {crumbs([("Home", "/"), ("The Denfire", "/denfire/"), (p["title"], None)])}
     <h1>{esc(p["title"])}</h1>
     {ORNAMENT}
   </header>
+  <div class="reader-tools" hidden role="group" aria-label="Reading tools">
+    <div class="reader-actions">
+      <button type="button" data-action="smaller" aria-label="Decrease text size">A−</button>
+      <button type="button" data-action="larger" aria-label="Increase text size">A+</button>
+      <button type="button" data-action="focus" aria-pressed="false">Quiet mode</button>
+      <button type="button" data-action="save" aria-pressed="false">Save poem</button>
+      <button type="button" data-action="listen" hidden>Read aloud</button>
+      <button type="button" data-action="stop" hidden>Stop</button>
+    </div>
+    <div class="reader-progress"><progress max="100" value="0" aria-label="Reading progress"></progress><span>0%</span></div>
+    <button type="button" data-action="resume" hidden>Resume reading</button>
+    <p class="reader-status" role="status"></p>
+  </div>
   <img class="poem-art" src="/assets/poems/{p['slug']}.webp" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
-  {render_poem(p)}
+  <div class="reader-text">{render_poem(p)}</div>
   {ORNAMENT}
   {prevnext(poems, i, "/denfire/", "poems")}
   <p class="back"><a href="/denfire/">← All poems in The Denfire</a></p>
 </article>"""
         desc = f"“{p['teaser']}” {p['title']}, a poem from The Denfire at Whit’s Den."
-        write(f"denfire/{p['slug']}/index.html", page(title=p["title"], desc=desc[:300], path=f"/denfire/{p['slug']}/", body=body, active="/denfire/"))
+        write(f"denfire/{p['slug']}/index.html", page(title=p["title"], desc=desc[:300], path=f"/denfire/{p['slug']}/", body=body, active="/denfire/", body_class="denfire-poem-page", og_image=f"/assets/poems/{p['slug']}.webp"))
         urls.append(f"/denfire/{p['slug']}/")
 
     # ---- kits index
@@ -542,6 +577,27 @@ def build():
     write("_headers", "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/*\n  Cache-Control: public, max-age=2592000\n"
                       "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
     print(f"built {len(urls)} pages -> {OUT}")
+
+
+POEM_THEMES = {
+    "dawn": ("nature", "hope"),
+    "dusk": ("nature",),
+    "mountainside": ("nature",),
+    "today": ("hope", "faith"),
+    "times-like-these": ("nature", "family", "hope"),
+    "despair": ("faith", "struggle"),
+    "courage": ("hope", "struggle", "family"),
+    "tick-tock": ("struggle",),
+    "unchained": ("faith", "hope", "struggle"),
+}
+
+
+def denfire_card(p):
+    themes = " ".join(POEM_THEMES.get(p["slug"], ()))
+    return f'''<article class="denfire-entry" data-themes="{attr(themes)}" data-poem="{attr(p['slug'])}">
+  {poem_card(p)}
+  <button class="denfire-save" type="button" aria-pressed="false" aria-label="Save {attr(p['title'])}" hidden>Save</button>
+</article>'''
 
 
 def poem_card(p):
