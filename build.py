@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "dist"
-SITE = "https://whitsden.com"
+SITE = "https://www.whitsden.com"
 EMAIL = "papawhit@whitsden.com"
 FORM = ("https://docs.google.com/forms/d/e/"
         "1FAIpQLSflAk67HYCef4-f6I36mRLnwMPiSLT1Q7-wNcg87pJxrvGyJA/viewform")
@@ -327,7 +327,7 @@ def build():
 </section>
 """
     org = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite",'
-           '"name":"Whit’s Den","url":"https://whitsden.com/","description":"Stories, poems, novels and reflections from one family’s den."}</script>')
+           '"name":"Whit’s Den","url":"https://www.whitsden.com/","description":"Stories, poems, novels and reflections from one family’s den."}</script>')
     write("index.html", page(title="Whit’s Den", desc="Stories, poems, novels and reflections from Whit’s Den. Poems from The Denfire and bedtime adventures with Maisie and Archie.",
                               path="/", body=home, body_class="home", jsonld=org))
 
