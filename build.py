@@ -358,9 +358,7 @@ def build():
     <button type="button" data-filter="family" aria-pressed="false">Family</button>
     <button type="button" data-filter="hope" aria-pressed="false">Hope</button>
     <button type="button" data-filter="struggle" aria-pressed="false">Struggle</button>
-    <button type="button" data-filter="saved" aria-pressed="false">Saved</button>
   </div>
-  <p class="denfire-local-note" hidden>Saved poems and reading progress are kept on this device.</p>
   <div class="cards three denfire-grid">{cards}</div>
   <p class="denfire-empty" hidden role="status">No poems in this collection yet.</p>
 </section>"""
@@ -381,13 +379,8 @@ def build():
       <button type="button" data-action="smaller" aria-label="Decrease text size">A−</button>
       <button type="button" data-action="larger" aria-label="Increase text size">A+</button>
       <button type="button" data-action="focus" aria-pressed="false">Quiet mode</button>
-      <button type="button" data-action="save" aria-pressed="false">Save poem</button>
-      <button type="button" data-action="listen" hidden>Read aloud</button>
-      <button type="button" data-action="stop" hidden>Stop</button>
     </div>
     <div class="reader-progress"><progress max="100" value="0" aria-label="Reading progress"></progress><span>0%</span></div>
-    <button type="button" data-action="resume" hidden>Resume reading</button>
-    <p class="reader-status" role="status"></p>
   </div>
   <img class="poem-art" src="/assets/poems/{p['slug']}.webp" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
   <div class="reader-text">{render_poem(p)}</div>
@@ -596,7 +589,6 @@ def denfire_card(p):
     themes = " ".join(POEM_THEMES.get(p["slug"], ()))
     return f'''<article class="denfire-entry" data-themes="{attr(themes)}" data-poem="{attr(p['slug'])}">
   {poem_card(p)}
-  <button class="denfire-save" type="button" aria-pressed="false" aria-label="Save {attr(p['title'])}" hidden>Save</button>
 </article>'''
 
 
