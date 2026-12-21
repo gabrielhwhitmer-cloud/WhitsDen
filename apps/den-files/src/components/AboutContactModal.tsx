@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Mail, Send, Compass, Sparkles, Check, ExternalLink, MapPin } from 'lucide-react';
+import { X, Mail, Send, Compass } from 'lucide-react';
 
 interface AboutContactModalProps {
   isOpen: boolean;
@@ -68,21 +68,14 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
             <Mail className="w-4 h-4 text-amber-400" />
             <span>Send a Note to Papa Whit</span>
           </h4>
-          <p className="text-stone-400">Questions, a story to share, or just a hello from the porch? Email is the best way to reach the den.</p>
+          <p className="text-stone-400">Questions, a story to share, or just a hello from the porch? Use our contact form to reach the den.</p>
           <div className="flex flex-wrap gap-2">
             <a
-              href="mailto:papawhit@whitsden.com"
+              href="https://www.whitsden.com/contact/"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold"
             >
               <Send className="w-4 h-4" />
-              <span>papawhit@whitsden.com</span>
-            </a>
-            <a
-              href="https://www.whitsden.com/contact/"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-700 text-stone-200 hover:border-amber-600/60"
-            >
-              <span>Contact page</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Contact form</span>
             </a>
           </div>
         </div>

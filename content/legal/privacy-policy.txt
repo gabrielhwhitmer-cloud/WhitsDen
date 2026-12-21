@@ -28,7 +28,7 @@ We do not sell or rent information you provide to us.
 Please do not submit passwords, financial information, medical information, or other sensitive personal information through the contact form.
 ## 3. Contact Form
 Whit’s Den may use a third-party service to process contact-form submissions.
-Information submitted through the contact form may be transmitted to the service provider and delivered to @@emailinline or another Whit’s Den account used to manage inquiries.
+Information submitted through the contact form may be transmitted to the service provider and delivered to a Whit’s Den account used to manage inquiries.
 Information submitted through the contact form is used for the purpose of handling your inquiry and is not sold or rented to third parties.
 Third-party services used to operate the contact form may have their own privacy policies and terms. Whit’s Den does not control the privacy practices of those services.
 ### Contact Form Privacy Notice
@@ -47,7 +47,7 @@ Whit’s Den does not control the privacy practices of third-party services and 
 Whit’s Den is designed to be family-friendly and may contain stories, characters, artwork, and other content that is appropriate for children and families.
 We do not knowingly request personal information from children under 13 through the Website.
 The contact form is intended for visitors who are old enough to use the form appropriately and should not be used by children under 13 to submit personal information without the involvement of a parent or legal guardian.
-If you believe that a child has provided personal information to Whit’s Den without appropriate parental involvement, please contact us at @@emailinline.
+If you believe that a child has provided personal information to Whit’s Den without appropriate parental involvement, please contact us through the @@contactinline.
 We will review the situation and, where appropriate, take reasonable steps to delete the information.
 ## 7. How We Use Information
 Information collected through the Website may be used to:
@@ -86,7 +86,7 @@ These rights may include the ability to:
 - Object to or restrict certain uses of personal information
 - Request information about how personal information is collected or used
 To make a privacy-related request, contact us at:
-@@email
+@@contact
 We will review and respond to legitimate privacy-related requests in accordance with applicable law.
 ## 12. Do Not Sell or Share
 Whit’s Den does not sell personal information.
