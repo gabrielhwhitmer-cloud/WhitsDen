@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 OUT = ROOT / "dist"
 SITE = "https://www.whitsden.com"
-EMAIL = "papawhit@whitsden.com"
 FORM = ("https://docs.google.com/forms/d/e/"
         "1FAIpQLSflAk67HYCef4-f6I36mRLnwMPiSLT1Q7-wNcg87pJxrvGyJA/viewform")
 YEAR_RANGE = "2022–2026"
@@ -149,7 +148,6 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
       <p class="foot-h">Good to know</p>
       <a href="/terms-of-use/">Terms of Use</a>
       <a href="/privacy-policy/">Privacy Policy</a>
-      <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="https://bedtime.whitsden.com" rel="noopener">Goodnight Gospel</a>
     </div>
   </div>
@@ -494,7 +492,7 @@ def build():
   </div>
 </section>
 <section class="wrap section narrow">
-  <p>You can write directly to <a href="mailto:{EMAIL}">{EMAIL}</a>, or use the form below. Please don’t send passwords, financial details, or other sensitive personal information. See the <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.</p>
+  <p>Use the form below to send us a message. Please don’t send passwords, financial details, or other sensitive personal information. See the <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms-of-use/">Terms of Use</a>.</p>
   <div class="form-frame">
     <iframe src="{FORM}?embedded=true" title="Contact Whit’s Den (Google Form)" loading="lazy" height="1100">
       Loading… <a href="{FORM}">Open the contact form</a>
@@ -526,12 +524,12 @@ def build():
                 out.append(f"<li>{esc(line[2:])}</li>")
             else:
                 close_list()
-                if line.strip() == "@@email":
-                    out.append(f'<p><a href="mailto:{EMAIL}">{EMAIL}</a></p>')
+                if line.strip() == "@@contact":
+                    out.append('<p><a href="/contact/">Contact form</a></p>')
                 elif line.strip() == "@@contactblock":
-                    out.append(f'<p>Whit’s Den<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Website: <a href="/">whitsden.com</a></p>')
+                    out.append('<p>Whit’s Den<br>Contact: <a href="/contact/">Contact form</a><br>Website: <a href="/">whitsden.com</a></p>')
                 else:
-                    t = esc(line).replace("@@emailinline", f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
+                    t = esc(line).replace("@@contactinline", '<a href="/contact/">contact form</a>')
                     out.append(f"<p>{t}</p>")
         close_list()
         lb = f"""
