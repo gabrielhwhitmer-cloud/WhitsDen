@@ -34,16 +34,6 @@ poems/thomas | dusk house road
 poems/pocketknife | day oak river
 poems/grace-before-leftovers | night house
 poems/the-ridge-at-night | night mountains house
-stories/junipers-twelfth | autumn forest hedgehog
-stories/papas-pancake | dawn house fox2
-stories/papaw-and-the-squirrel | day windmill oak
-stories/the-invisible-fox | day house fox1 flowers
-stories/clouds-for-sale | day meadow gnome fox1 mountains
-stories/forty-one-frogs | storm house river rain
-stories/the-goose-at-the-gate | day road fox2 flowers
-stories/the-downhill-race | autumn mountains road fox2
-stories/mrs-hoots-spectacles | night oak owl moon
-stories/staying-up-till-midnight | winter house snow fox2
 poems/the-ladder | day house oak
 poems/what-the-dog-knows | dawn house meadow
 poems/gravel | dusk road mountains
@@ -64,16 +54,6 @@ poems/the-blessing-of-being-wrong | autumn forest road
 poems/firewood-poem-for-a-friend | winter house road
 poems/shooting-stars | night mountains fireflies
 poems/last-one-up | night house
-stories/archie-reads-a-word | day road fox1
-stories/the-traveling-umbrella | storm road rain
-stories/tobys-best-stick | autumn meadow puppy oak
-stories/the-key-with-no-door | dusk forest gnome fox2 oak
-stories/the-picnic-and-the-ants | day meadow fox2 flowers sun
-stories/maisies-grump | storm house fox1
-stories/fourteen-cookies | dusk house fox2
-stories/first-apple | autumn garden oak fox1
-stories/papa-loses-his-voice | winter house snow fox2
-stories/the-rainy-day-fort | storm house rain fox2
 stories/the-mail-turtle | day road river
 stories/backward-day | night house moon fox2
 stories/juniper-sleeps-over | night house fox2 hedgehog
