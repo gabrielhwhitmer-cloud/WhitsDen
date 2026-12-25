@@ -1,7 +1,6 @@
 title: The First Tracks
 order: 7
 slug: the-first-tracks
-art: /assets/fox-kits-snow.webp
 teaser: The first snow of the winter has fallen, and Maisie wants to be the first one to step in it. The trouble is that somebody already has. She and Archie follow the mysterious tracks all over the woods to find out who beat her to it, and the answer is a good deal closer to home than she'd like.
 ---
 Maisie had a plan, and the plan was to be first.

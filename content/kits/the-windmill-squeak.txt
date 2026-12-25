@@ -1,7 +1,6 @@
 title: The Windmill's Squeak
 order: 6
 slug: the-windmill-squeak
-art: /assets/stories/going-to-memaws.webp
 teaser: Archie is certain Papaw's windmill is saying something, and he means to find out what. When Papaw finally climbs up and oils it, the squeak disappears, and so does everybody's sleep. It turns out some noises are holding the whole house together.
 ---
 Archie had been standing at the porch rail since breakfast with his head tipped over to one side, and now, at last, he was ready to say what he thought about it.

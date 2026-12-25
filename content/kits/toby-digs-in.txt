@@ -1,7 +1,6 @@
 title: Toby Digs In
 order: 8
 slug: toby-digs-in
-art: /assets/stories/badger-lawrence.webp
 teaser: Toby would like to meet Badger Lawrence, and Maisie would like that never to happen, because Toby's favorite thing in the world is digging holes and Lawrence's favorite thing in the world is a garden without any. By the time she finds out what Lawrence is planting, it's far too late to stop anybody.
 ---
 Maisie had made up her mind about it before breakfast, and she said it in her firmest voice, the one she had borrowed from Mama.
