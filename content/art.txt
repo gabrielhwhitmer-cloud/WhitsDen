@@ -34,16 +34,6 @@ poems/thomas | dusk house road
 poems/pocketknife | day oak river
 poems/grace-before-leftovers | night house
 poems/the-ridge-at-night | night mountains house
-stories/tobys-diary | day meadow puppy flowers sun
-stories/the-cabbage-trial | autumn garden rabbit fox2
-stories/the-sock-thief | winter house snow fox2
-stories/archie-the-barber | day house oak fox1
-stories/the-wrong-egg | day river fox1 duckling flowers
-stories/the-cellar-door | storm house rain fox2
-stories/lawrence-dances | autumn garden pumpkins moon
-stories/the-wishing-well | day garden fox1 sun
-stories/the-worst-play-ever | dusk meadow fox2 oak
-stories/digging-to-the-other-side | day meadow puppy fox1 sun
 stories/junipers-twelfth | autumn forest hedgehog
 stories/papas-pancake | dawn house fox2
 stories/papaw-and-the-squirrel | day windmill oak
