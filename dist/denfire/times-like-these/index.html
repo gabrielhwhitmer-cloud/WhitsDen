@@ -21,7 +21,7 @@
 <link rel="preload" href="/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;d.className+=" js";try{var s=localStorage.getItem("wd-theme");if(s==="day"||s==="dusk"||s==="night"){d.setAttribute("data-theme",s);return}}catch(e){}var n=new Date(),h=n.getHours()+n.getMinutes()/60,y=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5),k=Math.cos(2*Math.PI*(y-172)/365),sr=6.5-1.3*k,ss=18.5+1.5*k,t="night";if(h>=sr+1&&h<ss-1.5)t="day";else if((h>=sr-1&&h<sr+1)||(h>=ss-1.5&&h<ss+1.5))t="dusk";d.setAttribute("data-theme",t)})()</script>
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/assets/denfire.css">
+<link rel="stylesheet" href="/assets/denfire.css?v=4de90f3c">
 
 </head>
 <body class="denfire-poem-page">
@@ -44,14 +44,6 @@
     <h1>Times Like These</h1>
     <div class="ornament" aria-hidden="true"><span></span><svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-6.5.3 2 1.2 3 2.2 3.5C9.5 9 10.5 4.5 12 1z" fill="currentColor"/><path d="M12 15c.6 2.4 3 3.4 3 6a3 3 0 0 1-6 0c0-1.6 1.4-2.6 3-6z" fill="#fff4dc" opacity=".75"/></svg><span></span></div>
   </header>
-  <div class="reader-tools" hidden role="group" aria-label="Reading tools">
-    <div class="reader-actions">
-      <button type="button" data-action="smaller" aria-label="Decrease text size">A−</button>
-      <button type="button" data-action="larger" aria-label="Increase text size">A+</button>
-      <button type="button" data-action="focus" aria-pressed="false">Quiet mode</button>
-    </div>
-    <div class="reader-progress"><progress max="100" value="0" aria-label="Reading progress"></progress><span>0%</span></div>
-  </div>
   <img class="poem-art" src="/assets/poems/times-like-these.webp" width="1400" height="933" alt="Illustration for the poem Times Like These">
   <div class="reader-text"><div class="poem prose-poem"><p>In times like these I sit under the old oak. I hear the red leaves rustle against the brisk breeze. It's as if they are whispering to each other. Bidding a farewell to those the wind gathers up.</p><p>In times like these I ask for peace. A pleasant peace to surround me. In the calm I seek serenity. It's as if I can stretch out my hand and pluck it from the air.</p><p>In times like these I think of the future. It's the pleasantness of the present that makes me look into the far future. It's where my children and wife are. They long for me to come home to them.</p><p>In times like these I look at the past. It's unchanging guide gives me grace, and teaches me to learn from its mistakes.</p><p>In times like these I rest my head. I forget to think and just pause. The rustling sound of the crinkly foliage ceases. My breath and heartbeat slow. Time stops for a minute.</p><p>In times like these I am still.</p></div></div>
   <div class="ornament" aria-hidden="true"><span></span><svg class="flame" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 1c1 5 7 8 7 16a7 7 0 0 1-14 0c0-3 1.5-5 3-6.5.3 2 1.2 3 2.2 3.5C9.5 9 10.5 4.5 12 1z" fill="currentColor"/><path d="M12 15c.6 2.4 3 3.4 3 6a3 3 0 0 1-6 0c0-1.6 1.4-2.6 3-6z" fill="#fff4dc" opacity=".75"/></svg><span></span></div>
@@ -87,7 +79,6 @@
   </div>
 </footer>
 <script src="/site.js" defer></script>
-<script src="/assets/seasonal.js" defer></script>
-<script src="/assets/denfire.js" defer></script>
+<script src="/assets/seasonal.js?v=7930dbc2" defer></script>
 </body>
 </html>

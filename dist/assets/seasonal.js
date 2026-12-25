@@ -36,6 +36,7 @@
     ".wd-snowbtn:hover,.wd-snowbtn:focus-visible{opacity:1;outline:2px solid #f5c542;outline-offset:2px}",
     ".wd-snowbtn[aria-pressed=false]{opacity:.55;text-decoration:line-through}",
     ".wd-lightsbtn{left:60px}",
+    ".wd-snowbtn.wd-inline{position:static;display:inline-flex;margin:.6rem .5rem 0 0}",
     /* snowy pines (winter and Christmas) */
     ".wd-scene{display:flex;align-items:flex-end;justify-content:center;gap:clamp(.1rem,2.5vw,1.4rem);margin:-1.5rem 0 .5rem;position:relative;z-index:1}",
     ".wd-scene .wd-tree{margin:0}",
@@ -71,6 +72,18 @@
   ready(function () {
     /* ---------- Snowy pines (winter + Christmas) with the Christmas tree between them in December ---------- */
     var xmas = season === "christmas";
+    /* Reading pages (The Denfire and The Den Files): lights along the top only, no snow over the words,
+       and the two switches sit in the footer instead of floating over the page. */
+    var soft = /(^|\s)denfire-/.test(document.body.className) || !!document.getElementById("root");
+    function addSwitch(b) {
+      if (!soft) { document.body.appendChild(b); return; }
+      var tries = 0;
+      (function place() {
+        var spot = document.querySelector(".theme-pick, .wd-light");
+        if (spot) { b.classList.add("wd-inline"); spot.parentNode.insertBefore(b, spot.nextSibling); }
+        else if (tries++ < 40) setTimeout(place, 100);
+      })();
+    }
     var pineImg = function (flip) {
       var im = document.createElement("img");
       im.className = "wd-pine" + (flip ? " flip" : "");
@@ -135,13 +148,14 @@
         var pat = 0, prevPat = 0, fade = 1, nextSwitch = 0, startT = performance.now();
         var seeds = [];
         function build() {
-          LW = window.innerWidth; LH = window.innerHeight;
+          LW = window.innerWidth; LH = soft ? 24 : window.innerHeight;
           lc.width = LW * dpr; lc.height = LH * dpr;
           lc.style.width = LW + "px"; lc.style.height = LH + "px";
           lx.setTransform(dpr, 0, 0, dpr, 0, 0);
           var gap = LW < 600 ? 30 : 38, e = 7, list = [], t;
           var nx = Math.max(2, Math.round(LW / gap)), ny = Math.max(2, Math.round(LH / gap));
           for (t = 0; t < nx; t++) list.push([e + (LW - 2 * e) * t / nx, e, 0]);
+          if (soft) { pts = list; while (seeds.length < pts.length) seeds.push(Math.random() * 6.283); return; }
           for (t = 0; t < ny; t++) list.push([LW - e, e + (LH - 2 * e) * t / ny, 1]);
           for (t = 0; t < nx; t++) list.push([LW - e - (LW - 2 * e) * t / nx, LH - e, 2]);
           for (t = 0; t < ny; t++) list.push([e, LH - e - (LH - 2 * e) * t / ny, 3]);
@@ -182,7 +196,9 @@
           lx.clearRect(0, 0, LW, LH);
           /* wire */
           lx.strokeStyle = "rgba(25,25,25,.75)"; lx.lineWidth = 1.4;
-          lx.beginPath(); lx.rect(3, 3, LW - 6, LH - 6); lx.stroke();
+          lx.beginPath();
+          if (soft) { lx.moveTo(0, 3); lx.lineTo(LW, 3); } else lx.rect(3, 3, LW - 6, LH - 6);
+          lx.stroke();
           for (i = 0; i < n; i++) {
             c = colors[i % colors.length];
             if (lightsPaused) v = 0.9;
@@ -228,12 +244,13 @@
             lb.setAttribute("aria-pressed", lightsPaused ? "false" : "true");
             refreshLights();
           });
-          document.body.appendChild(lb);
+          addSwitch(lb);
         }
       }
     }
 
     /* ---------- Falling snow ---------- */
+    if (/(^|\s)denfire-poem-page/.test(document.body.className)) return; /* poems stay clear */
     if (reduce) return; /* no motion for people who asked for less */
     var cv = document.createElement("canvas");
     cv.className = "wd-snow";
@@ -294,7 +311,7 @@
       btn.setAttribute("aria-pressed", snowOff ? "false" : "true");
       if (snowOff) stop(); else start();
     });
-    document.body.appendChild(btn);
+    addSwitch(btn);
 
     window.addEventListener("resize", function () { if (running) size(); });
     document.addEventListener("visibilitychange", function () {
