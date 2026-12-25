@@ -54,16 +54,6 @@ poems/the-blessing-of-being-wrong | autumn forest road
 poems/firewood-poem-for-a-friend | winter house road
 poems/shooting-stars | night mountains fireflies
 poems/last-one-up | night house
-stories/the-mail-turtle | day road river
-stories/backward-day | night house moon fox2
-stories/juniper-sleeps-over | night house fox2 hedgehog
-stories/stuck-in-the-fence | day garden fox1 meadow
-stories/the-potato-that-looked-like-papaw | autumn garden windmill
-stories/the-long-goodbye | dusk windmill house fox2
-stories/the-search-for-bear | storm forest road rain fox2
-stories/choir-practice | dusk church road flowers
-stories/the-night-of-the-big-wind | storm house forest road
-stories/goodnight-to-the-whole-wide-woods | night forest fox1 moon
 poems/the-bell | dawn church mountains
 poems/noon | day meadow mountains sun
 poems/prodigal-brother | dusk road house
