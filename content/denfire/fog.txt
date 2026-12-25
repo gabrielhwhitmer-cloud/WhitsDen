@@ -1,0 +1,29 @@
+title: Fog
+order: 56
+form: poem
+shelf: Mountains
+teaser: This morning somebody had put the valley away.
+---
+This morning somebody
+had put the valley away.
+
+It was all wrapped up
+as if they were moving.
+
+The barn was gone.
+The road went out about thirty feet
+and thought better of it.
+
+I stood on the step with my cup
+and I could hear everything.
+A cow. A gate.
+A man I couldn't see
+saying good morning
+to somebody I couldn't see,
+
+and she said it back.
+
+By nine they'd got it all unpacked
+and set out where it goes.
+
+I went around touching things.

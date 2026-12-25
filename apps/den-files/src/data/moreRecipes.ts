@@ -2756,5 +2756,4048 @@ export const MORE_RECIPES: MemawRecipe[] = [
       "Do not serve the whole cloves. They’re hard and easy to choke on.",
       "Refrigerate leftovers and drink within 3 days."
     ]
+  },
+  {
+    "id": "rec-beef-chili",
+    "title": "Kickoff Chili",
+    "subtitle": "Beef and bean chili that is better the second day",
+    "prepTime": "20 mins",
+    "cookTime": "1 hour 15 mins",
+    "servings": 10,
+    "yieldText": "Serves 10",
+    "category": "Sunday Dinner",
+    "story": "Uncle C and Papa Whit each have a chili. This is the one that they’ll both admit to.",
+    "handwrittenSecret": "“Toast your spices in the pan with the meat. They have been asleep in that jar for a year.” — Uncle C",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lbs",
+        "item": "Ground beef"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Yellow onion, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Green bell pepper, chopped"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "item": "Garlic, minced"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "Chili powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Ground cumin"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "can (28 oz)",
+        "item": "Crushed tomatoes"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Low-sodium beef broth"
+      },
+      {
+        "amount": "2",
+        "unit": "cans (15 oz)",
+        "item": "Kidney beans, drained and rinsed"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Brown sugar"
+      }
+    ],
+    "instructions": [
+      "Brown the beef, onion, and pepper in a large pot over medium-high heat until no pink is left and the beef reaches 160°F. Drain most of the fat.",
+      "Stir in the garlic, chili powder, cumin, and salt for 1 minute.",
+      "Add the tomatoes, broth, beans, and brown sugar. Bring to a boil.",
+      "Lower the heat and simmer uncovered 1 hour, stirring now and then."
+    ],
+    "tips": [
+      "If you use dried kidney beans, soak them, then boil hard for at least 10 minutes. Undercooked kidney beans can make you very sick.",
+      "Refrigerate in shallow containers within 2 hours. Eat within 3 to 4 days or freeze 3 months.",
+      "No common allergens, but check your broth and chili powder labels."
+    ]
+  },
+  {
+    "id": "rec-tomato-soup",
+    "title": "Tomato Soup for Grilled Cheese",
+    "subtitle": "Smooth, sweet, and made for dunking",
+    "prepTime": "10 mins",
+    "cookTime": "35 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "The soup is not the point. The sandwich isn’t, either. The point is the corner of the one going into the other.",
+    "handwrittenSecret": "“A little sugar isn’t to make it sweet. It is to talk the tomatoes down.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Yellow onion, chopped"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "Garlic"
+      },
+      {
+        "amount": "2",
+        "unit": "cans (28 oz)",
+        "item": "Whole peeled tomatoes, with juice"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Low-sodium chicken or vegetable broth"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Heavy cream"
+      }
+    ],
+    "instructions": [
+      "Melt the butter over medium heat and cook the onion 8 minutes, until soft. Add the garlic for 1 minute.",
+      "Add the tomatoes, broth, sugar, and salt. Simmer 20 minutes.",
+      "Take off the heat and blend until smooth. If you use a countertop blender, fill it only halfway, take out the center of the lid, and cover it with a towel. Hot soup can burst out.",
+      "Return to low heat, stir in the cream, and warm without boiling."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains milk."
+    ]
+  },
+  {
+    "id": "rec-broccoli-cheese-soup",
+    "title": "Broccoli Cheese Soup",
+    "subtitle": "Thick, golden, and how the kits eat broccoli",
+    "prepTime": "15 mins",
+    "cookTime": "30 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "Archie believes that he doesn’t like broccoli. Nobody has told him what the green part is.",
+    "handwrittenSecret": "“Low heat when the cheese goes in. You are melting it, not cooking it.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Yellow onion, chopped fine"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Low-sodium chicken broth"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Broccoli florets, chopped small"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Carrot, grated"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "8",
+        "unit": "ounces",
+        "item": "Sharp cheddar, freshly grated"
+      }
+    ],
+    "instructions": [
+      "Melt the butter over medium heat and cook the onion 5 minutes. Stir in the flour for 1 minute.",
+      "Slowly whisk in the broth, then the milk. Simmer 5 minutes.",
+      "Add the broccoli, carrot, and salt. Simmer gently 12 to 15 minutes, until tender.",
+      "Take off the heat and stir in the cheese a handful at a time."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 days. Reheat gently.",
+      "Contains milk and wheat."
+    ]
+  },
+  {
+    "id": "rec-salisbury-steak",
+    "title": "Salisbury Steak and Onion Gravy",
+    "subtitle": "Beef patties in a brown onion gravy",
+    "prepTime": "20 mins",
+    "cookTime": "30 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "Papaw calls it hamburger that went to college.",
+    "handwrittenSecret": "“Don’t rush the onions. They’re the only fancy thing in it.” — Auntie Frank",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lbs",
+        "item": "Ground beef"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Plain bread crumbs"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Egg"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Ketchup"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Worcestershire sauce, divided"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Yellow onions, sliced"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Low-sodium beef broth"
+      }
+    ],
+    "instructions": [
+      "Mix the beef, crumbs, egg, ketchup, half the Worcestershire, salt, and pepper gently. Shape 6 oval patties, 3/4 inch thick.",
+      "Brown in the oil over medium-high heat, 3 minutes a side. Move to a plate. They will not be done yet.",
+      "Lower to medium. Cook the onions in the butter 12 minutes, until golden. Stir in the flour for 1 minute.",
+      "Whisk in the broth and the rest of the Worcestershire and simmer until thick.",
+      "Return the patties and simmer 8 to 10 minutes, until each reads 160°F in the center."
+    ],
+    "tips": [
+      "Wash your hands and the plate that held the half-cooked patties.",
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains milk, egg, wheat, and fish (in the Worcestershire)."
+    ]
+  },
+  {
+    "id": "rec-pork-chops-apples",
+    "title": "Skillet Pork Chops with Apples",
+    "subtitle": "Seared chops with sweet, buttery apples",
+    "prepTime": "10 mins",
+    "cookTime": "20 mins",
+    "servings": 4,
+    "yieldText": "Serves 4",
+    "category": "Sunday Dinner",
+    "story": "Four or five years from now, these will be Badger Lawrence’s apples. He’s got it on the calendar.",
+    "handwrittenSecret": "“Pull it at 145 and let it sit. A dry pork chop is a sad thing.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "bone-in",
+        "item": "Pork chops, about 1 inch thick"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Firm apples, sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "item": "Onion, sliced"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Apple cider or apple juice",
+        "note": "Sweet, not hard"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Dijon mustard"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Dried thyme"
+      }
+    ],
+    "instructions": [
+      "Pat the chops dry and season both sides.",
+      "Sear in the oil over medium-high heat 3 to 4 minutes a side. Move to a plate.",
+      "Melt the butter over medium heat and cook the apples and onion 5 minutes.",
+      "Stir in the cider, sugar, mustard, and thyme and simmer 3 minutes.",
+      "Return the chops and cook 3 to 6 minutes, until 145°F in the thickest part. Rest 3 minutes before eating."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains milk and mustard."
+    ]
+  },
+  {
+    "id": "rec-pulled-pork",
+    "title": "All-Day Oven Pulled Pork",
+    "subtitle": "Slow-roasted shoulder with a dry rub",
+    "prepTime": "20 mins",
+    "cookTime": "6–7 hours",
+    "servings": 14,
+    "yieldText": "Serves 14",
+    "category": "Sunday Dinner",
+    "story": "You put it in after breakfast, and then everybody has to smell it until supper. It’s hard on people.",
+    "handwrittenSecret": "“It gets stuck at 160 for hours. Everybody panics. Leave it be.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "5 to 6",
+        "unit": "lbs",
+        "item": "Bone-in pork shoulder (Boston butt)"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Paprika"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Garlic powder"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Apple juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Apple cider vinegar"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 300°F. Mix the dry seasonings and rub all over the pork.",
+      "Set it fat side up in a Dutch oven or deep roasting pan. Pour the juice and vinegar around it.",
+      "Cover tightly and roast 5 1/2 to 6 1/2 hours, until the meat reaches 195 to 205°F and pulls apart with a fork.",
+      "Uncover for the last 30 minutes to brown.",
+      "Rest 30 minutes. Shred, throw out the bone and big pieces of fat, and moisten with the pan juices."
+    ],
+    "tips": [
+      "Refrigerate in shallow containers within 2 hours. Eat within 3 to 4 days or freeze 3 months.",
+      "No common allergens in the pork. Check your bun and sauce labels."
+    ]
+  },
+  {
+    "id": "rec-salmon-patties",
+    "title": "Pantry Salmon Patties",
+    "subtitle": "Crisp patties from a can, with a squeeze of lemon",
+    "prepTime": "15 mins",
+    "cookTime": "12 mins",
+    "servings": 8,
+    "yieldText": "Yield: 8 patties",
+    "category": "Sunday Dinner",
+    "story": "It was payday-is-Friday food. Nobody told the kids that. They thought it was a treat, and they still do.",
+    "handwrittenSecret": "“Chill them first and they won’t fall to pieces on you.” — Great Aunt Gina",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cans (14.75 oz)",
+        "item": "Pink salmon, drained",
+        "note": "Remove bones and skin if you like"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Crushed saltine crackers"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Finely chopped onion"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Lemon juice"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "Vegetable oil"
+      }
+    ],
+    "instructions": [
+      "Flake the salmon. Mix with everything but the oil.",
+      "Shape 8 patties, 3/4 inch thick, and chill 20 minutes.",
+      "Heat the oil in a skillet over medium. Cook 4 to 5 minutes a side, until deep golden and 160°F in the center."
+    ],
+    "tips": [
+      "The small bones in canned salmon are soft, but take them out for little ones.",
+      "Refrigerate within 2 hours and eat within 3 days.",
+      "Contains fish, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-cornbread-salad",
+    "title": "Layered Cornbread Salad",
+    "subtitle": "Crumbled cornbread, vegetables, and creamy dressing",
+    "prepTime": "25 mins",
+    "cookTime": "No cooking (chill 3 hours)",
+    "servings": 12,
+    "yieldText": "Serves 12",
+    "category": "Porch Refreshments",
+    "story": "It is a salad in the sense that there’s a tomato in it.",
+    "handwrittenSecret": "“A glass bowl. Half of it’s the looking.” — Anna J",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "skillet",
+        "item": "Papaw’s Skillet Cornbread, cooled and crumbled"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Sour cream"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Mayonnaise"
+      },
+      {
+        "amount": "1",
+        "unit": "packet",
+        "item": "Ranch dressing mix"
+      },
+      {
+        "amount": "2",
+        "unit": "cans (15 oz)",
+        "item": "Pinto beans, drained and rinsed"
+      },
+      {
+        "amount": "3",
+        "unit": "medium",
+        "item": "Tomatoes, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Green bell pepper, chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Corn, cooked and cooled"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Cheddar, shredded"
+      },
+      {
+        "amount": "8",
+        "unit": "slices",
+        "item": "Bacon, cooked crisp and crumbled"
+      },
+      {
+        "amount": "4",
+        "unit": "whole",
+        "item": "Green onions, sliced"
+      }
+    ],
+    "instructions": [
+      "Stir the sour cream, mayonnaise, and ranch mix.",
+      "Layer half the cornbread, beans, tomatoes, pepper, corn, cheese, and dressing in a large glass bowl. Repeat.",
+      "Top with bacon and green onion. Cover and chill 3 hours."
+    ],
+    "tips": [
+      "Do not leave it out more than 2 hours, or 1 hour above 90°F.",
+      "Eat within 2 days.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-corn-pudding",
+    "title": "Sweet Corn Pudding",
+    "subtitle": "Creamy, custardy corn casserole",
+    "prepTime": "10 mins",
+    "cookTime": "50 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "Is it a side dish, or is it a dessert? It’s been thirty years. Nobody has asked, for fear it’ll be moved.",
+    "handwrittenSecret": "“When it jiggles like it heard a joke, it’s ready.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Heavy cream"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "Butter, melted"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Corn, fresh or thawed frozen"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Butter a 2-quart dish.",
+      "Blend 1 1/2 cups of the corn with the milk until fairly smooth.",
+      "Whisk the eggs, cream, sugar, flour, baking powder, salt, and butter. Stir in both kinds of corn.",
+      "Bake 45 to 55 minutes, until golden, set at the edges, and 160°F in the center. Rest 10 minutes."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 days.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-scalloped-potatoes",
+    "title": "Scalloped Potatoes",
+    "subtitle": "Thin potatoes baked in a creamy sauce",
+    "prepTime": "25 mins",
+    "cookTime": "1 hour 20 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "These are the ones with no cheese. There’s a whole other dish for that, and we don’t mix them up.",
+    "handwrittenSecret": "“All one thickness. Potatoes can’t take turns.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "lbs",
+        "item": "Yukon gold potatoes, peeled and sliced 1/8 inch thick"
+      },
+      {
+        "amount": "1",
+        "unit": "small",
+        "item": "Onion, thinly sliced"
+      },
+      {
+        "amount": "5",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 375°F. Butter a 9 by 13-inch dish.",
+      "Melt the butter over medium heat and whisk in the flour for 1 minute. Whisk in the milk, salt, and pepper and simmer until thick, about 5 minutes.",
+      "Layer half the potatoes and onion, half the sauce, and repeat.",
+      "Cover with foil and bake 45 minutes. Uncover and bake 30 to 35 minutes, until golden and a knife slides in easily. Rest 15 minutes."
+    ],
+    "tips": [
+      "Watch your fingers with a slicer, and use the guard.",
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains milk and wheat."
+    ]
+  },
+  {
+    "id": "rec-baked-beans",
+    "title": "Brown Sugar Baked Beans",
+    "subtitle": "Sweet, smoky, and bubbling at the edges",
+    "prepTime": "15 mins",
+    "cookTime": "1 hour 15 mins",
+    "servings": 12,
+    "yieldText": "Serves 12",
+    "category": "Porch Refreshments",
+    "story": "CD once ate these for three meals running, on a bet. There wasn’t any bet. He’d made that part up.",
+    "handwrittenSecret": "“Bacon on top, so it can drip down on everybody.” — Papaw",
+    "ingredients": [
+      {
+        "amount": "8",
+        "unit": "slices",
+        "item": "Bacon"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "cans (28 oz)",
+        "item": "Pork and beans or baked beans, lightly drained"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Ketchup"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Yellow mustard"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Apple cider vinegar"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Partly cook the bacon in a skillet about 4 minutes, until some fat is out but it still bends. Set aside.",
+      "Cook the onion in 1 tbsp of the drippings for 5 minutes.",
+      "Mix everything but the bacon in a 9 by 13-inch dish. Lay the bacon on top.",
+      "Bake uncovered 60 to 75 minutes, until thick and bubbling and the bacon is fully cooked."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains mustard. Check the bean label for others."
+    ]
+  },
+  {
+    "id": "rec-cucumber-onion-salad",
+    "title": "Icebox Cucumbers and Onions",
+    "subtitle": "Crisp, cold, and a little tangy",
+    "prepTime": "15 mins",
+    "cookTime": "No cooking (chill 2 hours)",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Porch Refreshments",
+    "story": "There’s a jar of it in the refrigerator from June to September. It isn’t the same jar. It only seems like it.",
+    "handwrittenSecret": "“Slice them so thin that you could read the paper through them.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "medium",
+        "item": "Cucumbers, thinly sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Sweet onion, thinly sliced"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "White vinegar"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Cold water"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Black pepper"
+      }
+    ],
+    "instructions": [
+      "Wash the cucumbers well, then slice.",
+      "Stir the vinegar, water, sugar, salt, and pepper until dissolved.",
+      "Add the vegetables, cover, and refrigerate at least 2 hours."
+    ],
+    "tips": [
+      "These are a refrigerator salad and not a canned pickle. They’re not safe to store on a shelf.",
+      "Eat within 4 days.",
+      "No common allergens."
+    ]
+  },
+  {
+    "id": "rec-snickerdoodles",
+    "title": "Snickerdoodles",
+    "subtitle": "Soft cookies rolled in cinnamon sugar",
+    "prepTime": "20 mins",
+    "cookTime": "9–11 mins",
+    "servings": 30,
+    "yieldText": "Yield: About 30 cookies",
+    "category": "Heirloom Baking",
+    "story": "Holdie likes the rolling, and CD likes the eating. That’s how you run a business.",
+    "handwrittenSecret": "“Pull them while they still look puffy. They’ll fall by themselves.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "2 3/4",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Cream of tartar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Granulated sugar, for rolling"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tbsp",
+        "item": "Ground cinnamon, for rolling"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 375°F. Line baking sheets with parchment.",
+      "Beat the butter and sugar 3 minutes. Beat in the eggs and vanilla.",
+      "Mix in the flour, cream of tartar, baking soda, and salt. Chill 20 minutes if sticky.",
+      "Roll into 1 1/2-tbsp balls, then roll in the cinnamon sugar.",
+      "Bake 9 to 11 minutes, until the edges are set and the centers are soft. Cool 5 minutes on the pan."
+    ],
+    "tips": [
+      "Do not eat the raw dough. It has raw eggs and flour.",
+      "Keep 5 days in a tin or 3 months frozen.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-peanut-butter-cookies",
+    "title": "Crisscross Peanut Butter Cookies",
+    "subtitle": "Crisp edges and the fork marks on top",
+    "prepTime": "15 mins",
+    "cookTime": "10–12 mins",
+    "servings": 30,
+    "yieldText": "Yield: About 30 cookies",
+    "category": "Heirloom Baking",
+    "story": "The fork marks are there so you’ll know. It’s the only cookie that comes with a sign on it.",
+    "handwrittenSecret": "“Dip your fork in sugar, and it won’t stick.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Creamy peanut butter"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Egg"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Line baking sheets with parchment.",
+      "Beat the butter, peanut butter, and sugars 2 minutes. Beat in the egg and vanilla.",
+      "Stir in the flour, baking soda, and salt.",
+      "Roll into 1-inch balls and press crisscross with a sugared fork.",
+      "Bake 10 to 12 minutes, until the edges are lightly golden. Cool 5 minutes before moving."
+    ],
+    "tips": [
+      "Contains peanuts, milk, egg, and wheat. Always tell people before you share them.",
+      "Do not eat raw dough. Keeps 5 days in a tin."
+    ]
+  },
+  {
+    "id": "rec-apple-cake",
+    "title": "Fresh Apple Cake",
+    "subtitle": "Dark, moist cake packed with apples",
+    "prepTime": "25 mins",
+    "cookTime": "60–70 mins",
+    "servings": 16,
+    "yieldText": "Serves 16",
+    "category": "Heirloom Baking",
+    "story": "It doesn’t have any frosting, and it doesn’t need any. It knows what it is.",
+    "handwrittenSecret": "“Chop them, don’t grate them. You want to meet an apple now and then.” — Great Aunt Gina",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "3",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Peeled, chopped firm apples"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Chopped pecans",
+        "note": "Optional"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Grease and flour a 10- to 12-cup Bundt pan.",
+      "Whisk the flour, cinnamon, baking soda, and salt.",
+      "Beat the oil, sugar, eggs, and vanilla. Stir in the dry ingredients. The batter is very thick. Fold in the apples and pecans.",
+      "Bake 60 to 70 minutes, until a toothpick comes out clean. Cool 20 minutes, then turn out."
+    ],
+    "tips": [
+      "Keeps 2 days covered on the counter or 5 in the refrigerator.",
+      "Contains eggs and wheat, and tree nuts if you use them."
+    ]
+  },
+  {
+    "id": "rec-carrot-cake",
+    "title": "Badger Lawrence’s Carrot Cake",
+    "subtitle": "Spiced layers with cream cheese frosting",
+    "prepTime": "30 mins",
+    "cookTime": "30–35 mins (+ cooling)",
+    "servings": 14,
+    "yieldText": "Serves 14",
+    "category": "Heirloom Baking",
+    "story": "From a badger who’d like you to pull the *carrots*, please, and leave the weeds.",
+    "handwrittenSecret": "“Grate them yourself. Fine. The bagged ones are dry as a stick.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Finely grated carrots"
+      },
+      {
+        "amount": "8",
+        "unit": "ounces",
+        "item": "Cream cheese, softened"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Powdered sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Grease two 9-inch round pans and line with parchment.",
+      "Whisk the flour, baking soda, cinnamon, and salt.",
+      "Whisk the oil, sugars, and eggs until smooth. Fold in the dry ingredients, then the carrots.",
+      "Bake 30 to 35 minutes, until a toothpick comes out clean. Cool completely.",
+      "Beat the cream cheese and butter smooth, then the powdered sugar and vanilla. Fill and frost."
+    ],
+    "tips": [
+      "Keep refrigerated and eat within 4 days. Do not leave it out more than 2 hours.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-lemon-bars",
+    "title": "Sunshine Lemon Bars",
+    "subtitle": "Tart lemon over a shortbread crust",
+    "prepTime": "20 mins",
+    "cookTime": "45 mins (+ chilling)",
+    "servings": 24,
+    "yieldText": "Yield: 24 bars",
+    "category": "Sweet Treats & Candy",
+    "story": "They’re for February, when you’ve started to forget.",
+    "handwrittenSecret": "“Pour it on while the crust is hot, and they’ll hold on to each other.” — Anna J",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Butter, melted"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Granulated sugar, for the crust"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "All-purpose flour, for the crust"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Granulated sugar, for the filling"
+      },
+      {
+        "amount": "6",
+        "unit": "tbsp",
+        "item": "All-purpose flour, for the filling"
+      },
+      {
+        "amount": "6",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Fresh lemon juice"
+      },
+      {
+        "amount": "For dusting",
+        "unit": "",
+        "item": "Powdered sugar"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 325°F. Line a 9 by 13-inch pan with parchment.",
+      "Mix the butter, 1/2 cup sugar, 2 cups flour, and salt. Press into the pan. Bake 20 to 22 minutes, until lightly golden at the edges.",
+      "Whisk 2 cups sugar with 6 tbsp flour, then the eggs and lemon juice. Pour over the hot crust.",
+      "Bake 22 to 26 minutes, until the center no longer jiggles. Cool, then chill 2 hours. Dust and cut."
+    ],
+    "tips": [
+      "Refrigerate and eat within 4 days.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-rice-pudding",
+    "title": "Stovetop Rice Pudding",
+    "subtitle": "Creamy, with cinnamon and raisins",
+    "prepTime": "5 mins",
+    "cookTime": "45 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sweet Treats & Candy",
+    "story": "You have to stand there and stir it. That’s what makes it good for thinking.",
+    "handwrittenSecret": "“If you’re in a hurry, make something else.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Medium- or long-grain white rice"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Water"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Raisins",
+        "note": "Optional"
+      }
+    ],
+    "instructions": [
+      "Bring the rice, water, and salt to a boil. Cover and simmer on low 15 minutes.",
+      "Stir in the milk and sugar. Cook uncovered over medium-low heat 25 to 30 minutes, stirring often, until thick and creamy.",
+      "Take off the heat and stir in the vanilla, cinnamon, and raisins."
+    ],
+    "tips": [
+      "Cool it quickly and refrigerate within 1 hour. Cooked rice should not sit out. Eat within 3 days.",
+      "Raisins are a choking hazard for children under 4.",
+      "Contains milk."
+    ]
+  },
+  {
+    "id": "rec-cherry-limeade",
+    "title": "Drugstore Cherry Limeade",
+    "subtitle": "Fizzy, pink, and served with two straws",
+    "prepTime": "10 mins",
+    "cookTime": "No cooking",
+    "servings": 6,
+    "yieldText": "Yield: 6 glasses",
+    "category": "Porch Refreshments",
+    "story": "Memaw and Papaw had one of these between them the first time that he took her anywhere. He’d only had the one dime.",
+    "handwrittenSecret": "“Two straws. You’ll thank me.” — Papaw",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Fresh lime juice",
+        "note": "From about 8 limes"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Maraschino cherry juice",
+        "note": "From the jar, non-alcoholic"
+      },
+      {
+        "amount": "5",
+        "unit": "cups",
+        "item": "Cold club soda"
+      },
+      {
+        "amount": "6",
+        "unit": "whole",
+        "item": "Stemmed cherries"
+      },
+      {
+        "amount": "Plenty",
+        "unit": "",
+        "item": "Ice"
+      }
+    ],
+    "instructions": [
+      "Stir the lime juice and sugar until the sugar dissolves. Stir in the cherry juice.",
+      "Fill 6 tall glasses with ice and divide the lime mixture.",
+      "Top each slowly with club soda and stir once. Add a cherry."
+    ],
+    "tips": [
+      "Halve and pit cherries for little ones.",
+      "For sugar-free, sweeten with sucralose to taste and use a few mashed fresh cherries instead of the juice.",
+      "No common allergens."
+    ]
+  },
+  {
+    "id": "rec-breakfast-casserole",
+    "title": "Overnight Breakfast Casserole",
+    "subtitle": "Eggs, sausage, bread, and cheese, made the night before",
+    "prepTime": "20 mins (+ overnight)",
+    "cookTime": "50–60 mins",
+    "servings": 12,
+    "yieldText": "Serves 12",
+    "category": "Sunday Dinner",
+    "story": "You make it in your robe at night, and you bake it in your robe in the morning. Company thinks that you’ve been up since four.",
+    "handwrittenSecret": "“Stale bread. It is thirsty, and that’s what you want.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Pork breakfast sausage"
+      },
+      {
+        "amount": "8",
+        "unit": "cups",
+        "item": "Day-old bread, cubed"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Sharp cheddar, shredded"
+      },
+      {
+        "amount": "10",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "2 1/2",
+        "unit": "cups",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Dry mustard"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      }
+    ],
+    "instructions": [
+      "Brown the sausage until no pink is left and it reaches 160°F. Drain.",
+      "Spread the bread, sausage, and cheese in a greased 9 by 13-inch dish.",
+      "Whisk the eggs, milk, mustard, salt, and pepper. Pour over, and press down gently.",
+      "Cover and refrigerate 4 hours or overnight.",
+      "Heat the oven to 350°F. Bake uncovered 50 to 60 minutes, until puffed, golden, and 165°F in the center. Rest 10 minutes."
+    ],
+    "tips": [
+      "Refrigerate leftovers within 2 hours and eat within 3 to 4 days.",
+      "Contains milk, eggs, wheat, and mustard."
+    ]
+  },
+  {
+    "id": "rec-chicken-rice-casserole",
+    "title": "Chicken and Rice Casserole",
+    "subtitle": "Creamy chicken and rice with a buttery cracker top",
+    "prepTime": "20 mins",
+    "cookTime": "50 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "It has been to more houses than the doctor has. There is masking tape on the bottom of the dish, with a name on it.",
+    "handwrittenSecret": "“Bring it in a dish you don’t need back.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Cooked chicken, shredded"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Cooked rice"
+      },
+      {
+        "amount": "1",
+        "unit": "can (10.5 oz)",
+        "item": "Cream of chicken soup"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Sour cream"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Low-sodium chicken broth"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Cheddar, shredded"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Frozen peas"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "sleeve",
+        "item": "Buttery crackers, crushed"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "Butter, melted"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Grease a 9 by 13-inch dish.",
+      "Stir the soup, sour cream, broth, salt, and pepper. Fold in the chicken, rice, peas, and 1 cup cheese. Spread in the dish.",
+      "Top with the rest of the cheese, then the crackers tossed with the butter.",
+      "Bake 35 to 45 minutes, until bubbling and 165°F in the center. Rest 10 minutes."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains milk and wheat, and check the soup label for soy."
+    ]
+  },
+  {
+    "id": "rec-beef-stroganoff",
+    "title": "Weeknight Beef and Noodles",
+    "subtitle": "Ground beef and mushrooms in a sour cream gravy",
+    "prepTime": "10 mins",
+    "cookTime": "25 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "Mama Whit can have this on the table before anybody has finished asking what it is.",
+    "handwrittenSecret": "“Sour cream goes in last, with the fire off. It’s got a temper.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lbs",
+        "item": "Ground beef"
+      },
+      {
+        "amount": "8",
+        "unit": "ounces",
+        "item": "Mushrooms, sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, chopped"
+      },
+      {
+        "amount": "2",
+        "unit": "cloves",
+        "item": "Garlic, minced"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Low-sodium beef broth"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Worcestershire sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "12",
+        "unit": "ounces",
+        "item": "Egg noodles"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Sour cream, room temperature"
+      }
+    ],
+    "instructions": [
+      "Boil the noodles by the package directions and drain.",
+      "Brown the beef with the onion and mushrooms until no pink is left and the beef reaches 160°F. Drain the fat. Add the garlic for 1 minute.",
+      "Stir in the flour for 1 minute. Stir in the broth, Worcestershire, salt, and pepper and simmer 6 to 8 minutes, until thick.",
+      "Take off the heat, stir in the sour cream, and fold in the noodles."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 days. Reheat gently to 165°F.",
+      "Contains milk, wheat, eggs, and fish (in the Worcestershire)."
+    ]
+  },
+  {
+    "id": "rec-catfish",
+    "title": "Oven-Crisp Cornmeal Catfish",
+    "subtitle": "Crunchy fillets without the deep fryer",
+    "prepTime": "15 mins",
+    "cookTime": "15 mins",
+    "servings": 4,
+    "yieldText": "Serves 4",
+    "category": "Sunday Dinner",
+    "story": "Papaw caught it. He will tell you how big it was. You may want to sit down.",
+    "handwrittenSecret": "“A hot pan underneath is the whole trick.” — Papaw",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "fillets",
+        "item": "Catfish, about 6 ounces each"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Buttermilk"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Plain cornmeal"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Paprika"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "1",
+        "unit": "whole",
+        "item": "Lemon, cut in wedges"
+      }
+    ],
+    "instructions": [
+      "Put the oil on a rimmed baking sheet in the oven and heat both to 450°F.",
+      "Soak the fish in the buttermilk 10 minutes. Mix the cornmeal, flour, and seasonings.",
+      "Press each fillet into the cornmeal.",
+      "SAFETY: The oil on the sheet is very hot. Pull the rack out with dry mitts, keep children back, and lay the fish in away from you.",
+      "Bake 7 minutes, turn, and bake 6 to 8 minutes more, until it flakes and reads 145°F."
+    ],
+    "tips": [
+      "Check for bones before serving little ones.",
+      "Refrigerate within 2 hours and eat within 2 days.",
+      "Contains fish, milk, and wheat."
+    ]
+  },
+  {
+    "id": "rec-sloppy-joes",
+    "title": "Snow Day Sloppy Joes",
+    "subtitle": "Sweet, tangy, and all down your front",
+    "prepTime": "10 mins",
+    "cookTime": "25 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "Archie would like it known that the best part is what’s left on the plate, and that there ought to be a word for it.",
+    "handwrittenSecret": "“Let it cook down till you can drag a spoon through and see the bottom.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lbs",
+        "item": "Ground beef"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, chopped fine"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Green bell pepper, chopped fine"
+      },
+      {
+        "amount": "1",
+        "unit": "can (15 oz)",
+        "item": "Tomato sauce"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Ketchup"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Worcestershire sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Yellow mustard"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "8",
+        "unit": "whole",
+        "item": "Buns, toasted"
+      }
+    ],
+    "instructions": [
+      "Brown the beef, onion, and pepper until no pink is left and it reaches 160°F. Drain.",
+      "Stir in everything but the buns. Simmer uncovered 15 minutes, until thick.",
+      "Spoon onto the buns."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days. It freezes 3 months.",
+      "Contains wheat, fish (in the Worcestershire), and mustard."
+    ]
+  },
+  {
+    "id": "rec-ham-and-bean-soup",
+    "title": "After-Christmas Ham and Bean Soup",
+    "subtitle": "White beans and a leftover ham bone",
+    "prepTime": "15 mins (+ overnight soak)",
+    "cookTime": "2 1/2 hours",
+    "servings": 10,
+    "yieldText": "Serves 10",
+    "category": "Sunday Dinner",
+    "story": "You didn’t think that we were going to throw out that bone.",
+    "handwrittenSecret": "“A bone isn’t done just because the ham is.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Dried great northern beans"
+      },
+      {
+        "amount": "1",
+        "unit": "meaty",
+        "item": "Ham bone, or 2 smoked hocks"
+      },
+      {
+        "amount": "10",
+        "unit": "cups",
+        "item": "Water"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Onion, chopped"
+      },
+      {
+        "amount": "3",
+        "unit": "medium",
+        "item": "Carrots, diced"
+      },
+      {
+        "amount": "3",
+        "unit": "ribs",
+        "item": "Celery, diced"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "Garlic, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "whole",
+        "item": "Bay leaf"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Cooked ham, diced"
+      },
+      {
+        "amount": "To taste",
+        "unit": "",
+        "item": "Fine salt",
+        "note": "Added at the very end"
+      }
+    ],
+    "instructions": [
+      "Pick over and rinse the beans. Soak overnight in the refrigerator in plenty of water, then drain.",
+      "Put the beans, bone, fresh water, onion, garlic, bay leaf, and pepper in a large pot. Boil 10 minutes.",
+      "Simmer partly covered 1 1/2 hours. Add the carrots and celery and simmer 30 to 45 minutes, until everything is tender.",
+      "Take out the bone and bay leaf. Pull off any meat and return it with the diced ham. Heat until steaming and taste for salt."
+    ],
+    "tips": [
+      "Use the ham bone within 4 days of the dinner, or freeze it up to 2 months.",
+      "Refrigerate in shallow containers within 2 hours. Eat within 3 to 4 days.",
+      "No common allergens. Check the ham label."
+    ]
+  },
+  {
+    "id": "rec-chicken-salad",
+    "title": "Mama Whit’s Chicken Salad",
+    "subtitle": "Creamy, with grapes and pecans",
+    "prepTime": "20 mins",
+    "cookTime": "No cooking (chill 1 hour)",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Porch Refreshments",
+    "story": "You cut the crusts off if it’s a shower. If it’s only us, you leave them.",
+    "handwrittenSecret": "“Half the grapes, and then half again. You want to be glad to see one.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Cooked chicken, chopped and cold"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Mayonnaise"
+      },
+      {
+        "amount": "2",
+        "unit": "ribs",
+        "item": "Celery, finely chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Seedless grapes, quartered lengthwise"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Pecans, toasted and chopped",
+        "note": "Optional"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Lemon juice"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Black pepper"
+      }
+    ],
+    "instructions": [
+      "Stir the mayonnaise, lemon juice, salt, and pepper.",
+      "Fold in the chicken, celery, grapes, and pecans.",
+      "Cover and chill 1 hour."
+    ],
+    "tips": [
+      "Whole grapes are a serious choking hazard for small children. Always quarter them lengthwise.",
+      "Do not leave it out more than 2 hours, or 1 hour above 90°F. Eat within 3 days.",
+      "Contains eggs, and tree nuts if you use them."
+    ]
+  },
+  {
+    "id": "rec-collard-greens",
+    "title": "Slow-Cooked Collard Greens",
+    "subtitle": "Tender greens in a smoky broth",
+    "prepTime": "25 mins",
+    "cookTime": "1 hour 15 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "You start with a mountain, and you end up with a bowl. That’s most things.",
+    "handwrittenSecret": "“Wash them three times. The third is for spite.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lbs",
+        "item": "Fresh collard greens, stems removed"
+      },
+      {
+        "amount": "6",
+        "unit": "slices",
+        "item": "Thick bacon, chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, chopped"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "Garlic, minced"
+      },
+      {
+        "amount": "5",
+        "unit": "cups",
+        "item": "Low-sodium chicken broth"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Apple cider vinegar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Red pepper flakes",
+        "note": "Optional"
+      }
+    ],
+    "instructions": [
+      "Swish the greens in a sink of cold water, lift them out, and repeat until no grit is left. Stack, roll, and slice into ribbons.",
+      "Cook the bacon in a large pot until crisp. Cook the onion in the drippings 5 minutes, then the garlic for 1 minute.",
+      "Add the broth, sugar, salt, and pepper flakes. Add the greens a handful at a time as they wilt.",
+      "Cover and simmer 45 to 60 minutes, until tender. Stir in the vinegar."
+    ],
+    "tips": [
+      "Collards are high in vitamin K. If you take a blood thinner like warfarin, ask your doctor about keeping the amount steady.",
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "No common allergens. Check the broth label."
+    ]
+  },
+  {
+    "id": "rec-fried-okra",
+    "title": "Skillet-Fried Okra",
+    "subtitle": "Little golden coins of okra",
+    "prepTime": "15 mins",
+    "cookTime": "15 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "There’s never been a bowl of this that made it all the way to the table.",
+    "handwrittenSecret": "“Cut it dry and cook it hot, and it won’t be slick.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lbs",
+        "item": "Fresh okra, sliced 1/2 inch thick"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Buttermilk"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Plain cornmeal"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "About 1",
+        "unit": "cup",
+        "item": "Vegetable oil, for frying"
+      }
+    ],
+    "instructions": [
+      "Wash the okra and dry it completely before slicing.",
+      "Toss with the buttermilk, then with the cornmeal, flour, salt, and pepper. Shake off the extra.",
+      "Heat 1/2 inch of oil in a heavy skillet to 360°F.",
+      "SAFETY: Hot oil burns badly. Keep children back, do not leave the pan, and never put water on an oil fire. Cover it with a lid.",
+      "Fry in batches 4 to 5 minutes, turning, until golden. Drain and salt."
+    ],
+    "tips": [
+      "Let the oil cool completely before moving the pan.",
+      "Contains milk and wheat."
+    ]
+  },
+  {
+    "id": "rec-macaroni-salad",
+    "title": "Fourth of July Macaroni Salad",
+    "subtitle": "Creamy elbow macaroni with crunchy vegetables",
+    "prepTime": "20 mins",
+    "cookTime": "10 mins (+ 2 hours chilling)",
+    "servings": 10,
+    "yieldText": "Serves 10",
+    "category": "Porch Refreshments",
+    "story": "You’ll want to make it the night before. You will also want to hide it.",
+    "handwrittenSecret": "“Hold back some dressing. Those noodles will have drunk it all by morning.” — Auntie Frank",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Elbow macaroni"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "Mayonnaise, divided"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Apple cider vinegar"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Yellow mustard"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Red bell pepper, diced"
+      },
+      {
+        "amount": "3",
+        "unit": "ribs",
+        "item": "Celery, diced"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Sweet pickle relish"
+      },
+      {
+        "amount": "3",
+        "unit": "large",
+        "item": "Hard-cooked eggs, chopped"
+      }
+    ],
+    "instructions": [
+      "Boil the macaroni until just tender, drain, rinse cold, and drain well.",
+      "Stir 1 cup of the mayonnaise with the vinegar, sugar, mustard, salt, and pepper.",
+      "Fold in the macaroni, vegetables, relish, and eggs. Chill 2 hours.",
+      "Stir in the last 1/4 cup mayonnaise before serving."
+    ],
+    "tips": [
+      "Do not leave it out more than 2 hours, or 1 hour above 90°F. Set the bowl over ice outdoors.",
+      "Eat within 3 days. Contains wheat, eggs, and mustard."
+    ]
+  },
+  {
+    "id": "rec-glazed-carrots",
+    "title": "Brown Sugar Glazed Carrots",
+    "subtitle": "Shiny, buttery carrots in fifteen minutes",
+    "prepTime": "10 mins",
+    "cookTime": "15 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "Grown by a badger, pulled by mistake.",
+    "handwrittenSecret": "“Let the water cook all the way off. What’s left is the glaze.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lbs",
+        "item": "Carrots, peeled and sliced on a slant"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Water"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "Brown sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Lemon juice"
+      }
+    ],
+    "instructions": [
+      "Put everything but the lemon juice in a wide skillet. Bring to a boil.",
+      "Cover and simmer 6 to 8 minutes, until nearly tender.",
+      "Uncover and boil 4 to 6 minutes, stirring, until the liquid is a shiny glaze. Stir in the lemon juice."
+    ],
+    "tips": [
+      "Cut cooked carrots small and lengthwise for children under 4.",
+      "Refrigerate within 2 hours and eat within 3 to 4 days. Contains milk."
+    ]
+  },
+  {
+    "id": "rec-sweet-potato-biscuits",
+    "title": "Sweet Potato Biscuits",
+    "subtitle": "Soft, orange, and just a little sweet",
+    "prepTime": "20 mins",
+    "cookTime": "14 mins",
+    "servings": 12,
+    "yieldText": "Yield: 12 biscuits",
+    "category": "Heirloom Baking",
+    "story": "What happens to the sweet potatoes the day after, if they’re lucky.",
+    "handwrittenSecret": "“Your potato has got to be cold, or it’ll melt your butter.” — Great Aunt Gina",
+    "ingredients": [
+      {
+        "amount": "2 1/4",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Baking powder"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Cold butter, cut small"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Cooked, mashed sweet potato, cold"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Cold buttermilk"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 425°F.",
+      "Whisk the dry ingredients. Rub in the butter until crumbly.",
+      "Stir the sweet potato and buttermilk together, then stir into the flour just until it holds.",
+      "Pat out 3/4 inch thick, fold in half, and pat out again. Cut with a 2-inch cutter, straight down.",
+      "Bake on a lined sheet 12 to 15 minutes, until golden at the edges."
+    ],
+    "tips": [
+      "Good with ham. Keeps 2 days in a bag or 2 months frozen.",
+      "Contains milk and wheat."
+    ]
+  },
+  {
+    "id": "rec-monkey-bread",
+    "title": "Pull-Apart Cinnamon Bread",
+    "subtitle": "Sticky, gooey, and eaten with your hands",
+    "prepTime": "20 mins",
+    "cookTime": "35–40 mins",
+    "servings": 10,
+    "yieldText": "Serves 10",
+    "category": "Heirloom Baking",
+    "story": "No forks. It’s the only thing we’ve ever allowed it for.",
+    "handwrittenSecret": "“Five minutes in the pan, then flip it. Ten, and it’s living there.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "cans (7.5 oz)",
+        "item": "Refrigerated buttermilk biscuits, quartered"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Butter"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Grease a 10- to 12-cup Bundt pan.",
+      "Shake the biscuit pieces in a bag with the sugar and cinnamon. Drop into the pan.",
+      "Melt the butter and brown sugar and boil 1 minute, stirring. Pour over evenly.",
+      "Bake on a rimmed sheet 35 to 40 minutes, until deep brown and no longer doughy in the middle, about 190°F. Tent with foil if it browns early.",
+      "Cool 5 minutes and turn out."
+    ],
+    "tips": [
+      "SAFETY: The syrup is hot enough to burn. Let it cool 10 minutes before little hands go in.",
+      "Contains milk and wheat, and check the biscuit label for soy."
+    ]
+  },
+  {
+    "id": "rec-pound-cake",
+    "title": "Cold-Oven Pound Cake",
+    "subtitle": "Dense, buttery, with a crackly top",
+    "prepTime": "20 mins",
+    "cookTime": "1 hour 20 mins",
+    "servings": 16,
+    "yieldText": "Serves 16",
+    "category": "Heirloom Baking",
+    "story": "You put it in a cold oven, and then you turn it on. I know. We thought so, too.",
+    "handwrittenSecret": "“Don’t you open that door. It’ll know.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "6",
+        "unit": "large",
+        "item": "Eggs, room temperature"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Cake flour"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Heavy cream, room temperature"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Vanilla extract"
+      }
+    ],
+    "instructions": [
+      "Grease and flour a 12-cup tube pan. Do not heat the oven.",
+      "Beat the butter and sugar 6 minutes, until very pale. Beat in the eggs one at a time.",
+      "Add the flour and salt in three parts, alternating with the cream, on low. Stir in the vanilla.",
+      "Put the pan in the cold oven and set it to 325°F. Bake 75 to 90 minutes, until a toothpick comes out clean.",
+      "Cool 15 minutes in the pan, then turn out."
+    ],
+    "tips": [
+      "Keeps 4 days covered or 3 months frozen.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-chess-pie",
+    "title": "Lemon Chess Pie",
+    "subtitle": "Sweet, tart, and older than the hills",
+    "prepTime": "15 mins",
+    "cookTime": "45–50 mins (+ cooling)",
+    "servings": 9,
+    "yieldText": "Yield: One 9-inch pie, 8 slices",
+    "category": "Heirloom Baking",
+    "story": "“What kind of pie is it?” “It’s just pie.” That’s one story of how it got the name. There are several.",
+    "handwrittenSecret": "“A spoon of cornmeal. That’s what gives it a crust to break.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "unbaked",
+        "item": "9-inch pie crust"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Plain cornmeal"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Butter, melted and cooled"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Fresh lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Lemon zest"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Set the crust on a baking sheet.",
+      "Whisk the sugar, cornmeal, flour, and salt. Whisk in the eggs, then everything else.",
+      "Bake 45 to 50 minutes, until golden and just barely jiggly in the center, about 175°F. Cover the edges if needed.",
+      "Cool 2 hours, then chill."
+    ],
+    "tips": [
+      "Keep refrigerated and eat within 3 to 4 days. Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-chocolate-chip-cookies",
+    "title": "The Fourteen Cookies",
+    "subtitle": "Chewy chocolate chip cookies with crisp edges",
+    "prepTime": "15 mins",
+    "cookTime": "10–12 mins",
+    "servings": 36,
+    "yieldText": "Yield: About 36, supposedly",
+    "category": "Heirloom Baking",
+    "story": "See the story. There were twenty.",
+    "handwrittenSecret": "“Take them out a minute before you want to.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "2 1/2",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Semisweet chocolate chips"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Line baking sheets with parchment.",
+      "Beat the butter and sugars 3 minutes. Beat in the eggs and vanilla.",
+      "Stir in the flour, baking soda, and salt, then the chips. Chill 30 minutes.",
+      "Drop rounded tablespoons 2 inches apart. Bake 10 to 12 minutes, until the edges are golden and the middles look soft."
+    ],
+    "tips": [
+      "Do not eat the raw dough. It has raw eggs and flour.",
+      "Keeps 5 days in a tin. Contains milk, eggs, and wheat, and check the chips for soy."
+    ]
+  },
+  {
+    "id": "rec-rice-crispy-squares",
+    "title": "Marshmallow Crispy Squares",
+    "subtitle": "Buttery, stretchy, and done in ten minutes",
+    "prepTime": "10 mins",
+    "cookTime": "5 mins (+ cooling)",
+    "servings": 24,
+    "yieldText": "Yield: 24 squares",
+    "category": "Sweet Treats & Candy",
+    "story": "It was the first thing Bubba Kit ever made by himself. He made it nine days in a row.",
+    "handwrittenSecret": "“Butter your hands and press it light. If you mash it, you’ve made a brick.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "6",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1",
+        "unit": "package (16 oz)",
+        "item": "Mini marshmallows, divided"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "8",
+        "unit": "cups",
+        "item": "Crispy rice cereal"
+      }
+    ],
+    "instructions": [
+      "Grease a 9 by 13-inch pan.",
+      "Melt the butter over low heat. Set aside 1 cup of marshmallows and stir in the rest until melted. Stir in the vanilla and salt.",
+      "Take off the heat and fold in the cereal, then the last cup of marshmallows.",
+      "Press gently into the pan. Cool 30 minutes and cut."
+    ],
+    "tips": [
+      "Melted marshmallow is very hot and sticky. A grown-up should stir.",
+      "Marshmallows are a choking hazard for children under 4. Keeps 3 days in a tin.",
+      "Contains milk. Some cereals contain barley malt, so check the label for gluten."
+    ]
+  },
+  {
+    "id": "rec-peach-ice-cream",
+    "title": "Hand-Cranked Peach Ice Cream",
+    "subtitle": "Cooked custard ice cream with ripe peaches",
+    "prepTime": "30 mins (+ chilling)",
+    "cookTime": "10 mins (+ churning)",
+    "servings": 1,
+    "yieldText": "Yield: About 1 1/2 quarts",
+    "category": "Sweet Treats & Candy",
+    "story": "Everybody takes a turn on the crank. When you can’t do it anymore, it’s ready.",
+    "handwrittenSecret": "“Somebody small sits on top, on a folded towel, to hold it down. It’s a cold job, but it’s an honor.” — Papaw",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Heavy cream"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Granulated sugar, divided"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "5",
+        "unit": "large",
+        "item": "Egg yolks"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Ripe peaches, peeled and chopped"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Lemon juice"
+      }
+    ],
+    "instructions": [
+      "Toss the peaches with 1/4 cup of the sugar and the lemon juice. Mash lightly and refrigerate.",
+      "Warm the cream, milk, remaining sugar, and salt until steaming.",
+      "Whisk the yolks. Slowly whisk in a cup of the hot cream, then pour it all back into the pan.",
+      "Cook over medium-low, stirring constantly, until it coats a spoon and reaches 170 to 175°F. Do not boil. Strain and stir in the vanilla.",
+      "Chill until very cold, at least 4 hours.",
+      "Churn in your ice cream maker by its directions, adding the peaches for the last 5 minutes. Freeze 3 hours to firm."
+    ],
+    "tips": [
+      "Cooking the custard to at least 160°F keeps the eggs safe. Do not use a raw-egg recipe for this.",
+      "Best within 2 weeks. Contains milk and eggs."
+    ]
+  },
+  {
+    "id": "rec-hot-dog-chili",
+    "title": "Ball Game Chili Sauce",
+    "subtitle": "Fine, spoonable chili for hot dogs",
+    "prepTime": "5 mins",
+    "cookTime": "40 mins",
+    "servings": 4,
+    "yieldText": "Yield: About 4 cups",
+    "category": "Porch Refreshments",
+    "story": "No beans. Papaw feels very strongly about it.",
+    "handwrittenSecret": "“Mash the meat up raw, right in the cold water. That’s how you get it fine.” — Papaw",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Ground beef"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Water"
+      },
+      {
+        "amount": "1",
+        "unit": "can (8 oz)",
+        "item": "Tomato sauce"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Finely chopped onion"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Chili powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Ground cumin"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Yellow mustard"
+      }
+    ],
+    "instructions": [
+      "Put the raw beef and cold water in a saucepan and break it up with a fork until it is a loose slurry. Wash the fork and your hands.",
+      "Bring to a simmer over medium heat, stirring, until the beef is cooked and reaches 160°F.",
+      "Stir in everything else and simmer uncovered 30 minutes, until thick."
+    ],
+    "tips": [
+      "Cut hot dogs lengthwise and then into small pieces for children under 4. Round slices are a top choking hazard.",
+      "Refrigerate within 2 hours. Eat within 3 to 4 days or freeze 3 months.",
+      "Contains mustard. Check bun and hot dog labels."
+    ]
+  },
+  {
+    "id": "rec-strawberry-freezer-jam",
+    "title": "Strawberry Freezer Jam",
+    "subtitle": "Fresh, bright jam with no canning",
+    "prepTime": "25 mins (+ 24 hours setting)",
+    "cookTime": "5 mins",
+    "servings": 5,
+    "yieldText": "Yield: About 5 cups",
+    "category": "Sweet Treats & Candy",
+    "story": "It’s the jam for people who are afraid of canning. That’s most people. That’s sensible.",
+    "handwrittenSecret": "“Measure like it’s medicine. Jam can tell.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Crushed ripe strawberries",
+        "note": "From about 1 quart"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "box (1.75 oz)",
+        "item": "Powdered fruit pectin"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Water"
+      }
+    ],
+    "instructions": [
+      "Wash and dry freezer-safe containers and lids.",
+      "Stir the sugar into the berries. Let stand 10 minutes, stirring now and then.",
+      "Boil the pectin and water 1 minute, stirring constantly.",
+      "Stir into the berries for 3 minutes, until the sugar is nearly dissolved.",
+      "Fill the containers, leaving 1/2 inch at the top. Cover and stand 24 hours at room temperature to set, then refrigerate or freeze."
+    ],
+    "tips": [
+      "Follow your pectin box if it differs. Do not cut the sugar or it won’t set.",
+      "This is not shelf-stable. Refrigerate up to 3 weeks or freeze up to 1 year.",
+      "No common allergens."
+    ]
+  },
+  {
+    "id": "rec-cocoa-mix",
+    "title": "Jar of Hot Cocoa Mix",
+    "subtitle": "A gift jar that makes a dozen mugs",
+    "prepTime": "10 mins",
+    "cookTime": "2 mins per mug",
+    "servings": 12,
+    "yieldText": "Yield: About 12 mugs",
+    "category": "Porch Refreshments",
+    "story": "Tie a ribbon on it, and put it on somebody’s step, and knock, and run.",
+    "handwrittenSecret": "“Sift it. A lump of cocoa’s a mean trick.” — Anna J",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Powdered milk"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Powdered sugar"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Unsweetened cocoa powder"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Mini chocolate chips"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      }
+    ],
+    "instructions": [
+      "Sift the milk, sugar, cocoa, and salt together. Stir in the chips.",
+      "Pack into a clean, dry jar with a tight lid.",
+      "For each mug, stir 1/3 cup mix into 1 cup hot milk or water until smooth. Let it cool to a safe sipping temperature for children."
+    ],
+    "tips": [
+      "Keep dry and sealed up to 3 months.",
+      "Contains milk. Check the chips for soy. Put a label on the jar."
+    ]
+  },
+  {
+    "id": "rec-chicken-tortilla-soup",
+    "title": "Chicken Tortilla Soup",
+    "subtitle": "Bright, warming, and mostly from the pantry",
+    "prepTime": "15 mins",
+    "cookTime": "35 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "Everybody builds their own on top. Archie’s is all cheese. There is some soup in it, technically.",
+    "handwrittenSecret": "“Squeeze the lime at the very end. It wakes the whole pot up.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lbs",
+        "item": "Boneless, skinless chicken breasts"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, diced"
+      },
+      {
+        "amount": "3",
+        "unit": "cloves",
+        "item": "Garlic, minced"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Olive oil"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Chili powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Ground cumin"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "Low-sodium chicken broth"
+      },
+      {
+        "amount": "1",
+        "unit": "can (14.5 oz)",
+        "item": "Diced tomatoes"
+      },
+      {
+        "amount": "1",
+        "unit": "can (15 oz)",
+        "item": "Black beans, rinsed"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Frozen corn"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "whole",
+        "item": "Lime, juiced"
+      },
+      {
+        "amount": "For serving",
+        "unit": "",
+        "item": "Tortilla chips and shredded cheese"
+      }
+    ],
+    "instructions": [
+      "Cook the onion in the oil for 5 minutes. Add the garlic, chili powder, and cumin for 1 minute.",
+      "Add the broth, tomatoes, salt, and chicken. Simmer covered 18 to 22 minutes, until the thickest piece reaches 165°F.",
+      "Shred the chicken and return it with the beans and corn. Simmer 8 minutes.",
+      "Stir in the lime juice and top as you like."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours in shallow containers. Eat within 3 to 4 days.",
+      "Contains milk in the cheese. Check broth and chip labels."
+    ]
+  },
+  {
+    "id": "rec-shepherds-supper-pie",
+    "title": "Shepherd’s Supper Pie",
+    "subtitle": "Savory beef and vegetables under browned potatoes",
+    "prepTime": "25 mins",
+    "cookTime": "45 mins",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "Rough up the top with a fork. The little peaks are what people fight over.",
+    "handwrittenSecret": "“It’s just last night’s supper with a blanket on.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "lbs",
+        "item": "Russet potatoes, peeled and cubed"
+      },
+      {
+        "amount": "4",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Whole milk, warm"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "Fine salt, divided"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "lbs",
+        "item": "Ground beef"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, diced"
+      },
+      {
+        "amount": "2",
+        "unit": "medium",
+        "item": "Carrots, diced small"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Tomato paste"
+      },
+      {
+        "amount": "1 1/4",
+        "unit": "cups",
+        "item": "Low-sodium beef broth"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Worcestershire sauce"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Frozen peas"
+      }
+    ],
+    "instructions": [
+      "Boil the potatoes 15 minutes, until tender. Drain and mash with the butter, milk, and 3/4 teaspoon salt.",
+      "Heat the oven to 400°F. Brown the beef, onion, and carrots until no pink is left and the beef reaches 160°F. Drain.",
+      "Stir in the flour and tomato paste, then the broth, Worcestershire, and remaining salt. Simmer 5 minutes and add the peas.",
+      "Spread in a 9 by 13-inch dish, top with the potatoes, and rough up with a fork.",
+      "Bake 22 to 25 minutes, until browned and 165°F in the center. Rest 10 minutes."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days.",
+      "Contains milk, wheat, and fish (in the Worcestershire)."
+    ]
+  },
+  {
+    "id": "rec-roast-chicken",
+    "title": "Sunday Roast Chicken",
+    "subtitle": "Crisp skin, juicy meat, and lemon",
+    "prepTime": "15 mins",
+    "cookTime": "1 hour 20 mins",
+    "servings": 5,
+    "yieldText": "Serves 5",
+    "category": "Sunday Dinner",
+    "story": "If you can roast a chicken, you’ve got a house. That’s about all it takes.",
+    "handwrittenSecret": "“Dry it off good. Wet skin never crisped for anybody.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "whole",
+        "item": "Chicken, 4 to 5 pounds"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Dried thyme"
+      },
+      {
+        "amount": "1",
+        "unit": "whole",
+        "item": "Lemon, halved"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Onion, quartered"
+      },
+      {
+        "amount": "4",
+        "unit": "medium",
+        "item": "Carrots, cut in chunks"
+      },
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Small potatoes, halved"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Olive oil"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 425°F. Do not rinse the chicken. Take out the giblets and pat it very dry.",
+      "Rub with the butter, salt, pepper, and thyme. Put the lemon and onion inside.",
+      "Toss the vegetables with the oil in a roasting pan. Set the chicken on top.",
+      "Roast 70 to 90 minutes, until the thickest part of the thigh and breast both reach 165°F, away from bone.",
+      "Rest 15 minutes before carving."
+    ],
+    "tips": [
+      "Rinsing raw poultry spreads germs. Wash your hands, board, and sink after handling it.",
+      "Refrigerate within 2 hours and eat within 3 to 4 days. Save the bones for soup.",
+      "Contains milk."
+    ]
+  },
+  {
+    "id": "rec-tuna-noodle-bake",
+    "title": "Tuna Noodle Bake",
+    "subtitle": "The old standby, with a crunchy top",
+    "prepTime": "15 mins",
+    "cookTime": "25 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "You had this in 1985, and you had it again on Thursday.",
+    "handwrittenSecret": "“Potato chips on top. Don’t let anybody talk you out of it.” — Auntie Frank",
+    "ingredients": [
+      {
+        "amount": "12",
+        "unit": "ounces",
+        "item": "Egg noodles"
+      },
+      {
+        "amount": "3",
+        "unit": "cans (5 oz)",
+        "item": "Light tuna in water, drained"
+      },
+      {
+        "amount": "1",
+        "unit": "can (10.5 oz)",
+        "item": "Cream of mushroom soup"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Cheddar, shredded"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Frozen peas"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Potato chips, crushed"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 375°F. Grease a 9 by 13-inch dish.",
+      "Boil the noodles 2 minutes less than the package says. Drain.",
+      "Stir with everything but the chips. Spread in the dish and top with the chips.",
+      "Bake 22 to 28 minutes, until bubbling and 165°F in the center."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 days.",
+      "Contains fish, milk, wheat, and eggs. Check the soup label for soy."
+    ]
+  },
+  {
+    "id": "rec-skillet-onion-burgers",
+    "title": "Skillet Onion Burgers",
+    "subtitle": "Thin burgers with onions pressed right in",
+    "prepTime": "15 mins",
+    "cookTime": "15 mins",
+    "servings": 4,
+    "yieldText": "Serves 4",
+    "category": "Sunday Dinner",
+    "story": "Papa Whit learned these from a man at a counter who had one eye on the grill and one on the road.",
+    "handwrittenSecret": "“Press it once, when it’s raw. After that, leave it be.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "1 1/2",
+        "unit": "lbs",
+        "item": "Ground beef, 80 percent lean"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Yellow onions, sliced paper thin"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "4",
+        "unit": "slices",
+        "item": "American or Swiss cheese"
+      },
+      {
+        "amount": "4",
+        "unit": "whole",
+        "item": "Buns"
+      }
+    ],
+    "instructions": [
+      "Salt the onions lightly, let stand 10 minutes, and squeeze dry in a towel.",
+      "Shape the beef into 4 loose balls. Heat the oil in a heavy skillet over medium-high.",
+      "Set the beef in the pan, top with onions, and press flat with a sturdy spatula. Season. Cook 4 minutes.",
+      "Flip onto the onions and cook 3 to 5 minutes, until the center reaches 160°F. Top with cheese and set the buns over to steam 1 minute."
+    ],
+    "tips": [
+      "Color won’t tell you if a burger is done. Use a thermometer.",
+      "Contains milk and wheat. Check the bun label for egg, soy, and sesame."
+    ]
+  },
+  {
+    "id": "rec-grits",
+    "title": "Creamy Stone-Ground Grits",
+    "subtitle": "Slow, soft, and buttery",
+    "prepTime": "5 mins",
+    "cookTime": "40 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "Sugar or salt is between you and your conscience.",
+    "handwrittenSecret": "“Stir it like you’re rocking a baby.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Water"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Stone-ground grits"
+      },
+      {
+        "amount": "3",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Sharp cheddar, shredded",
+        "note": "Optional"
+      }
+    ],
+    "instructions": [
+      "Bring the water, milk, and salt to a gentle boil. Whisk in the grits slowly.",
+      "Turn the heat to low. Cover and cook 35 to 45 minutes, stirring often, until thick and tender. Add splashes of water if needed.",
+      "Stir in the butter, and the cheese if you like."
+    ],
+    "tips": [
+      "Grits bubble and spit. Use a long spoon and keep small faces back.",
+      "Refrigerate within 2 hours and eat within 3 days. Contains milk."
+    ]
+  },
+  {
+    "id": "rec-red-beans-rice",
+    "title": "Monday Red Beans and Rice",
+    "subtitle": "Creamy beans with smoked sausage",
+    "prepTime": "20 mins (+ overnight soak)",
+    "cookTime": "2 1/2 hours",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sunday Dinner",
+    "story": "Monday was washday, and beans will mind themselves.",
+    "handwrittenSecret": "“Mash some against the side of the pot. That’s your gravy.” — Uncle Hosea",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Dried red kidney beans"
+      },
+      {
+        "amount": "1",
+        "unit": "lb",
+        "item": "Smoked sausage, sliced"
+      },
+      {
+        "amount": "1",
+        "unit": "large",
+        "item": "Onion, diced"
+      },
+      {
+        "amount": "1",
+        "unit": "medium",
+        "item": "Green bell pepper, diced"
+      },
+      {
+        "amount": "3",
+        "unit": "ribs",
+        "item": "Celery, diced"
+      },
+      {
+        "amount": "4",
+        "unit": "cloves",
+        "item": "Garlic, minced"
+      },
+      {
+        "amount": "8",
+        "unit": "cups",
+        "item": "Water"
+      },
+      {
+        "amount": "2",
+        "unit": "whole",
+        "item": "Bay leaves"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Dried thyme"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt",
+        "note": "Added at the end"
+      },
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "Cooked rice, for serving"
+      }
+    ],
+    "instructions": [
+      "Soak the beans overnight in the refrigerator in plenty of water. Drain and rinse.",
+      "SAFETY: Cover the beans with fresh water and boil hard for 10 full minutes, then drain. Raw kidney beans carry a natural toxin that only a real boil destroys.",
+      "Brown the sausage and set aside in the refrigerator. Cook the vegetables in the drippings 6 minutes, and the garlic 1 minute.",
+      "Add the beans, 8 cups water, bay, thyme, and pepper. Boil, then simmer partly covered 1 1/2 to 2 hours, until very soft.",
+      "Mash a cup of beans against the pot. Return the sausage and simmer 20 minutes. Salt to taste."
+    ],
+    "tips": [
+      "Do not cook dried kidney beans in a slow cooker without boiling them first.",
+      "Refrigerate the beans and rice within 2 hours. Eat within 3 to 4 days.",
+      "Check the sausage label for milk, wheat, and soy. Slice sausage into small pieces for little ones."
+    ]
+  },
+  {
+    "id": "rec-roasted-potatoes",
+    "title": "Crispy Roasted Potatoes",
+    "subtitle": "Golden, craggy edges with soft middles",
+    "prepTime": "15 mins",
+    "cookTime": "50 mins",
+    "servings": 6,
+    "yieldText": "Serves 6",
+    "category": "Sunday Dinner",
+    "story": "Make twice as many. Somebody’s going to be standing at the stove when you turn around.",
+    "handwrittenSecret": "“Shake the pot after you drain them. You want them beat up some.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "lbs",
+        "item": "Yukon Gold potatoes, in 1 1/2-inch chunks"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "Fine salt, divided"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Olive oil"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Garlic powder"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Black pepper"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Fresh parsley, chopped"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 450°F.",
+      "Boil the potatoes with 1 teaspoon salt 8 minutes. Drain, let steam dry 2 minutes, and shake the pot to rough up the edges.",
+      "Toss with the oil, garlic powder, pepper, and remaining salt. Spread out on a rimmed sheet.",
+      "Roast 40 to 45 minutes, turning once after 25, until deeply golden. Top with the parsley."
+    ],
+    "tips": [
+      "Refrigerate within 2 hours and eat within 3 to 4 days. No common allergens."
+    ]
+  },
+  {
+    "id": "rec-broccoli-salad",
+    "title": "Church Supper Broccoli Salad",
+    "subtitle": "Crunchy, sweet, and tangy",
+    "prepTime": "20 mins",
+    "cookTime": "8 mins (+ 1 hour chilling)",
+    "servings": 10,
+    "yieldText": "Serves 10",
+    "category": "Porch Refreshments",
+    "story": "It’s a vegetable. It’s got bacon in it. Nobody needs to look any closer than that.",
+    "handwrittenSecret": "“Cut it small. You shouldn’t have to unhinge your jaw at church.” — Great Aunt Gina",
+    "ingredients": [
+      {
+        "amount": "6",
+        "unit": "cups",
+        "item": "Small broccoli florets"
+      },
+      {
+        "amount": "8",
+        "unit": "slices",
+        "item": "Bacon, cooked crisp and crumbled"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Red onion, finely diced"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Raisins"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Sunflower seeds"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Mayonnaise"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Apple cider vinegar"
+      }
+    ],
+    "instructions": [
+      "Whisk the mayonnaise, sugar, and vinegar.",
+      "Toss with the broccoli, onion, and raisins. Chill 1 hour.",
+      "Stir in the bacon and seeds just before serving."
+    ],
+    "tips": [
+      "Do not leave it out more than 2 hours, or 1 hour above 90°F. Eat within 3 days.",
+      "Seeds and raisins can choke small children. Contains eggs."
+    ]
+  },
+  {
+    "id": "rec-applesauce",
+    "title": "Slow Pot Applesauce",
+    "subtitle": "Chunky, cinnamony, and barely sweet",
+    "prepTime": "25 mins",
+    "cookTime": "30 mins",
+    "servings": 5,
+    "yieldText": "Yield: About 5 cups",
+    "category": "Porch Refreshments",
+    "story": "Twelve trees make a great deal of applesauce. Badger Lawrence would like to give you some. He’d like to give you a lot.",
+    "handwrittenSecret": "“Use two kinds of apple. One to fall apart, and one to hold out.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "4",
+        "unit": "lbs",
+        "item": "Apples, peeled, cored, and chopped"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Water"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Brown sugar",
+        "note": "To taste"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Lemon juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "Fine salt"
+      }
+    ],
+    "instructions": [
+      "Put everything in a heavy pot. Bring to a boil, then cover and simmer 20 to 25 minutes, stirring often, until soft.",
+      "Mash as smooth or chunky as you like. Taste for sugar."
+    ],
+    "tips": [
+      "Hot applesauce sputters and burns. Let it cool well before children taste it.",
+      "Refrigerate up to 1 week or freeze up to 6 months. This is not a canning recipe.",
+      "No common allergens."
+    ]
+  },
+  {
+    "id": "rec-pancakes",
+    "title": "The One Big Pancake Batter",
+    "subtitle": "Fluffy buttermilk pancakes",
+    "prepTime": "10 mins",
+    "cookTime": "20 mins",
+    "servings": 14,
+    "yieldText": "Yield: About 14 pancakes",
+    "category": "Heirloom Baking",
+    "story": "You can make fourteen small ones. Or you can do what they did, and need a door.",
+    "handwrittenSecret": "“Quit stirring while it’s still lumpy. A smooth batter makes a sad pancake.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Buttermilk"
+      },
+      {
+        "amount": "2",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Butter, melted, plus more for the pan"
+      }
+    ],
+    "instructions": [
+      "Whisk the dry ingredients. Whisk the buttermilk, eggs, and butter separately.",
+      "Stir together until just combined and still lumpy. Rest 5 minutes.",
+      "Heat a buttered griddle over medium. Pour 1/4 cup for each.",
+      "Cook 2 to 3 minutes, until bubbles break on top. Flip and cook 1 to 2 minutes more, until no wet batter is left in the middle."
+    ],
+    "tips": [
+      "Leftovers keep 2 days in the refrigerator or 2 months frozen.",
+      "Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-blackberry-jam-cake",
+    "title": "Blackberry Jam Cake",
+    "subtitle": "An old spiced mountain cake with caramel frosting",
+    "prepTime": "30 mins",
+    "cookTime": "35 mins (+ cooling)",
+    "servings": 2,
+    "yieldText": "Yield: One 2-layer cake, 14 slices",
+    "category": "Heirloom Baking",
+    "story": "You make it when there’s jam left over from August, and it’s snowing, and you’d like to remember.",
+    "handwrittenSecret": "“Let it sit a day before you cut it. I’ve never managed it, but I’ve heard.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Ground allspice"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Buttermilk"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Seedless blackberry jam"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Butter",
+        "note": "For the frosting"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Packed brown sugar",
+        "note": "For the frosting"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Whole milk",
+        "note": "For the frosting"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Powdered sugar",
+        "note": "For the frosting"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Grease and flour two 9-inch pans.",
+      "Beat the butter and sugar 4 minutes. Beat in the eggs one at a time.",
+      "Whisk the dry ingredients and add in parts with the buttermilk. Stir in the jam.",
+      "Bake 32 to 38 minutes, until a toothpick comes out clean. Cool completely.",
+      "For the frosting, boil the butter and brown sugar 2 minutes, stirring. Carefully add the milk and return to a boil. Cool to lukewarm, then beat in the powdered sugar.",
+      "Fill and frost quickly, before it sets."
+    ],
+    "tips": [
+      "SAFETY: The boiling sugar will splash when the milk goes in. Keep children back.",
+      "Keeps 3 days covered. Contains milk, eggs, and wheat."
+    ]
+  },
+  {
+    "id": "rec-pumpkin-bread",
+    "title": "Three Pumpkins Bread",
+    "subtitle": "Moist, spiced pumpkin loaves",
+    "prepTime": "15 mins",
+    "cookTime": "60–70 mins",
+    "servings": 2,
+    "yieldText": "Yield: 2 loaves",
+    "category": "Heirloom Baking",
+    "story": "Two loaves. One’s for you. You know very well who the other is for.",
+    "handwrittenSecret": "“If you can smell it from the road, it’s nearly done.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "3 1/3",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "2",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Ground nutmeg"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Ground ginger"
+      },
+      {
+        "amount": "2 1/2",
+        "unit": "cups",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Vegetable oil"
+      },
+      {
+        "amount": "4",
+        "unit": "large",
+        "item": "Eggs"
+      },
+      {
+        "amount": "1",
+        "unit": "can (15 oz)",
+        "item": "Pumpkin puree"
+      },
+      {
+        "amount": "2/3",
+        "unit": "cup",
+        "item": "Water"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 350°F. Grease two 9 by 5-inch loaf pans.",
+      "Whisk the dry ingredients except the sugar. Whisk the sugar, oil, eggs, pumpkin, and water separately.",
+      "Stir together until just combined. Divide between the pans.",
+      "Bake 60 to 70 minutes, until a toothpick comes out clean. Cool 10 minutes in the pans."
+    ],
+    "tips": [
+      "Use plain pumpkin, not pie filling.",
+      "Keeps 3 days on the counter or 3 months frozen. Contains eggs and wheat."
+    ]
+  },
+  {
+    "id": "rec-cheddar-biscuits",
+    "title": "Drop Cheddar Biscuits",
+    "subtitle": "No rolling and no cutter",
+    "prepTime": "10 mins",
+    "cookTime": "12–14 mins",
+    "servings": 12,
+    "yieldText": "Yield: 12 biscuits",
+    "category": "Heirloom Baking",
+    "story": "For when company’s already in the driveway.",
+    "handwrittenSecret": "“Ugly’s fine. Ugly has more crust.” — Uncle Hosea",
+    "ingredients": [
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "All-purpose flour"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Baking powder"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Garlic powder"
+      },
+      {
+        "amount": "3/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Cold butter, cut small"
+      },
+      {
+        "amount": "1 1/2",
+        "unit": "cups",
+        "item": "Sharp cheddar, shredded"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Cold whole milk"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Butter, melted"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 450°F. Line a baking sheet.",
+      "Whisk the dry ingredients. Rub in the cold butter until crumbly and toss in the cheese.",
+      "Stir in the milk just until wet. Drop in 12 mounds.",
+      "Bake 12 to 14 minutes, until golden. Brush with the melted butter."
+    ],
+    "tips": [
+      "Best the same day. Keeps 2 days refrigerated.",
+      "Contains milk and wheat."
+    ]
+  },
+  {
+    "id": "rec-dirt-cups",
+    "title": "Mud Day Pudding Cups",
+    "subtitle": "Chocolate pudding, cookie dirt, and gummy worms",
+    "prepTime": "20 mins",
+    "cookTime": "10 mins (+ 2 hours chilling)",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Sweet Treats & Candy",
+    "story": "Not one speck, she said.",
+    "handwrittenSecret": "“Put the worms in halfway. They ought to look like they’re thinking about it.” — Bubba Kit",
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Unsweetened cocoa powder"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Cornstarch"
+      },
+      {
+        "amount": "1/4",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "3",
+        "unit": "cups",
+        "item": "Whole milk"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Butter"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      },
+      {
+        "amount": "20",
+        "unit": "whole",
+        "item": "Chocolate sandwich cookies, crushed"
+      },
+      {
+        "amount": "16",
+        "unit": "whole",
+        "item": "Gummy worms"
+      }
+    ],
+    "instructions": [
+      "Whisk the sugar, cocoa, cornstarch, and salt in a saucepan. Whisk in the milk slowly.",
+      "Cook over medium, whisking constantly, until it boils. Boil 1 minute, until thick.",
+      "Take off the heat and stir in the butter and vanilla. Press wrap onto the top and chill 2 hours.",
+      "Layer the pudding and cookie crumbs in cups. Finish with crumbs and worms."
+    ],
+    "tips": [
+      "Gummy candy is a choking hazard for children under 4. Leave it off or cut it very small.",
+      "Keep refrigerated and eat within 3 days. Contains milk, wheat, and soy."
+    ]
+  },
+  {
+    "id": "rec-caramel-corn",
+    "title": "Baked Caramel Corn",
+    "subtitle": "Crisp, buttery, and hard to stop",
+    "prepTime": "15 mins",
+    "cookTime": "1 hour",
+    "servings": 16,
+    "yieldText": "Yield: About 16 cups",
+    "category": "Sweet Treats & Candy",
+    "story": "Put it in a tin, and put the tin up high, and get down the chair you’ll need later.",
+    "handwrittenSecret": "“Stir it every fifteen minutes. Set a timer. You’ll forget. I did.” — Papa Whit",
+    "ingredients": [
+      {
+        "amount": "16",
+        "unit": "cups",
+        "item": "Popped plain popcorn",
+        "note": "About 2/3 cup kernels"
+      },
+      {
+        "amount": "1",
+        "unit": "cup",
+        "item": "Butter"
+      },
+      {
+        "amount": "2",
+        "unit": "cups",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Light corn syrup"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Baking soda"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 250°F. Line two rimmed sheets. Pick out any unpopped kernels.",
+      "Boil the butter, brown sugar, syrup, and salt 4 minutes without stirring.",
+      "Take off the heat and stir in the vanilla and baking soda. It will foam. Pour over the popcorn and fold.",
+      "Spread out and bake 1 hour, stirring every 15 minutes. Cool completely and break apart."
+    ],
+    "tips": [
+      "SAFETY: Boiling caramel causes serious burns. This part is for grown-ups.",
+      "Popcorn is a choking hazard for children under 4.",
+      "Keeps 1 week in a tight tin. Contains milk."
+    ]
+  },
+  {
+    "id": "rec-buttermints",
+    "title": "Buttermints",
+    "subtitle": "Soft, pastel mints that melt on your tongue",
+    "prepTime": "30 mins",
+    "cookTime": "No cooking (+ overnight drying)",
+    "servings": 80,
+    "yieldText": "Yield: About 80 mints",
+    "category": "Sweet Treats & Candy",
+    "story": "They were at every wedding we ever went to, in a cut glass dish, and you were allowed two.",
+    "handwrittenSecret": "“A drop of peppermint is plenty. Two drops is toothpaste.” — Great Aunt Gina",
+    "ingredients": [
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Butter, softened"
+      },
+      {
+        "amount": "4",
+        "unit": "cups",
+        "item": "Powdered sugar"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Heavy cream"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Peppermint extract"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "A few drops",
+        "unit": "",
+        "item": "Food coloring",
+        "note": "Optional"
+      }
+    ],
+    "instructions": [
+      "Beat the butter until fluffy. Beat in the sugar, cream, extract, and salt until it forms a soft dough.",
+      "Knead in the coloring. Roll into thin ropes and cut into 1/2-inch pieces.",
+      "Dry on parchment, loosely covered, in a cool room for a few hours, then refrigerate overnight."
+    ],
+    "tips": [
+      "Use peppermint extract from the baking aisle, not essential oil.",
+      "Keep refrigerated up to 2 weeks. Small mints can choke children under 4.",
+      "Contains milk."
+    ]
+  },
+  {
+    "id": "rec-watermelon-salad",
+    "title": "Watermelon and Mint",
+    "subtitle": "Cold, sweet, and ready in ten minutes",
+    "prepTime": "10 mins",
+    "cookTime": "No cooking",
+    "servings": 8,
+    "yieldText": "Serves 8",
+    "category": "Porch Refreshments",
+    "story": "The seeds are for later, off the porch rail, for distance.",
+    "handwrittenSecret": "“Thump it. If it sounds like your chest, it’s ready. If it sounds like your head, put it back.” — Papaw",
+    "ingredients": [
+      {
+        "amount": "8",
+        "unit": "cups",
+        "item": "Watermelon, cubed and cold"
+      },
+      {
+        "amount": "2",
+        "unit": "tbsp",
+        "item": "Lime juice"
+      },
+      {
+        "amount": "1",
+        "unit": "tbsp",
+        "item": "Honey"
+      },
+      {
+        "amount": "1/4",
+        "unit": "cup",
+        "item": "Fresh mint, sliced thin"
+      },
+      {
+        "amount": "1/8",
+        "unit": "tsp",
+        "item": "Fine salt"
+      }
+    ],
+    "instructions": [
+      "Wash the rind before you cut it.",
+      "Stir the lime juice, honey, and salt. Toss with the melon and mint.",
+      "Serve right away, very cold."
+    ],
+    "tips": [
+      "Never give honey to a baby under 12 months. Use sugar instead.",
+      "Refrigerate cut melon within 2 hours, or 1 hour above 90°F. Eat within 3 days.",
+      "No common allergens."
+    ]
+  },
+  {
+    "id": "rec-peach-tea",
+    "title": "Porch Peach Tea",
+    "subtitle": "Black tea with a real peach syrup",
+    "prepTime": "10 mins",
+    "cookTime": "20 mins (+ chilling)",
+    "servings": 2,
+    "yieldText": "Yield: About 2 quarts",
+    "category": "Porch Refreshments",
+    "story": "Take it outside. It doesn’t work in the house.",
+    "handwrittenSecret": "“Never boil the tea. You boil the water, and then you let it be.” — Memaw",
+    "ingredients": [
+      {
+        "amount": "3",
+        "unit": "large",
+        "item": "Ripe peaches, sliced"
+      },
+      {
+        "amount": "3/4",
+        "unit": "cup",
+        "item": "Granulated sugar"
+      },
+      {
+        "amount": "8",
+        "unit": "cups",
+        "item": "Water, divided"
+      },
+      {
+        "amount": "6",
+        "unit": "whole",
+        "item": "Black tea bags"
+      },
+      {
+        "amount": "For serving",
+        "unit": "",
+        "item": "Ice and peach slices"
+      }
+    ],
+    "instructions": [
+      "Simmer the peaches, sugar, and 1 cup of the water 10 minutes, mashing. Strain and cool.",
+      "Boil the other 7 cups water. Take off the heat, steep the tea 5 minutes, and take out the bags without squeezing.",
+      "Stir in the syrup. Cool, then chill."
+    ],
+    "tips": [
+      "Keep refrigerated and drink within 3 days.",
+      "Black tea has caffeine. Use decaf for children or in the evening. No common allergens."
+    ]
+  },
+  {
+    "id": "rec-granola-bars",
+    "title": "Pocket Granola Bars",
+    "subtitle": "Chewy oat bars for the empty pocket",
+    "prepTime": "15 mins",
+    "cookTime": "22–25 mins (+ cooling)",
+    "servings": 16,
+    "yieldText": "Yield: 16 bars",
+    "category": "Porch Refreshments",
+    "story": "One for you, one for the road, and one for whoever you meet on it.",
+    "handwrittenSecret": "“Press it down harder than you think. Then press it again.” — Mama Whit",
+    "ingredients": [
+      {
+        "amount": "2 1/2",
+        "unit": "cups",
+        "item": "Old-fashioned oats"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Sunflower seeds"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Dried cranberries or raisins"
+      },
+      {
+        "amount": "1/2",
+        "unit": "cup",
+        "item": "Mini chocolate chips"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Ground cinnamon"
+      },
+      {
+        "amount": "1/2",
+        "unit": "tsp",
+        "item": "Fine salt"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Butter"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Honey"
+      },
+      {
+        "amount": "1/3",
+        "unit": "cup",
+        "item": "Packed brown sugar"
+      },
+      {
+        "amount": "1",
+        "unit": "tsp",
+        "item": "Vanilla extract"
+      }
+    ],
+    "instructions": [
+      "Heat the oven to 325°F. Line a 9-inch square pan with parchment.",
+      "Mix the oats, seeds, fruit, cinnamon, and salt.",
+      "Melt the butter, honey, and sugar until bubbling. Stir in the vanilla, then the oats. Cool 10 minutes and fold in the chips.",
+      "Press very firmly into the pan. Bake 22 to 25 minutes, until golden at the edges.",
+      "Cool completely, at least 2 hours, before cutting."
+    ],
+    "tips": [
+      "Never give honey to a baby under 12 months.",
+      "Keeps 1 week in a tin. Contains milk. Check the chips for soy and buy certified gluten-free oats if you need them."
+    ]
   }
 ];

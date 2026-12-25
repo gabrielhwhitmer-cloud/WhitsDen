@@ -1,0 +1,15 @@
+title: Winter's Reign
+order: 95
+form: poem
+shelf: Seasons
+teaser: Without a trumpet the winter comes and takes the kingdom while it sleeps.
+---
+Without a trumpet the winter comes and takes the kingdom while it sleeps.
+The snow descends in silence and forgives the earth of all its stains.
+The streams are bound in crystal, yet beneath they murmur of their freedom.
+Each branch is bowed in ermine, humbled by the glory it must bear.
+The moon walks out upon the fields and finds her own face everywhere she looks.
+A lone fox crosses the white, writing the only sentence on the page.
+From one small window falls a golden light, and the darkness does not overcome it.
+Let the cold king reign.
+Deep in the ground, the spring is saying its prayers.

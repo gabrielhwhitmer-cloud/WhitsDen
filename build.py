@@ -61,6 +61,7 @@ def inline(text, smartquotes=False):
     t = esc(text)
     if smartquotes:
         t = smart(t.replace("&quot;", '"').replace("&#x27;", "'"))
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
 
 

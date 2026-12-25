@@ -1,0 +1,25 @@
+title: Low Water
+order: 65
+form: poem
+shelf: Mountains
+teaser: The river's down. You see its bones.
+---
+The river's down. You see its bones.
+You see where it has been.
+There's half a wagon wheel, a shoe,
+a road that's caving in.
+
+They dammed it up in '31.
+The church is under there.
+In dry years you can see the steps,
+and one post of a stair.
+
+My people walked up out of it
+with what they had in hand.
+And every August, Memaw went
+and looked out for the land.
+
+She'd point. "The porch was there," she'd say.
+"The well was over there."
+I saw some mud, and some old carp.
+She'd fix the back of her hair.

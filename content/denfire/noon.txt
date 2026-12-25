@@ -1,0 +1,14 @@
+title: Noon
+order: 71
+form: poem
+shelf: Mountains
+teaser: The sun climbs to the height of its throne and looks down upon all it has warmed.
+---
+The sun climbs to the height of its throne and looks down upon all it has warmed.
+Shadows gather up their robes and hide beneath the feet that made them.
+The bees hum their hymn among the clover, each one faithful to its work.
+A hawk is written upon the sky in one long unhurried line.
+The ridges shimmer and lean upon each other like brothers at rest.
+Not a leaf will stir, for even the breeze has lain down in the tall grass.
+The fields hold up their gold as an offering, asking nothing in return.
+The day stands still, and is glad.

@@ -1,0 +1,30 @@
+title: Hope
+order: 94
+form: poem
+shelf: Faith
+teaser: When all the lamps of earth grow dim,
+---
+When all the lamps of earth grow dim,
+And every road has closed its door,
+When sorrow fills you to the brim
+And whispers there is nothing more,
+
+There is a light that will not yield.
+It is not great. It makes no sound.
+It is a seed within a field
+That lies beneath the frozen ground.
+
+It does not boast. It does not shout.
+It does not say the night is kind.
+It only sits with you, throughout,
+And will not let you fall behind.
+
+The storm may bend you like a reed.
+The years may take what you hold dear.
+But hope is not a thing you need
+To hold. It holds you. It is here.
+
+And when at last the dark is spent,
+And morning lays its gold on you,
+You'll find that everywhere you went,
+The thing you followed, followed you.

@@ -1,0 +1,27 @@
+title: The Barber
+order: 97
+form: poem
+shelf: Home
+teaser: Forty years he's been looking at the back of my head.
+---
+Forty years he's been looking
+at the back of my head.
+
+He knew when I was in love.
+"You want it a little shorter,"
+he said.
+
+He knew when I was out of work.
+He said the register was broken.
+
+He's told me every fish.
+
+Last week his hand was shaking.
+He stood there with the razor,
+and we both looked at it,
+in the mirror,
+and neither one of us said.
+
+I tipped back my chin.
+
+"Take your time," I told him.

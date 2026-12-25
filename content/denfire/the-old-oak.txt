@@ -1,0 +1,25 @@
+title: The Old Oak Speaks
+order: 85
+form: poem
+shelf: Mountains
+teaser: Sit down, said the oak, there is room in my shade.
+---
+Sit down, said the oak, there is room in my shade.
+I was here when the road was a path the deer made.
+I have stood through the years, and I am not afraid.
+Sit down, said the oak, there is room in my shade.
+
+Hold fast, said the oak, when the wild winds have blown.
+I have bent to the ground, I have cracked, I have grown.
+It's the roots no one sees that will hold you alone.
+Hold fast, said the oak, when the wild winds have blown.
+
+Let go, said the oak, when the season is through.
+I have lost every leaf that I ever once grew,
+And I stood there with nothing, and spring came. It knew.
+Let go, said the oak, when the season is through.
+
+Reach up, said the oak, though the sky is so high.
+I was once but an acorn a squirrel passed by.
+And I never have touched it. I still like to try.
+Reach up, said the oak, though the sky is so high.

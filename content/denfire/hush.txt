@@ -1,0 +1,25 @@
+title: A Hush
+order: 86
+form: poem
+shelf: Seasons
+teaser: Between the last hymn and the door there comes a kind of hush.
+---
+Between the last hymn and the door
+there comes a kind of hush.
+The candles have burned down to stubs.
+The coats have lost their rush.
+
+And no one wants to be the one
+to scrape a chair, or cough,
+or be the first to pinch the light
+between two fingers, off.
+
+I've lived for that. I've sat through years
+of sermons, good and bad,
+and couldn't tell you what they said.
+But I could say we had
+
+about eleven seconds, once,
+the snow against the glass,
+when every soul in there was one,
+and heard the Lord go past.
