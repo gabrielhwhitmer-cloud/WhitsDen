@@ -14,16 +14,6 @@ poems/winter-creek | winter river snow
 poems/the-woodpile | autumn house
 poems/thank-you-for-the-ordinary | dawn house
 poems/the-old-dog | dusk house oak
-stories/the-loose-tooth | day oak fox2
-stories/the-jar-of-laters | autumn house
-stories/the-slowest-race | day garden gnome
-stories/the-lonely-scarecrow | autumn garden scarecrow
-stories/toby-and-the-bath | day house puppy
-stories/papas-shortcut | autumn forest road
-stories/the-new-neighbor | day meadow hedgehog flowers
-stories/mamas-day-off | dawn house flowers
-stories/archies-bean | day garden fox1 sun
-stories/everything-soup | winter house snow
 stories/the-toll-bridge | day river bridge fox1
 stories/the-hiccups | dusk house oak
 stories/olafs-birthday | autumn forest gnome fireflies
