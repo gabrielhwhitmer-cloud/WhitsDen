@@ -1,0 +1,193 @@
+# picture | light and things in the scene (see ops/art/paint.py)
+stories/archie-runs-away | dusk porch fox1
+stories/the-moon-in-the-bucket | night pond fox1 moon
+stories/olaf-in-a-hurry | storm river gnome
+stories/the-thunder-count | storm house rain
+stories/toby-keeps-a-secret | day meadow puppy fox2 flowers
+stories/the-great-pie-investigation | dusk house windmill
+stories/lawrence-catches-a-cold | autumn garden fox2
+stories/the-good-ship-washtub | day river boat
+stories/higher-than-papa | day oak fox1
+stories/the-empty-pocket | autumn forest gnome
+stories/archies-shadow | dusk meadow fox1 sun
+stories/the-longest-way-to-bed | night house moon
+stories/the-kite-that-wouldnt | day meadow kite fox2
+stories/the-quilt-that-knew-everybody | winter house snow
+stories/firefly-rules | night meadow fireflies fox2
+stories/the-very-good-sorry | day house flowers
+stories/three-pumpkins | autumn garden pumpkins
+poems/kindling | night house
+poems/creek-stones | day river
+poems/grandfathers-coat | winter road snow
+poems/sunday-shoes | dawn church
+poems/after-the-rain | storm road
+poems/to-my-daughter-asleep | night house moon
+poems/the-porch-light | dusk house road
+poems/october | autumn oak
+poems/the-mason-jar | day meadow flowers
+poems/what-the-mountain-said | dawn mountains
+poems/hands | dusk oak
+poems/winter-creek | winter river snow
+poems/the-woodpile | autumn house
+poems/thank-you-for-the-ordinary | dawn house
+poems/the-old-dog | dusk house oak
+stories/the-loose-tooth | day oak fox2
+stories/the-jar-of-laters | autumn house
+stories/the-slowest-race | day garden gnome
+stories/the-lonely-scarecrow | autumn garden scarecrow
+stories/toby-and-the-bath | day house puppy
+stories/papas-shortcut | autumn forest road
+stories/the-new-neighbor | day meadow hedgehog flowers
+stories/mamas-day-off | dawn house flowers
+stories/archies-bean | day garden fox1 sun
+stories/everything-soup | winter house snow
+stories/the-toll-bridge | day river bridge fox1
+stories/the-hiccups | dusk house oak
+stories/olafs-birthday | autumn forest gnome fireflies
+stories/one-dandelion | day meadow flowers fox2 sun
+stories/papaws-fish | day river boat sun
+stories/the-letter-to-memaw | winter road snow fox1
+stories/the-snow-papa | winter forest fox2 snow snowfox
+stories/maisie-and-archie-trade | day meadow fox2 oak
+stories/the-quiet-game | dusk oak fox2 rabbit
+stories/the-owl-who-couldnt-sleep | dawn oak owl
+poems/the-toolbox | dusk house
+poems/psalm-for-the-night-shift | night road moon
+poems/fence-line | day meadow mountains
+poems/mending | winter house snow
+poems/first-day-of-school | dawn road
+poems/the-storm-door | storm house rain
+poems/blackberries | day meadow sun flowers
+poems/simon-carried-it | dusk road
+poems/frost | autumn meadow
+poems/the-hymnal | dawn church road
+poems/nothing-to-report | dusk mountains river
+poems/wedding-picture | dusk house flowers
+poems/the-spare-key | night house road
+poems/late-frost-peaches | dawn oak
+poems/the-good-chair | winter house
+poems/snow-geese | winter river mountains
+poems/thomas | dusk house road
+poems/pocketknife | day oak river
+poems/grace-before-leftovers | night house
+poems/the-ridge-at-night | night mountains house
+stories/tobys-diary | day meadow puppy flowers sun
+stories/the-cabbage-trial | autumn garden rabbit fox2
+stories/the-sock-thief | winter house snow fox2
+stories/archie-the-barber | day house oak fox1
+stories/the-wrong-egg | day river fox1 duckling flowers
+stories/the-cellar-door | storm house rain fox2
+stories/lawrence-dances | autumn garden pumpkins moon
+stories/the-wishing-well | day garden fox1 sun
+stories/the-worst-play-ever | dusk meadow fox2 oak
+stories/digging-to-the-other-side | day meadow puppy fox1 sun
+stories/junipers-twelfth | autumn forest hedgehog
+stories/papas-pancake | dawn house fox2
+stories/papaw-and-the-squirrel | day windmill oak
+stories/the-invisible-fox | day house fox1 flowers
+stories/clouds-for-sale | day meadow gnome fox1 mountains
+stories/forty-one-frogs | storm house river rain
+stories/the-goose-at-the-gate | day road fox2 flowers
+stories/the-downhill-race | autumn mountains road fox2
+stories/mrs-hoots-spectacles | night oak owl moon
+stories/staying-up-till-midnight | winter house snow fox2
+poems/the-ladder | day house oak
+poems/what-the-dog-knows | dawn house meadow
+poems/gravel | dusk road mountains
+poems/martha | dusk house
+poems/april | storm meadow flowers
+poems/the-tire-swing | day oak meadow
+poems/fog | dawn mountains road
+poems/the-recipe-card | winter house
+poems/hay-season | day meadow sun mountains
+poems/small-gods | night road moon
+poems/in-line-at-the-hardware-store | day road house
+poems/the-night-before-snow | night house forest
+poems/joseph-of-nazareth | dawn house
+poems/the-overpass | dusk road house
+poems/how-to-hold-a-baby-chick | dawn meadow flowers
+poems/low-water | autumn river mountains
+poems/the-blessing-of-being-wrong | autumn forest road
+poems/firewood-poem-for-a-friend | winter house road
+poems/shooting-stars | night mountains fireflies
+poems/last-one-up | night house
+stories/archie-reads-a-word | day road fox1
+stories/the-traveling-umbrella | storm road rain
+stories/tobys-best-stick | autumn meadow puppy oak
+stories/the-key-with-no-door | dusk forest gnome fox2 oak
+stories/the-picnic-and-the-ants | day meadow fox2 flowers sun
+stories/maisies-grump | storm house fox1
+stories/fourteen-cookies | dusk house fox2
+stories/first-apple | autumn garden oak fox1
+stories/papa-loses-his-voice | winter house snow fox2
+stories/the-rainy-day-fort | storm house rain fox2
+stories/the-mail-turtle | day road river
+stories/backward-day | night house moon fox2
+stories/juniper-sleeps-over | night house fox2 hedgehog
+stories/stuck-in-the-fence | day garden fox1 meadow
+stories/the-potato-that-looked-like-papaw | autumn garden windmill
+stories/the-long-goodbye | dusk windmill house fox2
+stories/the-search-for-bear | storm forest road rain fox2
+stories/choir-practice | dusk church road flowers
+stories/the-night-of-the-big-wind | storm house forest road
+stories/goodnight-to-the-whole-wide-woods | night forest fox1 moon
+poems/the-bell | dawn church mountains
+poems/noon | day meadow mountains sun
+poems/prodigal-brother | dusk road house
+poems/winter-peas | winter house snow
+poems/the-last-day-at-the-plant | dusk road
+poems/empty | dawn mountains garden sun
+poems/foothill-psalm | dawn mountains
+poems/my-child | night house moon
+poems/ice-storm | winter forest snow
+poems/on-days-like-this | dusk porch house
+poems/autumns-farewell | autumn forest mountains
+poems/hospital-parking-lot | night road moon
+poems/stone-wall | autumn forest road
+poems/the-good-thief | storm mountains road
+poems/canning-day | autumn house garden
+poems/the-old-oak | day oak meadow
+poems/hush | winter church snow night
+poems/the-river-runs | dawn river mountains
+poems/foster-father | night house moon
+poems/who-will-stay | storm road house
+stories/archies-museum | day house fox1 flowers
+stories/the-old-rowboat | dusk river boat windmill
+stories/the-snowball-war | winter meadow snow fox2 rabbit
+stories/the-day-the-creek-stopped | autumn river forest bridge
+stories/the-caterpillar-in-the-hat | autumn garden oak
+stories/mud-day | storm meadow puppy fox2 rain
+stories/the-skunks-party | dusk forest fireflies flowers
+stories/the-very-long-word | day meadow gnome fox1
+stories/a-star-for-rose | night garden oak moon fox2
+stories/the-whistle | autumn forest road fox1
+stories/how-to-be-sad | storm windmill house rain
+stories/toby-meets-himself | day river puppy sun
+stories/the-woods-band | dusk oak fox2 fireflies
+stories/the-pickle-contest | autumn garden pumpkins flowers
+stories/the-end-of-the-rainbow | storm meadow fox2 mountains rainbow
+stories/minding-the-baby | winter house fox2 rabbit
+stories/the-moth-and-the-lantern | night house oak fireflies
+stories/thank-you-letters | winter house snow fox2
+stories/the-house-that-was-listening | winter house snow fox1
+stories/the-last-page | night forest fox2 house moon
+poems/tomorrow | dawn road mountains
+poems/manna | dawn meadow mountains
+poems/second-shift-stars | night house moon
+poems/midnight | night forest moon
+poems/hope | dawn mountains house
+poems/winters-reign | winter forest mountains snow
+poems/wild-strawberries | day meadow mountains flowers
+poems/the-barber | day road house
+poems/jonah | storm river boat
+poems/dandelion-clock | day meadow flowers
+poems/the-shepherd-came | storm mountains road
+poems/rain-on-tin | storm house rain
+poems/lost-glove | winter road snow
+poems/prayer-for-a-boy-with-a-new-license | night road moon
+poems/the-understudy | night meadow forest
+poems/sunday-nap | day house oak
+poems/the-bridge-out | storm river road bridge
+poems/what-the-carols-dont-say | winter night house snow
+poems/creek-baptism | day river church mountains
+poems/leave-a-light | night porch house road moon

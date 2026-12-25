@@ -4,11 +4,10 @@
  */
 
 import SiteBar from './components/SiteBar';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { downloadText } from './utils/export';
 import { 
   NavSection, 
-  TraditionBag, 
   CustomPackingList, 
   PackingItem, 
   ScrapbookMemory, 
@@ -38,23 +37,39 @@ import { AboutContactModal } from './components/AboutContactModal';
 import { Footer } from './components/Footer';
 
 const NAV_SECTIONS = ['home', 'memaws', 'letters', 'kitchen', 'traditions', 'custom-list', 'journal', 'ledger', 'kits', 'kit-builder'] as const;
-function sectionFromHash(): NavSection {
-  const section = window.location.hash.slice(1);
-  return NAV_SECTIONS.includes(section as typeof NAV_SECTIONS[number]) ? section as NavSection : 'home';
+interface Route { section: NavSection; item?: string }
+// #kitchen opens the list; #kitchen/<id> opens one recipe. The Back button works because every page has its own address.
+function routeFromHash(): Route {
+  const [section, item] = window.location.hash.slice(1).split('/');
+  if (!NAV_SECTIONS.includes(section as typeof NAV_SECTIONS[number])) return { section: 'home' };
+  const alias: Record<string, NavSection> = { kits: 'traditions', 'kit-builder': 'custom-list' };
+  return { section: alias[section] || (section as NavSection), item };
 }
 
 export default function App() {
-  const [activeSection, setSection] = useState<NavSection>(sectionFromHash);
-  function setActiveSection(section: NavSection) {
-    if (section === 'home') window.location.hash = 'home';
-    else window.location.hash = section;
-    setSection(section);
-  }
+  const [route, setRoute] = useState<Route>(routeFromHash);
+  const { section: activeSection, item: openItem } = route;
+  const scrollPlaces = useRef<Record<string, number>>({});
+  const currentHash = useRef(window.location.hash);
   useEffect(() => {
-    const onHashChange = () => setSection(sectionFromHash());
+    window.history.scrollRestoration = 'manual';
+    const remember = () => { if (window.location.hash === currentHash.current) scrollPlaces.current[currentHash.current] = window.scrollY; };
+    const onHashChange = () => setRoute(routeFromHash());
+    window.addEventListener('scroll', remember, { passive: true });
     window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('scroll', remember);
+      window.removeEventListener('hashchange', onHashChange);
+    };
   }, []);
+  // Leaving one item returns to the same spot in its list; everything else starts at the top.
+  useLayoutEffect(() => {
+    const from = currentHash.current;
+    const to = window.location.hash;
+    if (from === to) return;
+    currentHash.current = to;
+    window.scrollTo({ top: from.startsWith(`${to}/`) ? scrollPlaces.current[to] || 0 : 0, behavior: 'instant' });
+  }, [route]);
 
   const readFailures = useRef(new Set<string>());
   const [storageIssues, setStorageIssues] = useState<string[]>([]);
@@ -96,10 +111,9 @@ export default function App() {
     return success;
   }
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
-  const [selectedBag, setSelectedBag] = useState<TraditionBag | null>(null);
 
   // Welcome Letters State
-  const [welcomeLetters, setWelcomeLetters] = useState<WelcomeLetter[]>(() => {
+  const [welcomeLetters] = useState<WelcomeLetter[]>(() => {
     try {
       const saved = readArray('whitsden_welcome_letters');
       if (!saved) return WELCOME_LETTERS;
@@ -171,10 +185,6 @@ export default function App() {
     JSON.stringify({ welcomeLetters, customLists, packingItems, memories, guestEntries }, null, 2), 'application/json');
 
   // Handlers
-  const handleAddCustomLetter = (newLetter: WelcomeLetter) => {
-    setWelcomeLetters([newLetter, ...welcomeLetters]);
-  };
-
   const handleSaveCustomList = (newList: CustomPackingList): boolean => {
     const next = customLists.some(list => list.id === newList.id)
       ? customLists.map(list => list.id === newList.id ? newList : list)
@@ -233,113 +243,44 @@ export default function App() {
     setGuestEntries([entry, ...guestEntries]);
   };
 
-  const packedRatio = {
-    packed: packingItems.filter((i) => i.packed).length,
-    total: packingItems.length,
-  };
-
   return (
-    <div className="min-h-screen flex flex-col bg-stone-950 text-stone-100 font-sans selection:bg-amber-800 selection:text-white">
-      {/* Top Navigation Bar */}
+    <div className="df-app">
       <SiteBar />
-      <Header
-        activeSection={activeSection}
-        setActiveSection={(sec) => {
-          setActiveSection(sec);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        savedKitsCount={customLists.length}
-        packedRatio={packedRatio}
-        onOpenAbout={() => setAboutModalOpen(true)}
-      />
-
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+      <Header active={activeSection} />
+      <main id="main" className="df-main">
         {storageIssues.length > 0 && (
-          <aside role="alert" className="mb-6 rounded-2xl border border-amber-500/50 bg-stone-900 p-4 text-sm text-amber-200">
+          <aside role="alert" className="df-alert">
             <strong>Local storage could not be read or saved.</strong> Some changes may be available only in this tab.
-            Unreadable existing data has been left untouched.
-            <button type="button" onClick={backupData} className="ml-2 underline font-bold">Download current data backup</button>
+            Unreadable existing data has been left untouched.{' '}
+            <button type="button" onClick={backupData}>Download current data backup</button>
           </aside>
         )}
         {activeSection === 'home' && (
-          <HeroHome
-            setActiveSection={setActiveSection}
-            featuredTraditions={TRADITION_BAGS}
-            featuredLetter={welcomeLetters[0]}
-            featuredRecipe={MEMAW_RECIPES[0]}
-            memories={memories}
-            recentGuestEntries={guestEntries}
-            packedRatio={packedRatio}
-            onSelectTradition={(bag) => {
-              setSelectedBag(bag);
-              setActiveSection('traditions');
-            }}
-          />
+          <HeroHome letter={welcomeLetters[0]} hasChristmas={MEMAW_RECIPES.some((r) => r.season === 'christmas')} />
         )}
-
         {activeSection === 'memaws' && (
           <GoingToMemawsView
+            tab={openItem}
             packingItems={packingItems}
             onTogglePackingItem={handleTogglePackingItem}
             onAddPackingItem={handleAddPackingItem}
             onDeletePackingItem={handleDeletePackingItem}
             onResetPackingList={handleResetPackingList}
-            recipes={MEMAW_RECIPES}
             memories={memories}
             onAddMemory={handleAddMemory}
           />
         )}
-
-        {activeSection === 'letters' && (
-          <WelcomeLettersView
-            letters={welcomeLetters}
-          />
+        {activeSection === 'letters' && <WelcomeLettersView letters={welcomeLetters} openId={openItem} />}
+        {activeSection === 'kitchen' && <KitchenRecipesView recipes={MEMAW_RECIPES} openId={openItem} />}
+        {activeSection === 'traditions' && <TraditionsView bags={TRADITION_BAGS} openId={openItem} />}
+        {activeSection === 'custom-list' && (
+          <HandwrittenListMaker savedLists={customLists} onSaveList={handleSaveCustomList} />
         )}
-
-        {activeSection === 'kitchen' && (
-          <KitchenRecipesView recipes={MEMAW_RECIPES} />
-        )}
-
-        {(activeSection === 'traditions' || activeSection === 'kits') && (
-          <TraditionsView
-            bags={TRADITION_BAGS}
-            selectedBag={selectedBag}
-            setSelectedBag={setSelectedBag}
-            onOpenListMaker={() => setActiveSection('custom-list')}
-          />
-        )}
-
-        {(activeSection === 'custom-list' || activeSection === 'kit-builder') && (
-          <HandwrittenListMaker
-            savedLists={customLists}
-            onSaveList={handleSaveCustomList}
-          />
-        )}
-
-        {activeSection === 'journal' && (
-          <JournalView articles={JOURNAL_ARTICLES} />
-        )}
-
-        {activeSection === 'ledger' && (
-          <GuestbookView
-            entries={guestEntries}
-            onAddEntry={handleAddGuestEntry}
-          />
-        )}
+        {activeSection === 'journal' && <JournalView articles={JOURNAL_ARTICLES} />}
+        {activeSection === 'ledger' && <GuestbookView entries={guestEntries} onAddEntry={handleAddGuestEntry} />}
       </main>
-
-      {/* Footer */}
-      <Footer
-        setActiveSection={setActiveSection}
-        onOpenAbout={() => setAboutModalOpen(true)}
-      />
-
-      {/* About & Contact Modal */}
-      <AboutContactModal
-        isOpen={aboutModalOpen}
-        onClose={() => setAboutModalOpen(false)}
-      />
+      <Footer onOpenAbout={() => setAboutModalOpen(true)} />
+      <AboutContactModal isOpen={aboutModalOpen} onClose={() => setAboutModalOpen(false)} />
     </div>
   );
 }

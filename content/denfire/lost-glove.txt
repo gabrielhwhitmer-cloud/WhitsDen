@@ -1,0 +1,32 @@
+title: One Glove
+order: 102
+form: poem
+shelf: Seasons
+teaser: There's a glove on the fence post.
+---
+There's a glove on the fence post.
+
+Somebody found it
+and put it up there
+so somebody else could see.
+
+It's small. It's red.
+It's waving at the road.
+
+It's been there since Christmas.
+
+I don't know who you are,
+who got down off your tractor
+in that wind
+for a thing worth fifty cents
+that belonged to a stranger.
+
+But I slow down for it now.
+I wave back.
+
+I've been having some trouble
+with the news,
+
+and there it is,
+every morning,
+the other side of the story.

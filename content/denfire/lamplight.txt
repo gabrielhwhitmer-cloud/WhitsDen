@@ -1,0 +1,45 @@
+title: Lamplight
+order: 10
+form: poem
+art: /assets/hero-desk.webp
+shelf: Home
+teaser: The house has finally gone quiet, and I have one lamp on.
+---
+The house has finally gone quiet,
+and I have one lamp on.
+
+There is a pen here somewhere.
+There was a pen here.
+
+It was under the paper.
+
+Outside the window the hills are still there,
+I think.
+I can’t see them.
+I can only see the lamp
+and some fellow at a desk
+who looks tired.
+
+I had something to say.
+I had it all day long.
+I had it at work,
+and in the truck,
+and at the sink with my sleeves rolled up,
+and it was good, too.
+
+I sat down
+and it got shy.
+
+So I wait.
+
+The refrigerator hums.
+Somebody small turns over in bed
+down the hall,
+says one word I can’t make out,
+and goes back to wherever she was.
+
+I write that down.
+
+It isn’t what I came for.
+
+It’s better.

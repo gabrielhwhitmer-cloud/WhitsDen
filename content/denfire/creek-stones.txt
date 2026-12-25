@@ -1,0 +1,30 @@
+title: Creek Stones
+order: 16
+form: poem
+shelf: Mountains
+teaser: There's a stone in the creek I've been stepping on since I weighed about as much as a dog.
+---
+There's a stone in the creek
+I've been stepping on
+since I weighed about as much as a dog.
+
+It used to wobble.
+
+It had an edge on it then
+that would find your foot
+no matter how you came at it.
+
+This morning I went across
+with my shoes in my hand,
+and it was smooth.
+
+I don't know when that happened.
+
+I never saw the water do it.
+I never saw the water do anything
+but leave.
+
+I stood there longer than I meant to,
+both feet aching with the cold,
+and thought about the people
+who have put up with me.

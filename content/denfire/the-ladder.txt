@@ -1,0 +1,20 @@
+title: The Ladder
+order: 50
+form: poem
+shelf: Home
+teaser: My father held the ladder the way that some men pray, both hands, and one boot on the rung, and looking the other way.
+---
+My father held the ladder
+the way that some men pray,
+both hands, and one boot on the rung,
+and looking the other way.
+
+I'd holler down that I was fine.
+He'd say, "I know you are."
+I painted that whole gable end.
+I felt like I'd gone far.
+
+It wasn't till I held it for
+a boy of mine, last spring,
+I learned how much it weighs down there.
+You're holding everything.

@@ -1,0 +1,29 @@
+title: Seed Catalog
+order: 73
+form: poem
+shelf: Seasons
+teaser: It comes in January, when you'd believe anything.
+---
+It comes in January,
+when you'd believe anything.
+
+There's a tomato on the front
+as big as a baby.
+There's a man in a clean shirt
+with his arm around a melon.
+
+I circle things.
+I circle a purple carrot.
+I've got a quarter of an acre
+and a bad shoulder,
+and I've ordered enough
+to feed Ohio.
+
+The wind's out there
+trying the door.
+
+I turn the page.
+*Sow in full sun,* it says,
+
+and I can feel it
+on the back of my neck.

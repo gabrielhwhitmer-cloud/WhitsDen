@@ -1,0 +1,24 @@
+title: Frost
+order: 38
+form: poem
+shelf: Seasons
+teaser: Somebody came in the night and outlined everything.
+---
+Somebody came in the night
+and outlined everything.
+
+Every blade.
+Every wire on the gate.
+A spiderweb I'd never have noticed
+got done in white
+as if it were for a wedding.
+
+It'll be gone by nine.
+
+I think about who does work like that,
+all night, in the cold,
+that careful,
+on a ditch.
+
+I took my gloves off
+so I could feel it burn.

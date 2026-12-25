@@ -1,0 +1,25 @@
+title: October
+order: 22
+form: poem
+shelf: Seasons
+teaser: The maples do it all at once.
+---
+The maples do it all at once.
+The oaks take half a year.
+The dogwood by the mailbox blushed
+before the rest could hear.
+
+And nobody has told the grass.
+It's green as it can be.
+And one brown leaf comes down, and down,
+and lands on top of me.
+
+They say it's dying that we see
+when all the hills catch flame.
+But I've seen dying, and I've seen
+October. They're not the same.
+
+It looks to me like something that
+was given for a while,
+and, asked to give it back again,
+does it, and with style.

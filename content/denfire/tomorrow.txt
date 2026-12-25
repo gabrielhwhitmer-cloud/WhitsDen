@@ -1,0 +1,11 @@
+title: Tomorrow
+order: 90
+form: prose
+shelf: Home
+teaser: Say, plant the tree though you may never sit beneath it.
+---
+Say, plant the tree though you may never sit beneath it. For the shade was never meant for you alone. Rise before the sun and greet it as a friend. Hold the door. Hold your tongue. Hold your children while they will still let you. That is what they say, in order to leave the world a little warmer than you found it.
+
+And Do, for words are only seeds until the hands have met the soil. Mend what you have broken. Visit the one that nobody visits. Carry the heavy end. Give your bread away and be surprised at how full you are. Walk slowly beside the old, and slower still beside the young. That is what they do.
+
+Then Trust. You cannot see around the bend, and you were never asked to. Lay your worry down at night like a coat, and leave it on the chair. Forgive before the morning comes. Forgive yourself as well. That is what they trust. Therefore lift up your eyes, and go.

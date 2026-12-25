@@ -1,0 +1,25 @@
+title: Gravel
+order: 52
+form: poem
+shelf: Mountains
+teaser: I like a road that makes a sound.
+---
+I like a road that makes a sound.
+It tells you that you're on it.
+The paved ones never say a word.
+You're there before you've gone it.
+
+But gravel talks. It pops and spits.
+It says, *Now, ease up, son.*
+It gets into your very teeth.
+It takes an hour to run
+
+six miles, and you'll arrive with dust
+all down your Sunday sleeves,
+but you'll have seen a fox, a creek,
+and which way someone leaves
+
+their boots to dry. I've been on roads
+that got me there in time.
+I couldn't tell you what I passed.
+I'll take the ones that climb.

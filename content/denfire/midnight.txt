@@ -1,0 +1,14 @@
+title: Midnight
+order: 93
+form: poem
+shelf: Seasons
+teaser: The last lamp is put out, and the quiet lays its hand upon the hills.
+---
+The last lamp is put out, and the quiet lays its hand upon the hills.
+The stars, no longer shy, lean down to see what the daylight left behind.
+A cold wind wanders through the pines, and each one bows as if to a king.
+Somewhere an owl asks the question that she has asked since the world was made.
+The dew begins its secret labor, dressing every blade in silver before the dawn.
+Even the river lowers its voice as it passes by the sleeping houses.
+The old day is laid to rest, and the new one has not yet drawn its breath.
+Here, between the two of them, the whole earth waits.

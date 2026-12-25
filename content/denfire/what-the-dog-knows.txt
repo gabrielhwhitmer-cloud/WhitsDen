@@ -1,0 +1,28 @@
+title: What the Dog Knows
+order: 51
+form: poem
+shelf: Home
+teaser: He knows the sound of cheese.
+---
+He knows the sound of cheese.
+
+He knows my truck
+from every other truck in the county,
+and he's told the neighbors.
+
+He knows when it's Sunday,
+and he doesn't care for it.
+
+He knows I'm sad
+about an hour before I do.
+He comes and puts his chin on my boot
+and breathes out,
+like a man setting down a couch.
+
+He doesn't know what happened.
+He doesn't ask.
+
+He's been wrong about squirrels
+eleven years in a row,
+and he's never been wrong
+about that.

@@ -36,6 +36,7 @@
     ".wd-snowbtn:hover,.wd-snowbtn:focus-visible{opacity:1;outline:2px solid #f5c542;outline-offset:2px}",
     ".wd-snowbtn[aria-pressed=false]{opacity:.55;text-decoration:line-through}",
     ".wd-lightsbtn{left:60px}",
+    ".wd-switches{display:flex;gap:.6rem;margin:.6rem 0}.wd-snowbtn.wd-inline{position:static}",
     /* snowy pines (winter and Christmas) */
     ".wd-scene{display:flex;align-items:flex-end;justify-content:center;gap:clamp(.1rem,2.5vw,1.4rem);margin:-1.5rem 0 .5rem;position:relative;z-index:1}",
     ".wd-scene .wd-tree{margin:0}",
@@ -47,14 +48,11 @@
     ".wd-garland img{display:block;margin:0 auto;width:min(100%,900px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}",
     /* frost corner on cards and letters (Christmas only) */
     "html[data-season=christmas] .card{position:relative}",
-    "html[data-season=christmas] .card::before,html[data-season=christmas] .relative.rounded-3xl.bg-stone-900::before{content:'';position:absolute;top:0;left:0;width:clamp(72px,24%,112px);aspect-ratio:420/452;background:url(/assets/frost-corner.webp) top left/contain no-repeat;pointer-events:none;z-index:1}",
-    "html[data-season=christmas] .relative.rounded-3xl.bg-stone-900::before{z-index:0}",
-    /* cabin art behind the inner-page headers and the top of the Den Files (winter + Christmas) */
+    "html[data-season=christmas] .card::before{content:'';position:absolute;top:0;left:0;width:clamp(72px,24%,112px);aspect-ratio:420/452;background:url(/assets/frost-corner.webp) top left/contain no-repeat;pointer-events:none;z-index:1}",
+    /* cabin art behind the inner-page headers (winter + Christmas) */
     "html[data-season] .kits-hero,html[data-season] .plain-hero{background-image:linear-gradient(180deg,rgba(var(--bgrgb,12,10,9),.5),rgba(var(--bgrgb,12,10,9),.88)),url(/assets/winter-cabin-dusk.webp)!important;background-size:cover!important;background-position:center 55%!important}",
     "html[data-season][data-theme=night] .kits-hero,html[data-season][data-theme=night] .plain-hero{background-image:linear-gradient(180deg,rgba(12,10,9,.45),rgba(12,10,9,.88)),url(/assets/winter-cabin-night.webp)!important}",
     "html[data-season] .kits-hero::after{background:none!important}",
-    "html[data-season] .min-h-screen.bg-stone-950{background-image:linear-gradient(180deg,rgba(12,10,9,.5),#0c0a09 560px),url(/assets/winter-cabin-night.webp);background-repeat:no-repeat;background-size:100% 560px,100% 560px;background-position:top center,top center}",
-    "html[data-season] .min-h-screen.bg-stone-950{background-size:100% 560px,cover}",
     "html[data-season=christmas] img.wd-xmas-only{display:block}",
     "html[data-season=christmas] .wd-paper{isolation:isolate}",
     "html[data-season=christmas] .wd-paper::before{content:'';position:absolute;top:0;left:0;width:clamp(72px,22%,120px);aspect-ratio:420/452;background:url(/assets/frost-corner.webp) top left/contain no-repeat;pointer-events:none;z-index:-1;opacity:.9}"
@@ -71,6 +69,27 @@
   ready(function () {
     /* ---------- Snowy pines (winter + Christmas) with the Christmas tree between them in December ---------- */
     var xmas = season === "christmas";
+    /* Reading pages (The Denfire and The Den Files): lights along the top only, no snow over the words,
+       and the two switches sit in the footer instead of floating over the page. */
+    var soft = /(^|\s)denfire-/.test(document.body.className) || !!document.getElementById("root");
+    function addSwitch(b) {
+      if (!soft) { document.body.appendChild(b); return; }
+      var tries = 0;
+      (function place() {
+        var spot = document.querySelector(".theme-pick, .wd-light");
+        if (spot) {
+          var row = document.querySelector(".wd-switches");
+          if (!row) {
+            row = document.createElement("div");
+            row.className = "wd-switches";
+            spot.parentNode.insertBefore(row, spot.nextSibling);
+          }
+          b.classList.add("wd-inline");
+          row.appendChild(b);
+        }
+        else if (tries++ < 40) setTimeout(place, 100);
+      })();
+    }
     var pineImg = function (flip) {
       var im = document.createElement("img");
       im.className = "wd-pine" + (flip ? " flip" : "");
@@ -117,7 +136,14 @@
       var rootEl = document.getElementById("root");
       var foot = document.querySelector(".site-footer");
       if (scene) scene.parentNode.insertBefore(gw, scene.nextSibling);
-      else if (rootEl) rootEl.parentNode.insertBefore(gw, rootEl);
+      else if (rootEl) {
+        var gt = 0;
+        (function hang() {
+          var df = rootEl.querySelector(".df-foot");
+          if (df) df.parentNode.insertBefore(gw, df);
+          else if (gt++ < 40) setTimeout(hang, 100);
+        })();
+      }
       else if (document.querySelector(".page-hero")) { var ph = document.querySelector(".page-hero"); ph.parentNode.insertBefore(gw, ph.nextSibling); }
       else if (document.querySelector(".app > .top")) { var tp = document.querySelector(".app > .top"); tp.parentNode.insertBefore(gw, tp.nextSibling); }
       else if (foot) foot.parentNode.insertBefore(gw, foot);
@@ -135,13 +161,14 @@
         var pat = 0, prevPat = 0, fade = 1, nextSwitch = 0, startT = performance.now();
         var seeds = [];
         function build() {
-          LW = window.innerWidth; LH = window.innerHeight;
+          LW = window.innerWidth; LH = soft ? 24 : window.innerHeight;
           lc.width = LW * dpr; lc.height = LH * dpr;
           lc.style.width = LW + "px"; lc.style.height = LH + "px";
           lx.setTransform(dpr, 0, 0, dpr, 0, 0);
           var gap = LW < 600 ? 30 : 38, e = 7, list = [], t;
           var nx = Math.max(2, Math.round(LW / gap)), ny = Math.max(2, Math.round(LH / gap));
           for (t = 0; t < nx; t++) list.push([e + (LW - 2 * e) * t / nx, e, 0]);
+          if (soft) { pts = list; while (seeds.length < pts.length) seeds.push(Math.random() * 6.283); return; }
           for (t = 0; t < ny; t++) list.push([LW - e, e + (LH - 2 * e) * t / ny, 1]);
           for (t = 0; t < nx; t++) list.push([LW - e - (LW - 2 * e) * t / nx, LH - e, 2]);
           for (t = 0; t < ny; t++) list.push([e, LH - e - (LH - 2 * e) * t / ny, 3]);
@@ -182,7 +209,9 @@
           lx.clearRect(0, 0, LW, LH);
           /* wire */
           lx.strokeStyle = "rgba(25,25,25,.75)"; lx.lineWidth = 1.4;
-          lx.beginPath(); lx.rect(3, 3, LW - 6, LH - 6); lx.stroke();
+          lx.beginPath();
+          if (soft) { lx.moveTo(0, 3); lx.lineTo(LW, 3); } else lx.rect(3, 3, LW - 6, LH - 6);
+          lx.stroke();
           for (i = 0; i < n; i++) {
             c = colors[i % colors.length];
             if (lightsPaused) v = 0.9;
@@ -228,12 +257,18 @@
             lb.setAttribute("aria-pressed", lightsPaused ? "false" : "true");
             refreshLights();
           });
-          document.body.appendChild(lb);
+          addSwitch(lb);
         }
       }
     }
 
     /* ---------- Falling snow ---------- */
+    if (/(^|\s)denfire-poem-page/.test(document.body.className)) return; /* poems stay clear */
+    if (soft) {
+      var sf = document.createElement("style");
+      sf.textContent = ".wd-snow{z-index:-1;opacity:.5}@media(max-width:760px){.wd-snow{opacity:.28}}";
+      document.head.appendChild(sf);
+    }
     if (reduce) return; /* no motion for people who asked for less */
     var cv = document.createElement("canvas");
     cv.className = "wd-snow";
@@ -294,7 +329,7 @@
       btn.setAttribute("aria-pressed", snowOff ? "false" : "true");
       if (snowOff) stop(); else start();
     });
-    document.body.appendChild(btn);
+    addSwitch(btn);
 
     window.addEventListener("resize", function () { if (running) size(); });
     document.addEventListener("visibilitychange", function () {

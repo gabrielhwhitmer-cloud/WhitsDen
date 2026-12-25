@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Denfire · Whit’s Den</title>
-<meta name="description" content="Poems and reflections from The Denfire at Whit’s Den: Dawn, Dusk, Mountainside, Today, Times Like These, Despair, Courage, Tick Tock and Unchained.">
+<meta name="description" content="Poems and reflections on faith, family, home and the seasons, from The Denfire at Whit’s Den.">
 <meta name="theme-color" content="#0c0a09">
 <link rel="canonical" href="https://www.whitsden.com/denfire/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Whit’s Den">
 <meta property="og:title" content="The Denfire · Whit’s Den">
-<meta property="og:description" content="Poems and reflections from The Denfire at Whit’s Den: Dawn, Dusk, Mountainside, Today, Times Like These, Despair, Courage, Tick Tock and Unchained.">
+<meta property="og:description" content="Poems and reflections on faith, family, home and the seasons, from The Denfire at Whit’s Den.">
 <meta property="og:url" content="https://www.whitsden.com/denfire/">
 <meta property="og:image" content="https://www.whitsden.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 <link rel="preload" href="/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement;d.className+=" js";try{var s=localStorage.getItem("wd-theme");if(s==="day"||s==="dusk"||s==="night"){d.setAttribute("data-theme",s);return}}catch(e){}var n=new Date(),h=n.getHours()+n.getMinutes()/60,y=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5),k=Math.cos(2*Math.PI*(y-172)/365),sr=6.5-1.3*k,ss=18.5+1.5*k,t="night";if(h>=sr+1&&h<ss-1.5)t="day";else if((h>=sr-1&&h<sr+1)||(h>=ss-1.5&&h<ss+1.5))t="dusk";d.setAttribute("data-theme",t)})()</script>
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/assets/denfire.css">
+<link rel="stylesheet" href="/assets/denfire.css?v=2d29c50a">
 
 </head>
 <body class="denfire-library-page">
@@ -38,75 +38,346 @@
 </header>
 <main id="main">
 
-<section class="denfire-welcome wrap">
-  <div class="denfire-welcome-copy">
-    <h1 class="denfire-visually-hidden">The Denfire</h1>
-    <p class="denfire-invitation">Come sit by the fire.</p>
-    <p>A quiet place for poetry, stories and reflections on faith, family and the passing of time.</p>
-    <a class="btn ghost" href="#poetry">Browse the poems</a>
-  </div>
-  <img src="/assets/banner-denfire-16x9.webp" width="1672" height="941" alt="">
+<section class="denfire-banner">
+  <h1 class="denfire-visually-hidden">The Denfire</h1>
+  <picture>
+    <source media="(min-width:651px)" srcset="/assets/banner-denfire.webp" width="1983" height="793">
+    <img src="/assets/banner-denfire-16x9.webp" width="1672" height="941" alt="" fetchpriority="high">
+  </picture>
 </section>
-<section class="wrap section denfire-library" id="poetry">
-  <div class="denfire-library-head">
-    <h2>Poetry</h2>
-    <span class="denfire-count">9 poems</span>
-  </div>
-  <div class="denfire-filters" hidden role="group" aria-label="Browse poems by theme">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="nature" aria-pressed="false">Nature</button>
-    <button type="button" data-filter="faith" aria-pressed="false">Faith</button>
-    <button type="button" data-filter="family" aria-pressed="false">Family</button>
-    <button type="button" data-filter="hope" aria-pressed="false">Hope</button>
-    <button type="button" data-filter="struggle" aria-pressed="false">Struggle</button>
-  </div>
-  <div class="cards three denfire-grid"><article class="denfire-entry" data-themes="nature hope" data-poem="dawn">
-  <a class="card poem-card" href="/denfire/dawn/">
+<section class="denfire-intro wrap">
+  <p class="denfire-invitation">Come sit by the fire.</p>
+  <p>A quiet place for poetry, stories and reflections on faith, family and the passing of time.</p>
+</section>
+<section class="wrap section denfire-library" id="poetry" aria-label="Poems">
+  <h2 class="shelf">By the Fire</h2><div class="cards three"><a class="card poem-card" href="/denfire/dawn/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/dawn.webp')" role="img" aria-label="Illustration for Dawn"></div>
   <div class="card-body"><h3>Dawn</h3><p class="first-line">The sweet smell of morning dew dances frivolously.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="nature" data-poem="dusk">
-  <a class="card poem-card" href="/denfire/dusk/">
+</a><a class="card poem-card" href="/denfire/dusk/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/dusk.webp')" role="img" aria-label="Illustration for Dusk"></div>
   <div class="card-body"><h3>Dusk</h3><p class="first-line">Its only after the shimmering sunlight recedes into its horizon do the galaxies come alive.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="nature" data-poem="mountainside">
-  <a class="card poem-card" href="/denfire/mountainside/">
+</a><a class="card poem-card" href="/denfire/mountainside/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/mountainside.webp')" role="img" aria-label="Illustration for Mountainside"></div>
   <div class="card-body"><h3>Mountainside</h3><p class="first-line">I sit on the mountainside, on a slab of rock that looked flatter before I sat down.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="hope faith" data-poem="today">
-  <a class="card poem-card" href="/denfire/today/">
+</a><a class="card poem-card" href="/denfire/today/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/today.webp')" role="img" aria-label="Illustration for Today"></div>
   <div class="card-body"><h3>Today</h3><p class="first-line">Say, save for the future not for what is near. For wisdom comes with age.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="nature family hope" data-poem="times-like-these">
-  <a class="card poem-card" href="/denfire/times-like-these/">
+</a><a class="card poem-card" href="/denfire/times-like-these/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/times-like-these.webp')" role="img" aria-label="Illustration for Times Like These"></div>
   <div class="card-body"><h3>Times Like These</h3><p class="first-line">In times like these I sit under the old oak.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="faith struggle" data-poem="despair">
-  <a class="card poem-card" href="/denfire/despair/">
+</a><a class="card poem-card" href="/denfire/despair/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/despair.webp')" role="img" aria-label="Illustration for Despair"></div>
   <div class="card-body"><h3>Despair</h3><p class="first-line">Golgatha, Afar and Bereft: three voices at the foot of the cross.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="hope struggle family" data-poem="courage">
-  <a class="card poem-card" href="/denfire/courage/">
+</a><a class="card poem-card" href="/denfire/courage/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/courage.webp')" role="img" aria-label="Illustration for Courage"></div>
   <div class="card-body"><h3>Courage</h3><p class="first-line">Whom among us, my brothers and sisters, have the courage to stand?</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="struggle" data-poem="tick-tock">
-  <a class="card poem-card" href="/denfire/tick-tock/">
+</a><a class="card poem-card" href="/denfire/tick-tock/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/tick-tock.webp')" role="img" aria-label="Illustration for Tick Tock"></div>
   <div class="card-body"><h3>Tick Tock</h3><p class="first-line">Tick-Tock cries the clock as time moves on.</p><span class="more">Read →</span></div>
-</a>
-</article><article class="denfire-entry" data-themes="faith hope struggle" data-poem="unchained">
-  <a class="card poem-card" href="/denfire/unchained/">
+</a><a class="card poem-card" href="/denfire/unchained/">
   <div class="card-img poem-thumb" style="background-image:url('/assets/poems/unchained.webp')" role="img" aria-label="Illustration for Unchained"></div>
   <div class="card-body"><h3>Unchained</h3><p class="first-line">I am scared to death, out of breath, I've been running from countless monsters.</p><span class="more">Read →</span></div>
-</a>
-</article></div>
-  <p class="denfire-empty" hidden role="status">No poems in this collection yet.</p>
+</a></div><h2 class="shelf">Home</h2><div class="cards three"><a class="card poem-card" href="/denfire/lamplight/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/hero-desk.webp')" role="img" aria-label="Illustration for Lamplight"></div>
+  <div class="card-body"><h3>Lamplight</h3><p class="first-line">The house has finally gone quiet, and I have one lamp on.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-long-table/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/memaws-table.webp')" role="img" aria-label="Illustration for The Long Table"></div>
+  <div class="card-body"><h3>The Long Table</h3><p class="first-line">There is a long table in my mind, and everybody is at it.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-long-way-home/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/winter-cabin-dusk.webp')" role="img" aria-label="Illustration for The Long Way Home"></div>
+  <div class="card-body"><h3>The Long Way Home</h3><p class="first-line">I took the long way home tonight for no good reason why.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/kindling/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/kindling.webp')" role="img" aria-label="Illustration for Kindling"></div>
+  <div class="card-body"><h3>Kindling</h3><p class="first-line">You start with what is small.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/grandfathers-coat/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/grandfathers-coat.webp')" role="img" aria-label="Illustration for Grandfather's Coat"></div>
+  <div class="card-body"><h3>Grandfather's Coat</h3><p class="first-line">It hung behind the kitchen door for longer than he'd been away.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/to-my-daughter-asleep/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/to-my-daughter-asleep.webp')" role="img" aria-label="Illustration for To My Daughter, Asleep"></div>
+  <div class="card-body"><h3>To My Daughter, Asleep</h3><p class="first-line">You fought it hard. You always do.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-porch-light/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-porch-light.webp')" role="img" aria-label="Illustration for The Porch Light"></div>
+  <div class="card-body"><h3>The Porch Light</h3><p class="first-line">We leave it on. It isn't much. A bulb inside a jar.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-mason-jar/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-mason-jar.webp')" role="img" aria-label="Illustration for The Mason Jar"></div>
+  <div class="card-body"><h3>The Mason Jar</h3><p class="first-line">On the sill there is a mason jar.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/hands/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/hands.webp')" role="img" aria-label="Illustration for Hands"></div>
+  <div class="card-body"><h3>Hands</h3><p class="first-line">I looked down at the wheel today and saw my father's hands on it.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-old-dog/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-old-dog.webp')" role="img" aria-label="Illustration for The Old Dog"></div>
+  <div class="card-body"><h3>The Old Dog</h3><p class="first-line">He used to beat me to the gate.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-toolbox/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-toolbox.webp')" role="img" aria-label="Illustration for The Toolbox"></div>
+  <div class="card-body"><h3>The Toolbox</h3><p class="first-line">It took two men to lift it.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/mending/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/mending.webp')" role="img" aria-label="Illustration for Mending"></div>
+  <div class="card-body"><h3>Mending</h3><p class="first-line">She never threw a thing away that had an inch to spare.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/first-day-of-school/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/first-day-of-school.webp')" role="img" aria-label="Illustration for First Day of School"></div>
+  <div class="card-body"><h3>First Day of School</h3><p class="first-line">The bag is bigger than you are.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/wedding-picture/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/wedding-picture.webp')" role="img" aria-label="Illustration for Wedding Picture"></div>
+  <div class="card-body"><h3>Wedding Picture</h3><p class="first-line">We look like children, you and I, dressed up in someone's clothes.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-spare-key/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-spare-key.webp')" role="img" aria-label="Illustration for The Spare Key"></div>
+  <div class="card-body"><h3>The Spare Key</h3><p class="first-line">It's under the third brick.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-good-chair/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-good-chair.webp')" role="img" aria-label="Illustration for The Good Chair"></div>
+  <div class="card-body"><h3>The Good Chair</h3><p class="first-line">There is a chair in our front room that is no good. The left arm comes off.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/pocketknife/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/pocketknife.webp')" role="img" aria-label="Illustration for Pocketknife"></div>
+  <div class="card-body"><h3>Pocketknife</h3><p class="first-line">My granddad gave me one at eight.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-ladder/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-ladder.webp')" role="img" aria-label="Illustration for The Ladder"></div>
+  <div class="card-body"><h3>The Ladder</h3><p class="first-line">My father held the ladder the way that some men pray, both hands, and one boot on the rung, and looking the other way.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/what-the-dog-knows/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/what-the-dog-knows.webp')" role="img" aria-label="Illustration for What the Dog Knows"></div>
+  <div class="card-body"><h3>What the Dog Knows</h3><p class="first-line">He knows the sound of cheese.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-tire-swing/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-tire-swing.webp')" role="img" aria-label="Illustration for The Tire Swing"></div>
+  <div class="card-body"><h3>The Tire Swing</h3><p class="first-line">The rope has worn a groove as deep as half my thumb into the limb.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-recipe-card/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-recipe-card.webp')" role="img" aria-label="Illustration for The Recipe Card"></div>
+  <div class="card-body"><h3>The Recipe Card</h3><p class="first-line">It says flour. It does not say how much.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/in-line-at-the-hardware-store/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/in-line-at-the-hardware-store.webp')" role="img" aria-label="Illustration for In Line at the Hardware Store"></div>
+  <div class="card-body"><h3>In Line at the Hardware Store</h3><p class="first-line">The man in front of me has one hinge.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-overpass/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-overpass.webp')" role="img" aria-label="Illustration for Coming Home on Leave"></div>
+  <div class="card-body"><h3>Coming Home on Leave</h3><p class="first-line">They'd strung a bedsheet off the bridge.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/how-to-hold-a-baby-chick/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/how-to-hold-a-baby-chick.webp')" role="img" aria-label="Illustration for How to Hold a Chick"></div>
+  <div class="card-body"><h3>How to Hold a Chick</h3><p class="first-line">Make a bowl.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/last-one-up/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/last-one-up.webp')" role="img" aria-label="Illustration for Last One Up"></div>
+  <div class="card-body"><h3>Last One Up</h3><p class="first-line">I do the rounds.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-last-day-at-the-plant/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-last-day-at-the-plant.webp')" role="img" aria-label="Illustration for Clocking Out"></div>
+  <div class="card-body"><h3>Clocking Out</h3><p class="first-line">They gave him cake. They gave him one of those engraved gold watches.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/my-child/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/my-child.webp')" role="img" aria-label="Illustration for My Child"></div>
+  <div class="card-body"><h3>My Child</h3><p class="first-line">My child, I was here before you woke.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/on-days-like-this/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/on-days-like-this.webp')" role="img" aria-label="Illustration for On Days Like This"></div>
+  <div class="card-body"><h3>On Days Like This</h3><p class="first-line">On days like this I sit out on the porch.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/foster-father/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/foster-father.webp')" role="img" aria-label="Illustration for Something Borrowed"></div>
+  <div class="card-body"><h3>Something Borrowed</h3><p class="first-line">They said she'd be with us three weeks.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/tomorrow/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/tomorrow.webp')" role="img" aria-label="Illustration for Tomorrow"></div>
+  <div class="card-body"><h3>Tomorrow</h3><p class="first-line">Say, plant the tree though you may never sit beneath it.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/second-shift-stars/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/second-shift-stars.webp')" role="img" aria-label="Illustration for Walking In From the Car"></div>
+  <div class="card-body"><h3>Walking In From the Car</h3><p class="first-line">It's thirty steps from truck to door.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-barber/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-barber.webp')" role="img" aria-label="Illustration for The Barber"></div>
+  <div class="card-body"><h3>The Barber</h3><p class="first-line">Forty years he's been looking at the back of my head.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/sunday-nap/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/sunday-nap.webp')" role="img" aria-label="Illustration for Sunday Afternoon"></div>
+  <div class="card-body"><h3>Sunday Afternoon</h3><p class="first-line">The roast is down to bones and string.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/leave-a-light/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/leave-a-light.webp')" role="img" aria-label="Illustration for Leave a Light"></div>
+  <div class="card-body"><h3>Leave a Light</h3><p class="first-line">If you should come this way some night and see there's someone up, don't stand there on the road and freeze.</p><span class="more">Read →</span></div>
+</a></div><h2 class="shelf">Seasons</h2><div class="cards three"><a class="card poem-card" href="/denfire/first-snow/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/winter-cabin-night.webp')" role="img" aria-label="Illustration for First Snow"></div>
+  <div class="card-body"><h3>First Snow</h3><p class="first-line">It came without a sound last night and never knocked at all.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/october/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/october.webp')" role="img" aria-label="Illustration for October"></div>
+  <div class="card-body"><h3>October</h3><p class="first-line">The maples do it all at once.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/winter-creek/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/winter-creek.webp')" role="img" aria-label="Illustration for Winter Creek"></div>
+  <div class="card-body"><h3>Winter Creek</h3><p class="first-line">It hasn't stopped. It only looks as though it's had its say.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-woodpile/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-woodpile.webp')" role="img" aria-label="Illustration for The Woodpile"></div>
+  <div class="card-body"><h3>The Woodpile</h3><p class="first-line">I split it in the heat of June, with sweat into my eyes, And no one needs a fire then but fools, and bees, and flies.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-storm-door/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-storm-door.webp')" role="img" aria-label="Illustration for The Storm Door"></div>
+  <div class="card-body"><h3>The Storm Door</h3><p class="first-line">All afternoon the sky went green and nobody would say it.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/frost/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/frost.webp')" role="img" aria-label="Illustration for Frost"></div>
+  <div class="card-body"><h3>Frost</h3><p class="first-line">Somebody came in the night and outlined everything.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/late-frost-peaches/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/late-frost-peaches.webp')" role="img" aria-label="Illustration for Late Frost"></div>
+  <div class="card-body"><h3>Late Frost</h3><p class="first-line">The peaches bloomed a week too soon.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/snow-geese/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/snow-geese.webp')" role="img" aria-label="Illustration for Snow Geese"></div>
+  <div class="card-body"><h3>Snow Geese</h3><p class="first-line">You hear them before you see them.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/april/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/april.webp')" role="img" aria-label="Illustration for April"></div>
+  <div class="card-body"><h3>April</h3><p class="first-line">April can't decide what to wear.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/hay-season/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/hay-season.webp')" role="img" aria-label="Illustration for Hay Season"></div>
+  <div class="card-body"><h3>Hay Season</h3><p class="first-line">You get it cut, you get it raked, you pray it doesn't rain.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-night-before-snow/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-night-before-snow.webp')" role="img" aria-label="Illustration for The Night Before Snow"></div>
+  <div class="card-body"><h3>The Night Before Snow</h3><p class="first-line">The woods have got that listening look.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/winter-peas/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/winter-peas.webp')" role="img" aria-label="Illustration for Seed Catalog"></div>
+  <div class="card-body"><h3>Seed Catalog</h3><p class="first-line">It comes in January, when you'd believe anything.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/ice-storm/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/ice-storm.webp')" role="img" aria-label="Illustration for Ice Storm"></div>
+  <div class="card-body"><h3>Ice Storm</h3><p class="first-line">All night we heard the pines let go.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/autumns-farewell/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/autumns-farewell.webp')" role="img" aria-label="Illustration for Autumn's Farewell"></div>
+  <div class="card-body"><h3>Autumn's Farewell</h3><p class="first-line">The maples stand robed in scarlet like kings upon the eve of their surrender.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/canning-day/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/canning-day.webp')" role="img" aria-label="Illustration for Canning Day"></div>
+  <div class="card-body"><h3>Canning Day</h3><p class="first-line">The kitchen is a boiler room. The windows run with steam.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/hush/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/hush.webp')" role="img" aria-label="Illustration for A Hush"></div>
+  <div class="card-body"><h3>A Hush</h3><p class="first-line">Between the last hymn and the door there comes a kind of hush.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/midnight/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/midnight.webp')" role="img" aria-label="Illustration for Midnight"></div>
+  <div class="card-body"><h3>Midnight</h3><p class="first-line">The last lamp is put out, and the quiet lays its hand upon the hills.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/winters-reign/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/winters-reign.webp')" role="img" aria-label="Illustration for Winter's Reign"></div>
+  <div class="card-body"><h3>Winter's Reign</h3><p class="first-line">Without a trumpet the winter comes and takes the kingdom while it sleeps.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/dandelion-clock/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/dandelion-clock.webp')" role="img" aria-label="Illustration for Dandelion Clock"></div>
+  <div class="card-body"><h3>Dandelion Clock</h3><p class="first-line">You blow on it to tell the time.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/lost-glove/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/lost-glove.webp')" role="img" aria-label="Illustration for One Glove"></div>
+  <div class="card-body"><h3>One Glove</h3><p class="first-line">There's a glove on the fence post.</p><span class="more">Read →</span></div>
+</a></div><h2 class="shelf">Faith</h2><div class="cards three"><a class="card poem-card" href="/denfire/bethlehem-late/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/bethlehem-late.svg')" role="img" aria-label="Illustration for Bethlehem, Late"></div>
+  <div class="card-body"><h3>Bethlehem, Late</h3><p class="first-line">The angels have gone up again, and it is very late.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/sunday-shoes/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/sunday-shoes.webp')" role="img" aria-label="Illustration for Sunday Shoes"></div>
+  <div class="card-body"><h3>Sunday Shoes</h3><p class="first-line">My shoes are by the door. I shined them last night, and one of them already has a small handprint on the toe.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/thank-you-for-the-ordinary/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/thank-you-for-the-ordinary.webp')" role="img" aria-label="Illustration for Thank You for the Ordinary"></div>
+  <div class="card-body"><h3>Thank You for the Ordinary</h3><p class="first-line">Thank You for the coffee.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/psalm-for-the-night-shift/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/psalm-for-the-night-shift.webp')" role="img" aria-label="Illustration for Psalm for the Night Shift"></div>
+  <div class="card-body"><h3>Psalm for the Night Shift</h3><p class="first-line">He made the ones who sleep at night, and also made the rest, who pack a supper in a pail and pull a coat across the chest...</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/simon-carried-it/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/simon-carried-it.webp')" role="img" aria-label="Illustration for Simon Carried It"></div>
+  <div class="card-body"><h3>Simon Carried It</h3><p class="first-line">He was only passing by. That is what it says.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-hymnal/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-hymnal.webp')" role="img" aria-label="Illustration for The Hymnal"></div>
+  <div class="card-body"><h3>The Hymnal</h3><p class="first-line">The spine is taped. The cover's gone from brown to nearly black.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/thomas/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/thomas.webp')" role="img" aria-label="Illustration for Thomas"></div>
+  <div class="card-body"><h3>Thomas</h3><p class="first-line">They call me by the one thing that I said upon the worst week of my life. They leave out how I told Him, "Let us go be dead along with You." They only say, "Believe,"...</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/grace-before-leftovers/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/grace-before-leftovers.webp')" role="img" aria-label="Illustration for Grace Before Leftovers"></div>
+  <div class="card-body"><h3>Grace Before Leftovers</h3><p class="first-line">Lord, it's the ham again.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/martha/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/martha.webp')" role="img" aria-label="Illustration for Martha"></div>
+  <div class="card-body"><h3>Martha</h3><p class="first-line">Somebody had to make the bread.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/small-gods/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/small-gods.webp')" role="img" aria-label="Illustration for The Things I Trusted"></div>
+  <div class="card-body"><h3>The Things I Trusted</h3><p class="first-line">I trusted in a truck, one time.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/joseph-of-nazareth/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/joseph-of-nazareth.webp')" role="img" aria-label="Illustration for The Carpenter's Shop"></div>
+  <div class="card-body"><h3>The Carpenter's Shop</h3><p class="first-line">What do you teach Him?</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-blessing-of-being-wrong/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-blessing-of-being-wrong.webp')" role="img" aria-label="Illustration for On Being Wrong"></div>
+  <div class="card-body"><h3>On Being Wrong</h3><p class="first-line">I was so sure I'd have carved it on something.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/firewood-poem-for-a-friend/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/firewood-poem-for-a-friend.webp')" role="img" aria-label="Illustration for For a Friend Who's Low"></div>
+  <div class="card-body"><h3>For a Friend Who's Low</h3><p class="first-line">I didn't bring you any words. I brought you up some wood.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-bell/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-bell.webp')" role="img" aria-label="Illustration for Ring Out, Says the Bell"></div>
+  <div class="card-body"><h3>Ring Out, Says the Bell</h3><p class="first-line">Ring out, says the bell, for a child has been born.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/prodigal-brother/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/prodigal-brother.webp')" role="img" aria-label="Illustration for The Other Brother"></div>
+  <div class="card-body"><h3>The Other Brother</h3><p class="first-line">I heard the music from the field.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/empty/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/empty.webp')" role="img" aria-label="Illustration for Empty"></div>
+  <div class="card-body"><h3>Empty</h3><p class="first-line">Magdalene, Peter and the Stone: three voices at the open tomb.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/foothill-psalm/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/foothill-psalm.webp')" role="img" aria-label="Illustration for I Lift Mine Eyes"></div>
+  <div class="card-body"><h3>I Lift Mine Eyes</h3><p class="first-line">I lift my eyes up to the hills.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/hospital-parking-lot/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/hospital-parking-lot.webp')" role="img" aria-label="Illustration for Hospital Parking Lot, 4 A.M."></div>
+  <div class="card-body"><h3>Hospital Parking Lot, 4 A.M.</h3><p class="first-line">There's one of us in every third car.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-good-thief/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-good-thief.webp')" role="img" aria-label="Illustration for The Thief Beside Him"></div>
+  <div class="card-body"><h3>The Thief Beside Him</h3><p class="first-line">He'd never kept a rule. He'd never paid.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/who-will-stay/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/who-will-stay.webp')" role="img" aria-label="Illustration for Who Will Stay?"></div>
+  <div class="card-body"><h3>Who Will Stay?</h3><p class="first-line">Who among you, my neighbors, will stay when it's hard?</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/manna/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/manna.webp')" role="img" aria-label="Illustration for Manna"></div>
+  <div class="card-body"><h3>Manna</h3><p class="first-line">They went out in the morning and it was lying on the ground, and they said, What is it?...</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/hope/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/hope.webp')" role="img" aria-label="Illustration for Hope"></div>
+  <div class="card-body"><h3>Hope</h3><p class="first-line">When all the lamps of earth grow dim,</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/jonah/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/jonah.webp')" role="img" aria-label="Illustration for Jonah, Afterward"></div>
+  <div class="card-body"><h3>Jonah, Afterward</h3><p class="first-line">I smelled like that for weeks.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-shepherd-came/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-shepherd-came.webp')" role="img" aria-label="Illustration for The Shepherd Came"></div>
+  <div class="card-body"><h3>The Shepherd Came</h3><p class="first-line">I had wandered far, without a star, too proud to turn back around.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/prayer-for-a-boy-with-a-new-license/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/prayer-for-a-boy-with-a-new-license.webp')" role="img" aria-label="Illustration for Prayer for a Boy With New Keys"></div>
+  <div class="card-body"><h3>Prayer for a Boy With New Keys</h3><p class="first-line">Lord, he's backed out. He's found the road.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-understudy/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-understudy.webp')" role="img" aria-label="Illustration for The Third Shepherd"></div>
+  <div class="card-body"><h3>The Third Shepherd</h3><p class="first-line">I've played him seven years.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/what-the-carols-dont-say/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/what-the-carols-dont-say.webp')" role="img" aria-label="Illustration for What the Carols Don't Say"></div>
+  <div class="card-body"><h3>What the Carols Don't Say</h3><p class="first-line">That it was loud.</p><span class="more">Read →</span></div>
+</a></div><h2 class="shelf">Mountains</h2><div class="cards three"><a class="card poem-card" href="/denfire/creek-stones/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/creek-stones.webp')" role="img" aria-label="Illustration for Creek Stones"></div>
+  <div class="card-body"><h3>Creek Stones</h3><p class="first-line">There's a stone in the creek I've been stepping on since I weighed about as much as a dog.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/after-the-rain/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/after-the-rain.webp')" role="img" aria-label="Illustration for After the Rain"></div>
+  <div class="card-body"><h3>After the Rain</h3><p class="first-line">The rain quit.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/what-the-mountain-said/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/what-the-mountain-said.webp')" role="img" aria-label="Illustration for What the Mountain Said"></div>
+  <div class="card-body"><h3>What the Mountain Said</h3><p class="first-line">I went up there to shout at God.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/fence-line/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/fence-line.webp')" role="img" aria-label="Illustration for Fence Line"></div>
+  <div class="card-body"><h3>Fence Line</h3><p class="first-line">My neighbor and I walk it in the spring.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/blackberries/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/blackberries.webp')" role="img" aria-label="Illustration for Blackberries"></div>
+  <div class="card-body"><h3>Blackberries</h3><p class="first-line">The good ones are always in the back.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/nothing-to-report/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/nothing-to-report.webp')" role="img" aria-label="Illustration for Nothing to Report"></div>
+  <div class="card-body"><h3>Nothing to Report</h3><p class="first-line">I went up to the overlook to have a deep thought.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-ridge-at-night/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-ridge-at-night.webp')" role="img" aria-label="Illustration for The Ridge at Night"></div>
+  <div class="card-body"><h3>The Ridge at Night</h3><p class="first-line">From up here you can count the lights.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/gravel/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/gravel.webp')" role="img" aria-label="Illustration for Gravel"></div>
+  <div class="card-body"><h3>Gravel</h3><p class="first-line">I like a road that makes a sound.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/fog/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/fog.webp')" role="img" aria-label="Illustration for Fog"></div>
+  <div class="card-body"><h3>Fog</h3><p class="first-line">This morning somebody had put the valley away.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/low-water/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/low-water.webp')" role="img" aria-label="Illustration for Low Water"></div>
+  <div class="card-body"><h3>Low Water</h3><p class="first-line">The river's down. You see its bones.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/shooting-stars/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/shooting-stars.webp')" role="img" aria-label="Illustration for Shooting Stars"></div>
+  <div class="card-body"><h3>Shooting Stars</h3><p class="first-line">We took a blanket and the good thermos and woke them up at two.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/noon/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/noon.webp')" role="img" aria-label="Illustration for Noon"></div>
+  <div class="card-body"><h3>Noon</h3><p class="first-line">The sun climbs to the height of its throne and looks down upon all it has warmed.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/stone-wall/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/stone-wall.webp')" role="img" aria-label="Illustration for Stone Wall"></div>
+  <div class="card-body"><h3>Stone Wall</h3><p class="first-line">Who hauled them up here, I don't know.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-old-oak/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-old-oak.webp')" role="img" aria-label="Illustration for The Old Oak Speaks"></div>
+  <div class="card-body"><h3>The Old Oak Speaks</h3><p class="first-line">Sit down, said the oak, there is room in my shade.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-river-runs/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-river-runs.webp')" role="img" aria-label="Illustration for The River Runs"></div>
+  <div class="card-body"><h3>The River Runs</h3><p class="first-line">The river runs, the river sings, from out the mountain's stone.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/wild-strawberries/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/wild-strawberries.webp')" role="img" aria-label="Illustration for Wild Strawberries"></div>
+  <div class="card-body"><h3>Wild Strawberries</h3><p class="first-line">They're only as big as a pea.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/rain-on-tin/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/rain-on-tin.webp')" role="img" aria-label="Illustration for Rain on a Tin Roof"></div>
+  <div class="card-body"><h3>Rain on a Tin Roof</h3><p class="first-line">You can't do anything in it.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/the-bridge-out/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/the-bridge-out.webp')" role="img" aria-label="Illustration for Bridge Out"></div>
+  <div class="card-body"><h3>Bridge Out</h3><p class="first-line">They've got a sawhorse in the road, a sign. The river's high.</p><span class="more">Read →</span></div>
+</a><a class="card poem-card" href="/denfire/creek-baptism/">
+  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/creek-baptism.webp')" role="img" aria-label="Illustration for Creek Baptism"></div>
+  <div class="card-body"><h3>Creek Baptism</h3><p class="first-line">The water came straight off the snow. It'd stop a grown man's heart.</p><span class="more">Read →</span></div>
+</a></div>
 </section>
 </main>
 <footer class="site-footer">
@@ -137,7 +408,6 @@
   </div>
 </footer>
 <script src="/site.js" defer></script>
-<script src="/assets/seasonal.js" defer></script>
-<script src="/assets/denfire.js" defer></script>
+<script src="/assets/seasonal.js?v=28857bfb" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Mail, Send, Compass } from 'lucide-react';
+import { X, Mail, Send } from 'lucide-react';
 
 interface AboutContactModalProps {
   isOpen: boolean;
@@ -13,6 +13,7 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/85 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-stone-900 rounded-3xl border border-amber-900/60 shadow-2xl p-6 sm:p-10 space-y-6">
         <button
+          aria-label="Close"
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white transition-colors"
         >
@@ -21,13 +22,8 @@ export const AboutContactModal: React.FC<AboutContactModalProps> = ({ isOpen, on
 
         {/* Header */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-mono-code">
-            <Compass className="w-3.5 h-3.5 text-amber-400" />
-            <span>ABOUT THE DEN FILES & PAPA WHIT</span>
-          </div>
-
           <h2 className="font-serif-heading text-3xl font-bold text-stone-100">
-            About The Den Files (whitsden.com)
+            About The Den Files
           </h2>
 
           <p className="text-sm text-stone-300 leading-relaxed">

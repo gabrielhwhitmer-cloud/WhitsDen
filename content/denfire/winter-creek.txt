@@ -1,0 +1,25 @@
+title: Winter Creek
+order: 26
+form: poem
+shelf: Seasons
+teaser: It hasn't stopped. It only looks as though it's had its say.
+---
+It hasn't stopped. It only looks
+as though it's had its say.
+Lie down and put your ear to it.
+It's talking, anyway,
+
+beneath the ice, about the sea,
+about the thaw, about
+a trout who's waiting, still as stone,
+for someone to let him out.
+
+I've had some winters of my own.
+I've been that hard and white,
+and people walked across me, sure
+that nothing was alive.
+
+I wish that I had told them then
+what I have learned to know:
+put down your ear. Be patient. There
+is something moving, though.

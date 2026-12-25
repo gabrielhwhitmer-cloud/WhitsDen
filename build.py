@@ -5,6 +5,7 @@ Source text lives in ./content (plain .txt files with a small header),
 site art lives in ./assets and ./fonts, and the finished site is written to ./dist.
 Run:  python3 build.py
 """
+import hashlib
 import html
 import re
 import shutil
@@ -60,6 +61,7 @@ def inline(text, smartquotes=False):
     t = esc(text)
     if smartquotes:
         t = smart(t.replace("&quot;", '"').replace("&#x27;", "'"))
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
 
 
@@ -88,8 +90,7 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
         for label, href in NAV
     )
     canonical = f"{SITE}{path}"
-    denfire_style = '<link rel="stylesheet" href="/assets/denfire.css">' if body_class.startswith("denfire-") else ""
-    denfire_script = '<script src="/assets/denfire.js" defer></script>' if body_class.startswith("denfire-") else ""
+    denfire_style = f'<link rel="stylesheet" href="{versioned("assets/denfire.css")}">' if body_class.startswith("denfire-") else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -158,10 +159,15 @@ def page(*, title, desc, path, body, active="", og_image="/assets/og.jpg", body_
   </div>
 </footer>
 <script src="/site.js" defer></script>
-<script src="/assets/seasonal.js" defer></script>{denfire_script and chr(10) + denfire_script}
+<script src="{versioned("assets/seasonal.js")}" defer></script>
 </body>
 </html>
 """
+
+
+def versioned(rel):
+    """Assets are cached for a month, so the address changes whenever the file does."""
+    return f"/{rel}?v={hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:8]}"
 
 
 def write(rel, text):
@@ -193,12 +199,19 @@ def prevnext(items, i, base, noun):
 
 
 # ---------------------------------------------------------------- content loading
+# pictures painted by ops/art/paint.py keep their characters at the bottom edge
+PAINTED = {l.split("|")[0].strip() for l in (CONTENT / "art.txt").read_text(encoding="utf-8").splitlines() if "|" in l}
+
+
 def load_collection(folder):
     items = []
     for f in sorted((CONTENT / folder).glob("*.txt")):
         meta, body = read_doc(f)
         meta["slug"] = meta.get("slug", f.stem)
         meta["body"] = body
+        meta["fit"] = " painted" if f"{'poems' if folder == 'denfire' else 'stories'}/{meta['slug']}" in PAINTED else ""
+        # own picture by default; "art:" in the text file borrows another one
+        meta.setdefault("art", f"/assets/{'poems' if folder == 'denfire' else 'stories'}/{meta['slug']}.webp")
         meta["order"] = int(meta.get("order", 99))
         items.append(meta)
     items.sort(key=lambda m: m["order"])
@@ -235,7 +248,7 @@ def render_poem(item):
 def poem_block(text):
     st = stanzas(text)
     return '<div class="poem">' + "".join(
-        '<p class="stanza">' + "<br>".join(inline(l) for l in s) + "</p>" for s in st
+        '<p class="stanza">' + "".join(f'<span class="line">{inline(l)}</span>' for l in s) + "</p>" for s in st
     ) + "</div>"
 
 
@@ -333,34 +346,27 @@ def build():
                               path="/", body=home, body_class="home", jsonld=org))
 
     # ---- denfire index
-    cards = "".join(denfire_card(p) for p in poems)
+    shelves = {}
+    for p in poems:
+        shelves.setdefault(p.get("shelf", "By the Fire"), []).append(p)
+    cards = "".join(f'<h2 class="shelf">{esc(name)}</h2><div class="cards three">{"".join(poem_card(p) for p in group)}</div>'
+                    for name, group in shelves.items())
     idx = f"""
-<section class="denfire-welcome wrap">
-  <div class="denfire-welcome-copy">
-    <h1 class="denfire-visually-hidden">The Denfire</h1>
-    <p class="denfire-invitation">Come sit by the fire.</p>
-    <p>A quiet place for poetry, stories and reflections on faith, family and the passing of time.</p>
-    <a class="btn ghost" href="#poetry">Browse the poems</a>
-  </div>
-  <img src="/assets/banner-denfire-16x9.webp" width="1672" height="941" alt="">
+<section class="denfire-banner">
+  <h1 class="denfire-visually-hidden">The Denfire</h1>
+  <picture>
+    <source media="(min-width:651px)" srcset="/assets/banner-denfire.webp" width="1983" height="793">
+    <img src="/assets/banner-denfire-16x9.webp" width="1672" height="941" alt="" fetchpriority="high">
+  </picture>
 </section>
-<section class="wrap section denfire-library" id="poetry">
-  <div class="denfire-library-head">
-    <h2>Poetry</h2>
-    <span class="denfire-count">{len(poems)} poems</span>
-  </div>
-  <div class="denfire-filters" hidden role="group" aria-label="Browse poems by theme">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="nature" aria-pressed="false">Nature</button>
-    <button type="button" data-filter="faith" aria-pressed="false">Faith</button>
-    <button type="button" data-filter="family" aria-pressed="false">Family</button>
-    <button type="button" data-filter="hope" aria-pressed="false">Hope</button>
-    <button type="button" data-filter="struggle" aria-pressed="false">Struggle</button>
-  </div>
-  <div class="cards three denfire-grid">{cards}</div>
-  <p class="denfire-empty" hidden role="status">No poems in this collection yet.</p>
+<section class="denfire-intro wrap">
+  <p class="denfire-invitation">Come sit by the fire.</p>
+  <p>A quiet place for poetry, stories and reflections on faith, family and the passing of time.</p>
+</section>
+<section class="wrap section denfire-library" id="poetry" aria-label="Poems">
+  {cards}
 </section>"""
-    write("denfire/index.html", page(title="The Denfire", desc="Poems and reflections from The Denfire at Whit’s Den: Dawn, Dusk, Mountainside, Today, Times Like These, Despair, Courage, Tick Tock and Unchained.",
+    write("denfire/index.html", page(title="The Denfire", desc=f"Poems and reflections on faith, family, home and the seasons, from The Denfire at Whit’s Den.",
                                      path="/denfire/", body=idx, active="/denfire/", og_image="/assets/og.jpg", body_class="denfire-library-page"))
 
     # ---- poem pages
@@ -372,22 +378,14 @@ def build():
     <h1>{esc(p["title"])}</h1>
     {ORNAMENT}
   </header>
-  <div class="reader-tools" hidden role="group" aria-label="Reading tools">
-    <div class="reader-actions">
-      <button type="button" data-action="smaller" aria-label="Decrease text size">A−</button>
-      <button type="button" data-action="larger" aria-label="Increase text size">A+</button>
-      <button type="button" data-action="focus" aria-pressed="false">Quiet mode</button>
-    </div>
-    <div class="reader-progress"><progress max="100" value="0" aria-label="Reading progress"></progress><span>0%</span></div>
-  </div>
-  <img class="poem-art" src="/assets/poems/{p['slug']}.webp" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
+  <img class="poem-art{p['fit']}" src="{p['art']}" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
   <div class="reader-text">{render_poem(p)}</div>
   {ORNAMENT}
   {prevnext(poems, i, "/denfire/", "poems")}
   <p class="back"><a href="/denfire/">← All poems in The Denfire</a></p>
 </article>"""
         desc = f"“{p['teaser']}” {p['title']}, a poem from The Denfire at Whit’s Den."
-        write(f"denfire/{p['slug']}/index.html", page(title=p["title"], desc=desc[:300], path=f"/denfire/{p['slug']}/", body=body, active="/denfire/", body_class="denfire-poem-page", og_image=f"/assets/poems/{p['slug']}.webp"))
+        write(f"denfire/{p['slug']}/index.html", page(title=p["title"], desc=desc[:300], path=f"/denfire/{p['slug']}/", body=body, active="/denfire/", body_class="denfire-poem-page", og_image=p["art"] if p["art"].endswith(".webp") else "/assets/og.jpg"))
         urls.append(f"/denfire/{p['slug']}/")
 
     # ---- kits index
@@ -395,7 +393,7 @@ def build():
     for s in stories:
         scards.append(f"""
 <a class="card story-card" href="/whits-kits/{s['slug']}/">
-  <div class="card-img story-thumb" style="background-image:url('/assets/stories/{s['slug']}.webp')" role="img" aria-label="Illustration for {esc(s['title'])}"></div>
+  <div class="card-img story-thumb" style="background-image:url('{s['art']}')" role="img" aria-label="Illustration for {esc(s['title'])}"></div>
   <div class="card-body">
     <p class="eyebrow">Whits Kits · {s['order']} of {len(stories)}</p>
     <h2>{esc(s['title'])}</h2>
@@ -408,13 +406,13 @@ def build():
   <div class="wrap">
     <p class="eyebrow">Stories for the family</p>
     <h1>Whits Kits</h1>
-    <p class="lede">Adventures with Maisie and Archie</p>
+    <p class="lede">{len(stories)} adventures with Maisie and Archie</p>
   </div>
 </section>
 <section class="wrap section">
-  <div class="cards one">{''.join(scards)}</div>
+  <div class="cards three kits-list">{''.join(scards)}</div>
 </section>"""
-    write("whits-kits/index.html", page(title="Whits Kits", desc="Whits Kits: adventures with Maisie and Archie. Going to Memaw’s, Badger Lawrence, Meeting Toby, The Purple Slide and Olaf the Gnome.",
+    write("whits-kits/index.html", page(title="Whits Kits", desc=f"{len(stories)} read-aloud adventures with fox kits Maisie and Archie, their family, and their friends in the woods.",
                                         path="/whits-kits/", body=kits, active="/whits-kits/"))
 
     # ---- story pages
@@ -429,7 +427,7 @@ def build():
     <h1>{esc(s["title"])}</h1>
     {ORNAMENT}
   </header>
-  <img class="story-art" src="/assets/stories/{s['slug']}.webp" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
+  <img class="story-art{s['fit']}" src="{s['art']}" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
   <div class="prose">{ptml}</div>
   {ORNAMENT}
   <p class="the-end">The end</p>
@@ -570,29 +568,9 @@ def build():
     print(f"built {len(urls)} pages -> {OUT}")
 
 
-POEM_THEMES = {
-    "dawn": ("nature", "hope"),
-    "dusk": ("nature",),
-    "mountainside": ("nature",),
-    "today": ("hope", "faith"),
-    "times-like-these": ("nature", "family", "hope"),
-    "despair": ("faith", "struggle"),
-    "courage": ("hope", "struggle", "family"),
-    "tick-tock": ("struggle",),
-    "unchained": ("faith", "hope", "struggle"),
-}
-
-
-def denfire_card(p):
-    themes = " ".join(POEM_THEMES.get(p["slug"], ()))
-    return f'''<article class="denfire-entry" data-themes="{attr(themes)}" data-poem="{attr(p['slug'])}">
-  {poem_card(p)}
-</article>'''
-
-
 def poem_card(p):
     return f"""<a class="card poem-card" href="/denfire/{p['slug']}/">
-  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/{p['slug']}.webp')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
+  <div class="card-img poem-thumb" style="background-image:url('{p['art']}')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
   <div class="card-body"><h3>{esc(p['title'])}</h3><p class="first-line">{esc(p['teaser'])}</p><span class="more">Read →</span></div>
 </a>"""
 

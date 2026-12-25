@@ -1,0 +1,15 @@
+title: Autumn's Farewell
+order: 80
+form: poem
+shelf: Seasons
+teaser: The maples stand robed in scarlet like kings upon the eve of their surrender.
+---
+The maples stand robed in scarlet like kings upon the eve of their surrender.
+A brisk wind comes to collect what the summer had only lent.
+One by one the leaves let go, and not one of them falls without dancing.
+The geese pull the last of the warmth behind them on a long and fraying thread.
+The smell of woodsmoke wanders from door to door as a welcome guest.
+The squirrel buries his treasure and trusts the earth to remember.
+The fields, having given all, lie down brown and bare beneath the hush of heaven.
+There is no sorrow in it.
+It is only the earth, folding its hands to pray.
