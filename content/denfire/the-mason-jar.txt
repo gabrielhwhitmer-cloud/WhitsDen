@@ -1,0 +1,30 @@
+title: The Mason Jar
+order: 23
+form: poem
+shelf: Home
+teaser: On the sill there is a mason jar.
+---
+On the sill there is a mason jar.
+
+It has held peaches.
+It has held nails.
+It held a firefly, for about an hour,
+and a tooth, once,
+and some water from the lake
+because somebody thought we should keep some.
+
+Today it's got weeds in it.
+
+I'm told that they're not weeds.
+I was told it very firmly
+by someone with no front teeth
+and dirt to the elbow,
+who had carried them in both fists
+from the ditch
+the whole way
+without breathing.
+
+They're already leaning over.
+
+I've owned better things.
+I can't think what they were.

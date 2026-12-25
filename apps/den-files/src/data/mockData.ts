@@ -8,6 +8,7 @@ import {
   PackingItem, 
   WelcomeLetter 
 } from '../types';
+import { MORE_RECIPES } from './moreRecipes';
 
 // ==========================================
 // SEASONAL GATE (Christmas content shows in December only)
@@ -1483,7 +1484,7 @@ const ALL_MEMAW_RECIPES: MemawRecipe[] = [
   },
 ];
 
-export const MEMAW_RECIPES: MemawRecipe[] = ALL_MEMAW_RECIPES.filter(
+export const MEMAW_RECIPES: MemawRecipe[] = [...ALL_MEMAW_RECIPES, ...MORE_RECIPES].filter(
   (r) => !r.season || (r.season === 'christmas' && IS_CHRISTMAS),
 );
 

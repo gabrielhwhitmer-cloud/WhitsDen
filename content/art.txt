@@ -1,0 +1,33 @@
+# picture | light and things in the scene (see ops/art/paint.py)
+stories/archie-runs-away | dusk porch fox1
+stories/the-moon-in-the-bucket | night pond fox1 moon
+stories/olaf-in-a-hurry | storm river gnome
+stories/the-thunder-count | storm house rain
+stories/toby-keeps-a-secret | day meadow puppy fox2 flowers
+stories/the-great-pie-investigation | dusk house windmill
+stories/lawrence-catches-a-cold | autumn garden fox2
+stories/the-good-ship-washtub | day river boat
+stories/higher-than-papa | day oak fox1
+stories/the-empty-pocket | autumn forest gnome
+stories/archies-shadow | dusk meadow fox1 sun
+stories/the-longest-way-to-bed | night house moon
+stories/the-kite-that-wouldnt | day meadow kite fox2
+stories/the-quilt-that-knew-everybody | winter house snow
+stories/firefly-rules | night meadow fireflies fox2
+stories/the-very-good-sorry | day house flowers
+stories/three-pumpkins | autumn garden pumpkins
+poems/kindling | night house
+poems/creek-stones | day river
+poems/grandfathers-coat | winter road snow
+poems/sunday-shoes | dawn church
+poems/after-the-rain | storm road
+poems/to-my-daughter-asleep | night house moon
+poems/the-porch-light | dusk house road
+poems/october | autumn oak
+poems/the-mason-jar | day meadow flowers
+poems/what-the-mountain-said | dawn mountains
+poems/hands | dusk oak
+poems/winter-creek | winter river snow
+poems/the-woodpile | autumn house
+poems/thank-you-for-the-ordinary | dawn house
+poems/the-old-dog | dusk house oak

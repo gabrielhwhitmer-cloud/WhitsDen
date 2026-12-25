@@ -1,0 +1,25 @@
+title: The Old Dog
+order: 29
+form: poem
+shelf: Home
+teaser: He used to beat me to the gate.
+---
+He used to beat me to the gate.
+He used to bark at stars.
+He had opinions on the mail,
+and squirrels, and most cars.
+
+And now he lifts one eyebrow up
+to see me go on by,
+and thumps the floor two times, for form,
+and lets the squirrels lie.
+
+I slow down now. We take the hill
+the way you'd take a stair.
+He stops to read the news at length.
+I stop. I've time to spare.
+
+He walked beside me when I ran.
+He never thought to mind.
+It's only fair that I should be
+the one to walk behind.

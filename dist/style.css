@@ -233,3 +233,21 @@ html[data-season][data-theme="night"] .hero-tag,html[data-season][data-theme="ni
 
 .story-art{width:100%;height:auto;aspect-ratio:1400/800;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin:0 auto 2rem;box-shadow:0 14px 40px var(--shadow);display:block}
 .story-thumb{aspect-ratio:3/2;background-position:center}
+
+/* Whits Kits list: tiles on a computer, picture-beside-title rows on a phone */
+.kits-list .story-card .card-body{padding:1.2rem 1.3rem 1.3rem}
+.kits-list .story-card h2{font-size:1.35rem;margin-bottom:.4rem}
+.kits-list .story-card p:not(.eyebrow){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.kits-list .eyebrow{display:none}
+@media(max-width:650px){
+  .kits-list{gap:0;border-top:1px solid var(--line)}
+  .kits-list .story-card{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;padding:1rem 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .kits-list a.story-card:hover{transform:none;box-shadow:none}
+  html[data-season] .kits-list .card::before{display:none}
+  .kits-list .story-thumb{aspect-ratio:1/1;border:0;border-radius:10px}
+  .kits-list .story-card .card-body{padding:0}
+  .kits-list .story-card h2{font-size:1.15rem}
+  .kits-list .story-card p:not(.eyebrow){-webkit-line-clamp:3;font-size:1.05rem;line-height:1.45}
+  .kits-list .more{display:none}
+}
+.painted{object-position:center bottom}

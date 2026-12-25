@@ -2,6 +2,7 @@ title: The Long Table
 order: 12
 form: prose
 art: /assets/memaws-table.webp
+shelf: Home
 teaser: There is a long table in my mind, and everybody is at it.
 ---
 There is a long table in my mind, and everybody is at it. The ones who moved away are at it. The ones who were too busy last year are at it. The ones we buried are at it, and they are asking for the salt.

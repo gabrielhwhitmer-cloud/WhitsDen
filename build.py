@@ -198,12 +198,17 @@ def prevnext(items, i, base, noun):
 
 
 # ---------------------------------------------------------------- content loading
+# pictures painted by ops/art/paint.py keep their characters at the bottom edge
+PAINTED = {l.split("|")[0].strip() for l in (CONTENT / "art.txt").read_text(encoding="utf-8").splitlines() if "|" in l}
+
+
 def load_collection(folder):
     items = []
     for f in sorted((CONTENT / folder).glob("*.txt")):
         meta, body = read_doc(f)
         meta["slug"] = meta.get("slug", f.stem)
         meta["body"] = body
+        meta["fit"] = " painted" if f"{'poems' if folder == 'denfire' else 'stories'}/{meta['slug']}" in PAINTED else ""
         # own picture by default; "art:" in the text file borrows another one
         meta.setdefault("art", f"/assets/{'poems' if folder == 'denfire' else 'stories'}/{meta['slug']}.webp")
         meta["order"] = int(meta.get("order", 99))
@@ -340,7 +345,11 @@ def build():
                               path="/", body=home, body_class="home", jsonld=org))
 
     # ---- denfire index
-    cards = "".join(poem_card(p) for p in poems)
+    shelves = {}
+    for p in poems:
+        shelves.setdefault(p.get("shelf", "By the Fire"), []).append(p)
+    cards = "".join(f'<h2 class="shelf">{esc(name)}</h2><div class="cards three">{"".join(poem_card(p) for p in group)}</div>'
+                    for name, group in shelves.items())
     idx = f"""
 <section class="denfire-banner">
   <h1 class="denfire-visually-hidden">The Denfire</h1>
@@ -354,9 +363,9 @@ def build():
   <p>A quiet place for poetry, stories and reflections on faith, family and the passing of time.</p>
 </section>
 <section class="wrap section denfire-library" id="poetry" aria-label="Poems">
-  <div class="cards three">{cards}</div>
+  {cards}
 </section>"""
-    write("denfire/index.html", page(title="The Denfire", desc=f"Poems and reflections from The Denfire at Whit’s Den: {', '.join(p['title'] for p in poems[:-1])} and {poems[-1]['title']}.",
+    write("denfire/index.html", page(title="The Denfire", desc=f"Poems and reflections on faith, family, home and the seasons, from The Denfire at Whit’s Den.",
                                      path="/denfire/", body=idx, active="/denfire/", og_image="/assets/og.jpg", body_class="denfire-library-page"))
 
     # ---- poem pages
@@ -368,7 +377,7 @@ def build():
     <h1>{esc(p["title"])}</h1>
     {ORNAMENT}
   </header>
-  <img class="poem-art" src="{p['art']}" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
+  <img class="poem-art{p['fit']}" src="{p['art']}" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
   <div class="reader-text">{render_poem(p)}</div>
   {ORNAMENT}
   {prevnext(poems, i, "/denfire/", "poems")}
@@ -396,13 +405,13 @@ def build():
   <div class="wrap">
     <p class="eyebrow">Stories for the family</p>
     <h1>Whits Kits</h1>
-    <p class="lede">Adventures with Maisie and Archie</p>
+    <p class="lede">{len(stories)} adventures with Maisie and Archie</p>
   </div>
 </section>
 <section class="wrap section">
-  <div class="cards one">{''.join(scards)}</div>
+  <div class="cards three kits-list">{''.join(scards)}</div>
 </section>"""
-    write("whits-kits/index.html", page(title="Whits Kits", desc=f"Whits Kits: adventures with Maisie and Archie. {', '.join(s['title'] for s in stories[:-1])} and {stories[-1]['title']}.",
+    write("whits-kits/index.html", page(title="Whits Kits", desc=f"{len(stories)} read-aloud adventures with fox kits Maisie and Archie, their family, and their friends in the woods.",
                                         path="/whits-kits/", body=kits, active="/whits-kits/"))
 
     # ---- story pages
@@ -417,7 +426,7 @@ def build():
     <h1>{esc(s["title"])}</h1>
     {ORNAMENT}
   </header>
-  <img class="story-art" src="{s['art']}" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
+  <img class="story-art{s['fit']}" src="{s['art']}" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
   <div class="prose">{ptml}</div>
   {ORNAMENT}
   <p class="the-end">The end</p>

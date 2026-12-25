@@ -2,6 +2,7 @@ title: Lamplight
 order: 10
 form: poem
 art: /assets/hero-desk.webp
+shelf: Home
 teaser: The house has finally gone quiet, and I have one lamp on.
 ---
 The house has finally gone quiet,

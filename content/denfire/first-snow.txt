@@ -2,6 +2,7 @@ title: First Snow
 order: 11
 form: poem
 art: /assets/winter-cabin-night.webp
+shelf: Seasons
 teaser: It came without a sound last night and never knocked at all.
 ---
 It came without a sound last night

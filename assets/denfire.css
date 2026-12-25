@@ -9,6 +9,7 @@
 .denfire-library{padding-top:0}
 .denfire-library .poem-thumb{aspect-ratio:16/9}
 .denfire-library .first-line{margin-bottom:0}
+.shelf{font-size:1.6rem;margin:3rem 0 1rem;color:var(--ink)}.shelf:first-of-type{margin-top:0}
 
 /* the poem: true line breaks, long lines hang-indent when they wrap */
 .denfire-reader .poem-art{margin-top:1.6rem;margin-bottom:2.4rem}

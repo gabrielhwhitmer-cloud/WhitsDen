@@ -2,6 +2,7 @@ title: Bethlehem, Late
 order: 14
 form: poem
 art: /assets/poems/bethlehem-late.svg
+shelf: Faith
 teaser: The angels have gone up again, and it is very late.
 ---
 The angels have gone up again,

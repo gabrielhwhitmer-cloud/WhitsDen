@@ -2,6 +2,7 @@ title: The Long Way Home
 order: 13
 form: couplets
 art: /assets/winter-cabin-dusk.webp
+shelf: Home
 teaser: I took the long way home tonight for no good reason why.
 ---
 I took the long way home tonight for no good reason why.
