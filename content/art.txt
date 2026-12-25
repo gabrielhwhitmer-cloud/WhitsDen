@@ -1,14 +1,4 @@
 # picture | light and things in the scene (see ops/art/paint.py)
-stories/the-good-ship-washtub | day river boat
-stories/higher-than-papa | day oak fox1
-stories/the-empty-pocket | autumn forest gnome
-stories/archies-shadow | dusk meadow fox1 sun
-stories/the-longest-way-to-bed | night house moon
-stories/the-kite-that-wouldnt | day meadow kite fox2
-stories/the-quilt-that-knew-everybody | winter house snow
-stories/firefly-rules | night meadow fireflies fox2
-stories/the-very-good-sorry | day house flowers
-stories/three-pumpkins | autumn garden pumpkins
 poems/kindling | night house
 poems/creek-stones | day river
 poems/grandfathers-coat | winter road snow
