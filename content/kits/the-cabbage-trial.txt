@@ -1,7 +1,7 @@
 title: The Cabbage Trial
 order: 47
 slug: the-cabbage-trial
-teaser: The rabbit has finally been caught, right in the middle of a cabbage. Badger Lawrence wants justice. There'll be a judge, a jury, and a lawyer in a green scarf, and there'd better be some evidence, if nobody eats it first.
+teaser: The rabbit has finally been caught, right in the middle of a cabbage. Badger Lawrence wants justice. There'll be a judge, a jury, and a lawyer in a red scarf, and there'd better be some evidence, if nobody eats it first.
 ---
 "Order!" cried Mrs. Hoot, and she banged on the stump with a pinecone. "Order in the court!"
 "I'll have the soup," said Archie.

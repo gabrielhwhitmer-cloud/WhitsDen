@@ -1,7 +1,7 @@
 title: The Troll of the Toll Bridge
 order: 36
 slug: the-toll-bridge
-teaser: There's a troll on the footbridge over the creek, and nobody gets across without paying. He's quite short, and he's wearing a green scarf. Business is slow, until he figures out what to charge.
+teaser: There's a troll on the footbridge over the creek, and nobody gets across without paying. He's quite short, and he's wearing a red scarf. Business is slow, until he figures out what to charge.
 ---
 "WHO'S THAT TRIP-TRAPPING OVER MY BRIDGE?" roared the troll.
 "It's me," said Maisie. "I live here."
