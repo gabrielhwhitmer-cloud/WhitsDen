@@ -1,0 +1,27 @@
+title: The Spare Key
+order: 42
+form: poem
+shelf: Home
+teaser: It's under the third brick.
+---
+It's under the third brick.
+It's always been under the third brick.
+Everybody knows it.
+The mailman knows it.
+
+I said once
+that we ought to move it,
+and my mother looked at me as though
+I'd said that we ought to move the river.
+
+"Then how would they get in?" she said.
+
+I said that was the point.
+
+She thought about that
+for as long as it deserved.
+
+It's still there.
+I checked, last time.
+There was a new one next to it,
+in case the first one was in use.

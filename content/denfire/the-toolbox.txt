@@ -1,0 +1,27 @@
+title: The Toolbox
+order: 30
+form: poem
+shelf: Home
+teaser: It took two men to lift it.
+---
+It took two men to lift it.
+I got it for the asking.
+Nobody else had wanted it,
+the hinges bent, the hasp long gone.
+
+In the top tray, the good stuff:
+the level, with its one green eye,
+the pencil he sharpened with a knife,
+flat, so it wouldn't roll.
+
+Below that, everything he ever meant to fix.
+
+Half a doorknob.
+A bag marked GOOD BOLTS.
+A bag marked BOLTS.
+
+I've been down in it for an hour,
+looking for a ten-millimeter,
+and I haven't found one,
+and I have not been this happy
+in some time.

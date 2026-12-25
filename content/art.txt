@@ -31,3 +31,43 @@ poems/winter-creek | winter river snow
 poems/the-woodpile | autumn house
 poems/thank-you-for-the-ordinary | dawn house
 poems/the-old-dog | dusk house oak
+stories/the-loose-tooth | day oak fox2
+stories/the-jar-of-laters | autumn house
+stories/the-slowest-race | day garden gnome
+stories/the-lonely-scarecrow | autumn garden scarecrow
+stories/toby-and-the-bath | day house puppy
+stories/papas-shortcut | autumn forest road
+stories/the-new-neighbor | day meadow hedgehog flowers
+stories/mamas-day-off | dawn house flowers
+stories/archies-bean | day garden fox1 sun
+stories/everything-soup | winter house snow
+stories/the-toll-bridge | day river bridge fox1
+stories/the-hiccups | dusk house oak
+stories/olafs-birthday | autumn forest gnome fireflies
+stories/one-dandelion | day meadow flowers fox2 sun
+stories/papaws-fish | day river boat sun
+stories/the-letter-to-memaw | winter road snow fox1
+stories/the-snow-papa | winter forest fox2 snow snowfox
+stories/maisie-and-archie-trade | day meadow fox2 oak
+stories/the-quiet-game | dusk oak fox2 rabbit
+stories/the-owl-who-couldnt-sleep | dawn oak owl
+poems/the-toolbox | dusk house
+poems/psalm-for-the-night-shift | night road moon
+poems/fence-line | day meadow mountains
+poems/mending | winter house snow
+poems/first-day-of-school | dawn road
+poems/the-storm-door | storm house rain
+poems/blackberries | day meadow sun flowers
+poems/simon-carried-it | dusk road
+poems/frost | autumn meadow
+poems/the-hymnal | dawn church road
+poems/nothing-to-report | dusk mountains river
+poems/wedding-picture | dusk house flowers
+poems/the-spare-key | night house road
+poems/late-frost-peaches | dawn oak
+poems/the-good-chair | winter house
+poems/snow-geese | winter river mountains
+poems/thomas | dusk house road
+poems/pocketknife | day oak river
+poems/grace-before-leftovers | night house
+poems/the-ridge-at-night | night mountains house

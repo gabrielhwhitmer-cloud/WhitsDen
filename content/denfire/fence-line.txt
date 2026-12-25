@@ -1,0 +1,30 @@
+title: Fence Line
+order: 32
+form: poem
+shelf: Mountains
+teaser: My neighbor and I walk it in the spring.
+---
+My neighbor and I walk it in the spring.
+He takes his side. I take mine.
+A post has heaved. A wire's gone slack.
+We hold it while the other one twists.
+
+We don't agree on much.
+We've quit bringing it up.
+
+But he has got the pliers
+and I've got the staples,
+and there is one hammer,
+and it goes back and forth
+over the top all morning.
+
+By noon you couldn't slip a rabbit through.
+
+We lean on it, then,
+from both directions,
+and talk about rain.
+
+It's a good fence.
+I don't know what we'd do
+if there was nothing there
+to meet at.

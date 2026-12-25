@@ -1,0 +1,34 @@
+title: Blackberries
+order: 36
+form: poem
+shelf: Mountains
+teaser: The good ones are always in the back.
+---
+The good ones are always
+in the back.
+
+Everyone knows it.
+You can stand out on the road
+and pick the little hard red ones
+and keep your sleeves nice,
+
+or you can go in.
+
+I came out this evening
+with a bucket two-thirds full,
+and both arms written on
+like somebody's homework,
+and a tick,
+and juice to the elbow,
+
+and my wife looked at me,
+and she looked in the bucket.
+
+"You left some," she said.
+
+"I left some," I said,
+"for the bears,"
+and we ate about half of them
+right there on the steps,
+warm,
+and went to see about the tick.

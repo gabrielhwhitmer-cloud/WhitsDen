@@ -1,0 +1,25 @@
+title: Mending
+order: 33
+form: poem
+shelf: Home
+teaser: She never threw a thing away that had an inch to spare.
+---
+She never threw a thing away
+that had an inch to spare.
+She'd hold it to the window light
+and find the weakest there,
+
+and go around it, in and out,
+with thread a shade too blue,
+so anyone who cared to look
+could see where it came through.
+
+I asked her once why she'd not try
+to match it. She bit the end.
+"There's nothing wrong," she said to me,
+"with showing where you mend."
+
+I'm older now. I've come apart
+in one or two odd places.
+And there are stitches I can name
+by all their different faces.

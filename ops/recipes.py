@@ -16,7 +16,7 @@ for f in sorted((root / "content/recipes").glob("*.txt")):
         assert cat in cats and rid not in seen, rid
         seen.add(rid)
         r = {"id": f"rec-{rid}", "title": title, "subtitle": sub, "prepTime": prep, "cookTime": cook,
-             "servings": int(re.search(r"\d+", makes).group()), "yieldText": makes, "category": cat}
+             "servings": int((re.search(r"\d+", makes) or ["1"])[0]), "yieldText": makes, "category": cat}
         if season:
             r["season"] = season[0]
         r.update(story=nice(lines[1]), handwrittenSecret=nice(lines[2]), ingredients=[], instructions=[], tips=[])

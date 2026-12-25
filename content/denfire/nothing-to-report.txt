@@ -1,0 +1,31 @@
+title: Nothing to Report
+order: 40
+form: poem
+shelf: Mountains
+teaser: I went up to the overlook to have a deep thought.
+---
+I went up to the overlook
+to have a deep thought.
+
+I'd brought a thermos for it.
+
+The river was down there
+doing its long, slow signature.
+Four ridges.
+You could count four,
+and then something that was either a fifth
+or a cloud.
+
+I waited.
+
+A bug landed on my knee.
+He was a very fancy bug.
+He had green on him
+that you'd have to pay extra for.
+
+He cleaned one arm.
+He cleaned the other.
+He seemed to feel that was enough
+for one evening,
+
+and I found that I agreed with him.
