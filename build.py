@@ -204,6 +204,8 @@ def load_collection(folder):
         meta, body = read_doc(f)
         meta["slug"] = meta.get("slug", f.stem)
         meta["body"] = body
+        # own picture by default; "art:" in the text file borrows another one
+        meta.setdefault("art", f"/assets/{'poems' if folder == 'denfire' else 'stories'}/{meta['slug']}.webp")
         meta["order"] = int(meta.get("order", 99))
         items.append(meta)
     items.sort(key=lambda m: m["order"])
@@ -354,7 +356,7 @@ def build():
 <section class="wrap section denfire-library" id="poetry" aria-label="Poems">
   <div class="cards three">{cards}</div>
 </section>"""
-    write("denfire/index.html", page(title="The Denfire", desc="Poems and reflections from The Denfire at Whit’s Den: Dawn, Dusk, Mountainside, Today, Times Like These, Despair, Courage, Tick Tock and Unchained.",
+    write("denfire/index.html", page(title="The Denfire", desc=f"Poems and reflections from The Denfire at Whit’s Den: {', '.join(p['title'] for p in poems[:-1])} and {poems[-1]['title']}.",
                                      path="/denfire/", body=idx, active="/denfire/", og_image="/assets/og.jpg", body_class="denfire-library-page"))
 
     # ---- poem pages
@@ -366,14 +368,14 @@ def build():
     <h1>{esc(p["title"])}</h1>
     {ORNAMENT}
   </header>
-  <img class="poem-art" src="/assets/poems/{p['slug']}.webp" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
+  <img class="poem-art" src="{p['art']}" width="1400" height="933" alt="Illustration for the poem {esc(p['title'])}">
   <div class="reader-text">{render_poem(p)}</div>
   {ORNAMENT}
   {prevnext(poems, i, "/denfire/", "poems")}
   <p class="back"><a href="/denfire/">← All poems in The Denfire</a></p>
 </article>"""
         desc = f"“{p['teaser']}” {p['title']}, a poem from The Denfire at Whit’s Den."
-        write(f"denfire/{p['slug']}/index.html", page(title=p["title"], desc=desc[:300], path=f"/denfire/{p['slug']}/", body=body, active="/denfire/", body_class="denfire-poem-page", og_image=f"/assets/poems/{p['slug']}.webp"))
+        write(f"denfire/{p['slug']}/index.html", page(title=p["title"], desc=desc[:300], path=f"/denfire/{p['slug']}/", body=body, active="/denfire/", body_class="denfire-poem-page", og_image=p["art"] if p["art"].endswith(".webp") else "/assets/og.jpg"))
         urls.append(f"/denfire/{p['slug']}/")
 
     # ---- kits index
@@ -381,7 +383,7 @@ def build():
     for s in stories:
         scards.append(f"""
 <a class="card story-card" href="/whits-kits/{s['slug']}/">
-  <div class="card-img story-thumb" style="background-image:url('/assets/stories/{s['slug']}.webp')" role="img" aria-label="Illustration for {esc(s['title'])}"></div>
+  <div class="card-img story-thumb" style="background-image:url('{s['art']}')" role="img" aria-label="Illustration for {esc(s['title'])}"></div>
   <div class="card-body">
     <p class="eyebrow">Whits Kits · {s['order']} of {len(stories)}</p>
     <h2>{esc(s['title'])}</h2>
@@ -400,7 +402,7 @@ def build():
 <section class="wrap section">
   <div class="cards one">{''.join(scards)}</div>
 </section>"""
-    write("whits-kits/index.html", page(title="Whits Kits", desc="Whits Kits: adventures with Maisie and Archie. Going to Memaw’s, Badger Lawrence, Meeting Toby, The Purple Slide and Olaf the Gnome.",
+    write("whits-kits/index.html", page(title="Whits Kits", desc=f"Whits Kits: adventures with Maisie and Archie. {', '.join(s['title'] for s in stories[:-1])} and {stories[-1]['title']}.",
                                         path="/whits-kits/", body=kits, active="/whits-kits/"))
 
     # ---- story pages
@@ -415,7 +417,7 @@ def build():
     <h1>{esc(s["title"])}</h1>
     {ORNAMENT}
   </header>
-  <img class="story-art" src="/assets/stories/{s['slug']}.webp" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
+  <img class="story-art" src="{s['art']}" width="1400" height="933" alt="Illustration for the story {esc(s['title'])}">
   <div class="prose">{ptml}</div>
   {ORNAMENT}
   <p class="the-end">The end</p>
@@ -558,7 +560,7 @@ def build():
 
 def poem_card(p):
     return f"""<a class="card poem-card" href="/denfire/{p['slug']}/">
-  <div class="card-img poem-thumb" style="background-image:url('/assets/poems/{p['slug']}.webp')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
+  <div class="card-img poem-thumb" style="background-image:url('{p['art']}')" role="img" aria-label="Illustration for {esc(p['title'])}"></div>
   <div class="card-body"><h3>{esc(p['title'])}</h3><p class="first-line">{esc(p['teaser'])}</p><span class="more">Read →</span></div>
 </a>"""
 

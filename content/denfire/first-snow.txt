@@ -1,0 +1,30 @@
+title: First Snow
+order: 11
+form: poem
+art: /assets/winter-cabin-night.webp
+teaser: It came without a sound last night and never knocked at all.
+---
+It came without a sound last night
+and never knocked at all.
+It laid its coat along the fence
+and leaned against the wall.
+
+It filled the ruts the truck had cut,
+the garden, gone to seed,
+and gave the same white blanket to
+the rosebush and the weed.
+
+It did not ask which roof was new,
+or which had lost a beam.
+It covered every one of them
+as gently as a dream.
+
+I stood out on the porch awhile,
+my breath a little ghost,
+and thought of all the things in me
+I’d like to cover most.
+
+And something in the quiet said,
+as plain as it could be,
+the mercy falling on the hills
+was falling, too, on me.

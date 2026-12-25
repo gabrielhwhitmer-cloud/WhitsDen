@@ -142,6 +142,7 @@ a.card:hover{transform:translateY(-4px);border-color:rgba(229,144,63,.55);box-sh
 .poem-part+.poem-part{border-top:1px solid var(--line);padding-top:2.5rem}
 .prose{font-size:clamp(1.18rem,3.2vw,1.32rem);line-height:1.78}
 .prose p{margin:0 0 1em}
+.prose p:nth-child(2){clear:left}
 .prose p:first-child::first-letter{font:700 3.6em/.8 var(--head);float:left;color:var(--ember);padding:.06em .12em 0 0}
 .the-end{text-align:center;font:600 .8rem/1 var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .prevnext{display:flex;gap:1rem;justify-content:space-between;margin:2.5rem 0 1.2rem}
