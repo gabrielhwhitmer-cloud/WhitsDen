@@ -14,16 +14,6 @@ poems/winter-creek | winter river snow
 poems/the-woodpile | autumn house
 poems/thank-you-for-the-ordinary | dawn house
 poems/the-old-dog | dusk house oak
-stories/the-toll-bridge | day river bridge fox1
-stories/the-hiccups | dusk house oak
-stories/olafs-birthday | autumn forest gnome fireflies
-stories/one-dandelion | day meadow flowers fox2 sun
-stories/papaws-fish | day river boat sun
-stories/the-letter-to-memaw | winter road snow fox1
-stories/the-snow-papa | winter forest fox2 snow snowfox
-stories/maisie-and-archie-trade | day meadow fox2 oak
-stories/the-quiet-game | dusk oak fox2 rabbit
-stories/the-owl-who-couldnt-sleep | dawn oak owl
 poems/the-toolbox | dusk house
 poems/psalm-for-the-night-shift | night road moon
 poems/fence-line | day meadow mountains
