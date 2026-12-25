@@ -1,11 +1,4 @@
 # picture | light and things in the scene (see ops/art/paint.py)
-stories/archie-runs-away | dusk porch fox1
-stories/the-moon-in-the-bucket | night pond fox1 moon
-stories/olaf-in-a-hurry | storm river gnome
-stories/the-thunder-count | storm house rain
-stories/toby-keeps-a-secret | day meadow puppy fox2 flowers
-stories/the-great-pie-investigation | dusk house windmill
-stories/lawrence-catches-a-cold | autumn garden fox2
 stories/the-good-ship-washtub | day river boat
 stories/higher-than-papa | day oak fox1
 stories/the-empty-pocket | autumn forest gnome
@@ -191,3 +184,15 @@ poems/the-bridge-out | storm river road bridge
 poems/what-the-carols-dont-say | winter night house snow
 poems/creek-baptism | day river church mountains
 poems/leave-a-light | night porch house road moon
+poems/grief | night house road moon
+poems/gone-says-the-wind | autumn forest road
+poems/the-house-at-the-end | dusk house road forest
+poems/nightfall | night forest mountains
+poems/in-the-dark-hours | night house
+poems/gethsemane | night garden oak moon
+poems/her-side-of-the-bed | dawn house
+poems/she-calls-me-by-his-name | autumn house garden
+poems/cain | storm meadow road
+poems/folded | dusk house road church
+poems/what-i-did-not-say | winter road snow
+poems/saturday | storm mountains house

@@ -1,0 +1,25 @@
+title: Gone, Says the Wind
+order: 111
+form: poem
+shelf: Shadows
+teaser: Gone, says the wind, as it shakes at the door.
+---
+Gone, says the wind, as it shakes at the door.
+There were six at this table, and now there are four.
+There's a coat no one wears, and a place on the floor.
+Gone, says the wind, as it shakes at the door.
+
+Gone, says the wind, as it combs through the wheat.
+Through the ruts of his wagon, the prints of his feet.
+There's a field gone to thistle he'd kept clean and neat.
+Gone, says the wind, as it combs through the wheat.
+
+Gone, says the wind, as it reads every stone.
+It says all of them over, in one steady tone.
+There are some with no flowers. It says them alone.
+Gone, says the wind, as it reads every stone.
+
+Gone, says the wind, and I answer, "I know."
+I have said it myself, to the rain, to the snow.
+I have said it so long that it's all that I know.
+Gone, says the wind. And I answer, "I know."

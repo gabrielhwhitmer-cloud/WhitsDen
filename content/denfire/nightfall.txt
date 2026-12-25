@@ -1,0 +1,15 @@
+title: Nightfall
+order: 113
+form: poem
+shelf: Shadows
+teaser: The light does not leave all at once. It is taken, a little at a time.
+---
+The light does not leave all at once. It is taken, a little at a time.
+First from the river, then from the road, and at the last from the faces.
+The hills draw up their dark blankets and turn themselves toward the wall.
+A lone bird calls to another, and waits, and calls, and is not answered.
+The cold comes up out of the ground like something that had been buried there.
+No star will show itself tonight. The clouds have closed their heavy doors.
+Even the wind has wept itself to silence among the bare and broken limbs.
+There is only the dark, and the long breath of the dark.
+The night has come, and it does not say for how long.

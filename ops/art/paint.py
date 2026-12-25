@@ -197,8 +197,8 @@ def scene(spec, seed=1):
         two = "fox2" in T
         bx = fx + (0 if "puppy" not in T else -side * 90)
         if two:
-            o.append(fox(bx - 80, 892, 215, "#c8322e"))
-        o.append(fox(bx + (70 if two else 0), 898, 172, "#3f8f4a", flip=two))
+            o.append(fox(bx - 80, 892, 215, "#3f8f4a"))
+        o.append(fox(bx + (70 if two else 0), 898, 172, "#c8322e", flip=two))
     if "fireflies" in T:
         for _ in range(60):
             x, y = rnd.randint(0, W), rnd.randint(480, 900)
