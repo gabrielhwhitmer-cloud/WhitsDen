@@ -1,36 +1,19 @@
 import { copyText, downloadText, printText } from '../utils/export';
 import React, { useState, useEffect } from 'react';
-import { PackingItem, MemawRecipe, ScrapbookMemory } from '../types';
+import { PackingItem, ScrapbookMemory } from '../types';
 import { MEMAW_HOUSE_RULES, MEMAW_BIG_RULE } from '../data/mockData';
 import confetti from 'canvas-confetti';
-import { 
-  HeartHandshake, 
-  CheckSquare, 
-  Square, 
-  Plus, 
-  Trash2, 
-  Car, 
-  UtensilsCrossed, 
-  Image as ImageIcon, 
-  Sparkles, 
-  RotateCcw, 
-  Clock, 
-  Users, 
-  Timer, 
-  Play, 
-  Pause, 
-  Check, 
-  MapPin, 
-  Tag, 
-  FileText,
-  Share2,
-  Heart,
-  Home,
-  BookOpen,
-  ChevronDown
-} from 'lucide-react';
+import { PageHead } from './ui';
+
+const TABS = [
+  { id: 'pack', label: 'Packing' },
+  { id: 'rules', label: 'Rules' },
+  { id: 'games', label: 'Games' },
+  { id: 'album', label: 'Album' },
+];
 
 interface GoingToMemawsViewProps {
+  tab?: string;
   packingItems: PackingItem[];
   onTogglePackingItem: (id: string) => void;
   onAddPackingItem: (
@@ -42,173 +25,28 @@ interface GoingToMemawsViewProps {
   ) => void;
   onDeletePackingItem: (id: string) => void;
   onResetPackingList: () => void;
-  recipes: MemawRecipe[];
   memories: ScrapbookMemory[];
   onAddMemory: (memory: ScrapbookMemory) => void;
 }
 
 type PackingSectionId = 'night-before' | 'absolutes' | 'documents' | 'medicine' | 'vehicle' | 'dont-forget' | 'clothes' | 'toiletries' | 'little-ones' | 'pets' | 'food' | 'car' | 'entertainment' | 'nice-to-have' | 'leaving';
 
-const PACKING_SECTIONS_CONFIG: {
-  id: PackingSectionId;
-  title: string;
-  subtitle: string;
-  icon: string;
-  badge: string;
-  borderTheme: string;
-  headerGradient: string;
-  badgeColor: string;
-}[] = [
-  {
-    id: 'night-before',
-    title: "The Night Before",
-    subtitle: "Charge, pack, download, and plan the route",
-    icon: "🌙",
-    badge: "Prep",
-    borderTheme: "border-indigo-900/40",
-    headerGradient: "from-indigo-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
-  },
-  {
-    id: 'absolutes',
-    title: "Absolute Must-Haves",
-    subtitle: "The things that ruin a trip if you forget them",
-    icon: "🚨",
-    badge: "Must Have",
-    borderTheme: "border-red-900/40",
-    headerGradient: "from-red-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-red-500/15 text-red-300 border-red-500/30",
-  },
-  {
-    id: 'documents',
-    title: "Money & Papers",
-    subtitle: "IDs, cards, insurance, and numbers to have on hand",
-    icon: "🪪",
-    badge: "Papers",
-    borderTheme: "border-amber-900/40",
-    headerGradient: "from-amber-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  },
-  {
-    id: 'medicine',
-    title: "Medicine & First Aid",
-    subtitle: "What to have if someone gets sick or hurt",
-    icon: "🩹",
-    badge: "Health",
-    borderTheme: "border-rose-900/40",
-    headerGradient: "from-rose-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-  },
-  {
-    id: 'vehicle',
-    title: "Check the Car",
-    subtitle: "Tires, fluids, lights, and a roadside kit",
-    icon: "🚗",
-    badge: "Car Check",
-    borderTheme: "border-slate-700/50",
-    headerGradient: "from-slate-900/60 via-stone-900 to-stone-900",
-    badgeColor: "bg-slate-500/15 text-slate-300 border-slate-500/30",
-  },
-  {
-    id: 'dont-forget',
-    title: "Don’t Forget",
-    subtitle: "The stuff people usually leave on the counter",
-    icon: "📌",
-    badge: "Easy to Forget",
-    borderTheme: "border-amber-900/40",
-    headerGradient: "from-amber-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-  },
-  {
-    id: 'clothes',
-    title: "Clothes",
-    subtitle: "Pack a little extra of the basics",
-    icon: "👕",
-    badge: "Wear",
-    borderTheme: "border-sky-900/40",
-    headerGradient: "from-sky-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-  },
-  {
-    id: 'toiletries',
-    title: "Toiletries",
-    subtitle: "Everything for the bathroom and the shower",
-    icon: "🧼",
-    badge: "Fresh",
-    borderTheme: "border-teal-900/40",
-    headerGradient: "from-teal-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-teal-500/15 text-teal-300 border-teal-500/30",
-  },
-  {
-    id: 'little-ones',
-    title: "If You Have Little Ones",
-    subtitle: "Diapers, bottles, spare outfits, and comfort items",
-    icon: "🍼",
-    badge: "Babies & Toddlers",
-    borderTheme: "border-pink-900/40",
-    headerGradient: "from-pink-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-pink-500/15 text-pink-300 border-pink-500/30",
-  },
-  {
-    id: 'pets',
-    title: "If You Have a Pet",
-    subtitle: "Food, leash, records, and a safe ride",
-    icon: "🐾",
-    badge: "Pets",
-    borderTheme: "border-orange-900/40",
-    headerGradient: "from-orange-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-orange-500/15 text-orange-300 border-orange-500/30",
-  },
-  {
-    id: 'food',
-    title: "Food & Drinks",
-    subtitle: "A cooler, snacks, and everything for a picnic stop",
-    icon: "🥪",
-    badge: "Eat",
-    borderTheme: "border-lime-900/40",
-    headerGradient: "from-lime-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-lime-500/15 text-lime-300 border-lime-500/30",
-  },
-  {
-    id: 'car',
-    title: "In the Car",
-    subtitle: "Comfort and cleanup for the ride",
-    icon: "🛋️",
-    badge: "On the Road",
-    borderTheme: "border-emerald-900/40",
-    headerGradient: "from-emerald-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-  },
-  {
-    id: 'entertainment',
-    title: "Entertainment",
-    subtitle: "Games, books, and music for the ride",
-    icon: "🎲",
-    badge: "Fun",
-    borderTheme: "border-violet-900/40",
-    headerGradient: "from-violet-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-violet-500/15 text-violet-300 border-violet-500/30",
-  },
-  {
-    id: 'nice-to-have',
-    title: "Nice to Have",
-    subtitle: "Small extras that make the trip better",
-    icon: "🌟",
-    badge: "Extras",
-    borderTheme: "border-yellow-900/40",
-    headerGradient: "from-yellow-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-yellow-500/15 text-yellow-300 border-yellow-500/30",
-  },
-  {
-    id: 'leaving',
-    title: "Before You Leave the House",
-    subtitle: "A quick check before you lock the door",
-    icon: "🔑",
-    badge: "Last Check",
-    borderTheme: "border-cyan-900/40",
-    headerGradient: "from-cyan-950/40 via-stone-900 to-stone-900",
-    badgeColor: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
-  },
+const PACKING_SECTIONS_CONFIG: { id: PackingSectionId; title: string }[] = [
+  { id: 'night-before', title: 'The Night Before' },
+  { id: 'absolutes', title: 'Absolute Must-Haves' },
+  { id: 'documents', title: 'Money & Papers' },
+  { id: 'medicine', title: 'Medicine & First Aid' },
+  { id: 'vehicle', title: 'Check the Car' },
+  { id: 'dont-forget', title: 'Don’t Forget' },
+  { id: 'clothes', title: 'Clothes' },
+  { id: 'toiletries', title: 'Toiletries' },
+  { id: 'little-ones', title: 'If You Have Little Ones' },
+  { id: 'pets', title: 'If You Have a Pet' },
+  { id: 'food', title: 'Food & Drinks' },
+  { id: 'car', title: 'In the Car' },
+  { id: 'entertainment', title: 'Entertainment' },
+  { id: 'nice-to-have', title: 'Nice to Have' },
+  { id: 'leaving', title: 'Before You Leave the House' },
 ];
 
 const WaterTowerIcon: React.FC<{ isMarked?: boolean }> = ({ isMarked }) => (
@@ -219,8 +57,8 @@ const WaterTowerIcon: React.FC<{ isMarked?: boolean }> = ({ isMarked }) => (
     strokeWidth="1.8" 
     strokeLinecap="round" 
     strokeLinejoin="round" 
-    className={`w-7 h-7 transition-transform group-hover:scale-110 ${
-      isMarked ? 'text-stone-950 stroke-[2.2]' : 'text-sky-300'
+    className={`w-7 h-7 transition-transform ${
+      isMarked ? 'stroke-[2.2]' : ''
     }`}
   >
     {/* Tank Body: Elevated cylinder/tank with dome */}
@@ -243,7 +81,7 @@ const WaterTowerIcon: React.FC<{ isMarked?: boolean }> = ({ isMarked }) => (
 const AmericanFlagIcon: React.FC<{ isMarked?: boolean }> = ({ isMarked }) => (
   <svg 
     viewBox="0 0 24 24" 
-    className="w-7 h-6 transition-transform group-hover:scale-110 drop-shadow-sm my-0.5"
+    className="w-7 h-6 transition-transform drop-shadow-sm my-0.5"
   >
     {/* Flagpole */}
     <line x1="2.5" y1="2" x2="2.5" y2="22" stroke={isMarked ? "#1c1917" : "#d6d3d1"} strokeWidth="1.5" strokeLinecap="round" />
@@ -328,20 +166,19 @@ const ROAD_TRIP_QUESTIONS = [
 ];
 
 export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
+  tab,
   packingItems,
   onTogglePackingItem,
   onAddPackingItem,
   onDeletePackingItem,
   onResetPackingList,
-  recipes,
   memories,
   onAddMemory,
 }) => {
-  const [activeTab, setActiveTab] = useState<'pack' | 'rules' | 'roadtrip' | 'kitchen' | 'scrapbook'>('pack');
+  const activeTab = TABS.some((t) => t.id === tab) ? tab : 'pack';
 
   // Packing list state & filtering
   const [tripTypeFilter, setTripTypeFilter] = useState<'all' | 'day' | 'overnight'>('day');
-  const [sectionFilter, setSectionFilter] = useState<'all' | PackingSectionId>('all');
 
   // Which checklist sections are open
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({ 'absolutes': true });
@@ -354,7 +191,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const [withLittleOnes, setWithLittleOnes] = useState(() => readFlag('whitsden_pack_littleones'));
   const [withPets, setWithPets] = useState(() => readFlag('whitsden_pack_pets'));
   const [hidePacked, setHidePacked] = useState(() => readFlag('whitsden_pack_hidepacked'));
-  const [showExtras, setShowExtras] = useState(false);
 
   // Custom Item Form
   const [newItemText, setNewItemText] = useState('');
@@ -367,11 +203,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   // Road trip game state (Index 12 is the exact center FREE SPACE in 5x5 grid)
   const [bingoState, setBingoState] = useState<Record<number, boolean>>({ 12: true });
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
-
-  // Recipe viewer state
-  const [selectedRecipe, setSelectedRecipe] = useState<MemawRecipe>(recipes[0]);
-  const [recipeTimerSeconds, setRecipeTimerSeconds] = useState<number | null>(null);
-  const [isTimerRunning, setIsTimerRunning] = useState(false);
 
   // Memory creation modal state
   const [memoryModalOpen, setMemoryModalOpen] = useState(false);
@@ -392,12 +223,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
 
   // Filter items based on active criteria
   const filteredPackingItems = packingItems.filter((item) => {
-    // Section Filter
     const itemSec = getItemSection(item);
-    if (sectionFilter !== 'all' && itemSec !== sectionFilter) {
-      return false;
-    }
-
     if (itemSec === 'little-ones' && !withLittleOnes) return false;
     if (itemSec === 'pets' && !withPets) return false;
 
@@ -414,15 +240,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
   const totalCount = filteredPackingItems.length;
   const progressPercent = totalCount > 0 ? Math.round((packedCount / totalCount) * 100) : 0;
 
-  // Keep the falling snow off the packing list so it never sits over the words
-  useEffect(() => {
-    if (activeTab !== 'pack') return;
-    const st = document.createElement('style');
-    st.textContent = '.wd-snow{display:none!important}';
-    document.head.appendChild(st);
-    return () => { st.remove(); };
-  }, [activeTab]);
-
   // Celebrate on 100% packed
   useEffect(() => {
     if (progressPercent === 100 && totalCount > 0) {
@@ -438,22 +255,6 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
       }
     }
   }, [progressPercent, totalCount]);
-
-  // Kitchen Timer effect
-  useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isTimerRunning && recipeTimerSeconds !== null && recipeTimerSeconds > 0) {
-      interval = setInterval(() => {
-        setRecipeTimerSeconds((prev) => (prev !== null && prev > 0 ? prev - 1 : 0));
-      }, 1000);
-    } else if (recipeTimerSeconds === 0 && isTimerRunning) {
-      setIsTimerRunning(false);
-      try {
-        confetti({ particleCount: 50, spread: 50 });
-      } catch {}
-    }
-    return () => clearInterval(interval);
-  }, [isTimerRunning, recipeTimerSeconds]);
 
   const handleToggleBingo = (idx: number) => {
     const BINGO_LINES = [
@@ -519,7 +320,7 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
     PACKING_SECTIONS_CONFIG.forEach((sec) => {
       const secItems = filteredPackingItems.filter((i) => getItemSection(i) === sec.id);
       if (secItems.length > 0) {
-        text += `\n${sec.icon} ${sec.title.toUpperCase()}:\n`;
+        text += `\n${sec.title.toUpperCase()}:\n`;
         secItems.forEach((i) => {
           text += `[${i.packed ? 'X' : ' '}] ${i.text}`;
           if (i.tip) text += ` — Tip: "${i.tip}"`;
@@ -561,893 +362,166 @@ export const GoingToMemawsView: React.FC<GoingToMemawsViewProps> = ({
     setNewMemMoments('');
   };
 
-  const formatTimer = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
-
   return (
-    <div className="space-y-8 pb-16">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-r from-amber-950 via-stone-900 to-amber-950/80 rounded-3xl p-4 sm:p-10 border border-amber-900/50 relative overflow-hidden shadow-xl">
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className={`${activeTab === 'pack' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono-code`}>
-            <HeartHandshake className="w-3.5 h-3.5 text-amber-400" />
-            <span>HEIRLOOM TRADITIONS & TRAVEL HUB</span>
-          </div>
+    <div>
+      <PageHead title="Going to Memaw’s">Pack the car, mind the house rules, and keep your eyes out the window.</PageHead>
+      <nav className="df-tabs" aria-label="Going to Memaw’s">
+        {TABS.map((t) => (
+          <a key={t.id} id={`memaw-tab-${t.id}`} href={t.id === 'pack' ? '#memaws' : `#memaws/${t.id}`} aria-current={t.id === activeTab ? 'page' : undefined}>{t.label}</a>
+        ))}
+      </nav>
 
-          <h1 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-50">
-            Going To Memaw’s
-          </h1>
-
-          <p className={`${activeTab === 'pack' ? 'hidden sm:block' : ''} text-amber-100/90 text-sm sm:text-base leading-relaxed`}>
-            Whether you're packing for the road, playing car bingo on the backroads, baking Sweet Treats, or logging porch memories — everything you need for the journey is right here.
-          </p>
-
-          {/* Sub Navigation Tabs */}
-          <div className="pt-2 flex gap-2 overflow-x-auto sm:flex-wrap -mx-1 px-1 pb-1">
-            {[
-              { id: 'pack', label: 'Road Trip Packing List', icon: <CheckSquare className="w-4 h-4" /> },
-              { id: 'rules', label: 'Memaw’s House Rules', icon: <Home className="w-4 h-4" /> },
-              { id: 'roadtrip', label: 'Car Bingo & Road Games', icon: <Car className="w-4 h-4" /> },
-              { id: 'kitchen', label: 'Memaw’s Kitchen Recipes', icon: <UtensilsCrossed className="w-4 h-4" /> },
-              { id: 'scrapbook', label: 'Porch Memory Scrapbook', icon: <ImageIcon className="w-4 h-4" /> },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                id={`memaw-tab-${tab.id}`}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 whitespace-nowrap ${
-                  activeTab === tab.id
-                    ? 'bg-amber-500 text-stone-950 shadow-md scale-[1.02]'
-                    : 'bg-stone-900/80 text-stone-300 hover:bg-stone-800 hover:text-white border border-stone-800'
-                }`}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* TAB 1: Packing Hub (Day Visit vs Overnight Stay) */}
       {activeTab === 'pack' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Packing checklist */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="bg-stone-900/80 rounded-3xl p-6 sm:p-8 border border-stone-800 space-y-6 shadow-lg">
-              {/* Header */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xl shrink-0">🧳</span>
-                    <h3 className="font-serif-heading text-xl sm:text-2xl font-bold text-stone-100 leading-tight">
-                      Road Trip Packing Checklist
-                    </h3>
-                  </div>
-                  <p className="text-xs text-stone-400">
-                    Tick things off as you pack. Your checkmarks stay on your own phone.
-                  </p>
-                </div>
-
-                <div className="relative shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setShowMore((v) => !v)}
-                    aria-expanded={showMore}
-                    className="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-medium border border-stone-700/50"
-                  >
-                    More
-                  </button>
-                  {showMore && (
-                    <div className="absolute right-0 mt-2 w-40 rounded-xl bg-stone-900 border border-stone-700 shadow-xl z-30 overflow-hidden text-sm text-stone-200">
-                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800" onClick={() => { handleCopyPackingList(); setShowMore(false); }}>
-                        {copiedChecklist ? 'Copied!' : 'Copy list'}
-                      </button>
-                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800" onClick={() => { downloadText('Road Trip Packing List.txt', getPackingListText()); setShowMore(false); }}>
-                        Download
-                      </button>
-                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800" onClick={() => { printText(getPackingListText()); setShowMore(false); }}>
-                        Print
-                      </button>
-                      <button type="button" className="w-full text-left px-4 py-2.5 hover:bg-stone-800 border-t border-stone-800" onClick={() => { if (window.confirm('Clear all your checkmarks and start over?')) onResetPackingList(); setShowMore(false); }}>
-                        Start over
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Trip type */}
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setTripTypeFilter('day')}
-                  className={`py-3 rounded-xl text-sm transition-all ${
-                    tripTypeFilter === 'day' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'bg-stone-900 text-stone-300 border border-stone-800'
-                  }`}
-                >
-                  ☀️ Day trip
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTripTypeFilter('overnight')}
-                  className={`py-3 rounded-xl text-sm transition-all ${
-                    tripTypeFilter === 'overnight' ? 'bg-amber-600 text-stone-950 font-bold shadow' : 'bg-stone-900 text-stone-300 border border-stone-800'
-                  }`}
-                >
-                  🌙 Overnight
-                </button>
-              </div>
-
-              {/* Who is coming */}
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-stone-400 mr-1">Bringing:</span>
-                {[
-                  { label: '🍼 Little ones', on: withLittleOnes, set: (v: boolean) => { setWithLittleOnes(v); saveFlag('whitsden_pack_littleones', v); } },
-                  { label: '🐾 A pet', on: withPets, set: (v: boolean) => { setWithPets(v); saveFlag('whitsden_pack_pets', v); } },
-                  { label: '✅ Hide packed', on: hidePacked, set: (v: boolean) => { setHidePacked(v); saveFlag('whitsden_pack_hidepacked', v); } },
-                ].map((c) => (
-                  <button
-                    key={c.label}
-                    type="button"
-                    aria-pressed={c.on}
-                    onClick={() => c.set(!c.on)}
-                    className={`px-3 py-2 rounded-xl border transition-all ${c.on ? 'bg-amber-600 text-stone-950 font-bold border-amber-500' : 'bg-stone-900 text-stone-300 border-stone-800'}`}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Progress bar */}
-              <div className="sticky top-24 z-20 px-4 py-2.5 rounded-xl bg-stone-950/95 border border-stone-800 backdrop-blur space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-mono-code">
-                  <span className="text-stone-400">Packed</span>
-                  <span className="font-bold text-amber-300">
-                    {packedCount} of {totalCount}
-                  </span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-stone-900 overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-amber-600 via-amber-500 to-emerald-500 rounded-full transition-all duration-300"
-                    style={{ width: `${progressPercent}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Grouped Category Sections */}
-              <div className="space-y-6">
-                {filteredPackingItems.length === 0 ? (
-                  <div className="p-8 text-center bg-stone-950/50 rounded-2xl border border-stone-800 text-stone-400 text-xs">
-                    No packing items matching this filter combination. Try selecting "All Categories".
-                  </div>
-                ) : (
-                  PACKING_SECTIONS_CONFIG.map((sec) => {
-                    const secAll = filteredPackingItems.filter((i) => getItemSection(i) === sec.id);
-                    if (secAll.length === 0) return null;
-                    const secItems = hidePacked ? secAll.filter((i) => !i.packed) : secAll;
-
-                    const secPackedCount = secAll.filter((i) => i.packed).length;
-                    const secTotalCount = secAll.length;
-                    const isAllSecPacked = secPackedCount === secTotalCount;
-                    const isOpen = sectionFilter !== 'all' || !!openSections[sec.id];
-
-                    return (
-                      <div
-                        key={sec.id}
-                        id={`packing-section-${sec.id}`}
-                        className={`rounded-2xl border ${sec.borderTheme} bg-stone-950/60 overflow-hidden shadow-sm space-y-2`}
-                      >
-                        {/* Section Header */}
-                        <button
-                          type="button"
-                          onClick={() => toggleSection(sec.id)}
-                          aria-expanded={isOpen}
-                          className={`w-full text-left p-4 bg-gradient-to-r ${isAllSecPacked ? 'from-emerald-950/70 to-emerald-900/30' : sec.headerGradient} ${isOpen ? 'border-b border-stone-800/80' : ''} flex items-center justify-between gap-3 cursor-pointer`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <span className="text-xl">{sec.icon}</span>
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <h4 className="font-serif-heading text-lg font-bold text-stone-100">
-                                  {isAllSecPacked && <span className="text-emerald-400 mr-1.5">✓</span>}{sec.title}
-                                </h4>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-mono-code text-stone-400 bg-stone-900/80 px-2.5 py-1 rounded-lg border border-stone-800">
-                              <strong className="text-amber-300">{secPackedCount}</strong>/{secTotalCount}
-                            </span>
-                            <ChevronDown className={`w-5 h-5 text-amber-300 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                          </div>
-                        </button>
-
-                        {/* Items in Section */}
-                        {isOpen && (<div className="p-3 space-y-2">
-                          {secItems.length === 0 && (<p className="text-sm text-emerald-300/90 px-1 py-2">All packed here. 🎉</p>)}
-                          {secItems.map((item) => (
-                            <div
-                              key={item.id}
-                              id={`packing-item-${item.id}`}
-                              onClick={() => onTogglePackingItem(item.id)}
-                              className={`px-3 py-2.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
-                                item.packed
-                                  ? 'bg-amber-950/15 border-amber-900/30 text-stone-400'
-                                  : 'bg-stone-900/70 border-stone-800 hover:border-amber-700/50 text-stone-200'
-                              }`}
-                            >
-                              <div className="flex items-start sm:items-center gap-3">
-                                <button type="button" className="text-amber-400 shrink-0 mt-0.5 sm:mt-0">
-                                  {item.packed ? (
-                                    <CheckSquare className="w-5 h-5 text-amber-400" />
-                                  ) : (
-                                    <Square className="w-5 h-5 text-stone-600 hover:text-stone-400" />
-                                  )}
-                                </button>
-
-                                <div className="space-y-1">
-                                  <span className={`text-sm block leading-snug ${item.packed ? 'line-through opacity-70' : 'font-medium'}`}>
-                                    {item.isKidEssential && <span className="mr-1" title="Kid essential">🦊</span>}{item.text}
-                                  </span>
-
-                                  {item.tip && openTips[item.id] && (
-                                    <div className="text-[12px] text-amber-300/90 italic font-serif-heading pt-0.5">
-                                      “{item.tip}”
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-1 shrink-0">
-                                {item.tip && (
-                                  <button
-                                    type="button"
-                                    aria-label="Show Memaw's tip"
-                                    aria-expanded={!!openTips[item.id]}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setOpenTips((p) => ({ ...p, [item.id]: !p[item.id] }));
-                                    }}
-                                    className={`p-1 text-sm leading-none ${openTips[item.id] ? 'opacity-100' : 'opacity-50 hover:opacity-100'}`}
-                                  >
-                                    💡
-                                  </button>
-                                )}
-                                {item.isCustom && (
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      onDeletePackingItem(item.id);
-                                    }}
-                                    className="p-1 text-stone-500 hover:text-red-400 transition-colors"
-                                    title="Delete custom item"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          ))}
-                        </div>)}
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-
-              {/* Add Custom Item form */}
-              {!showAddForm && (
-                <div className="pt-4 border-t border-stone-800">
-                  <button type="button" onClick={() => setShowAddForm(true)} className="flex items-center gap-1.5 text-sm text-amber-400 hover:text-amber-300">
-                    <Plus className="w-4 h-4" />
-                    <span>Add your own item</span>
-                  </button>
-                </div>
-              )}
-              {showAddForm && (<form onSubmit={handleAddNewItem} className="pt-6 border-t border-stone-800 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono-code uppercase text-amber-400 font-semibold flex items-center gap-1.5">
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>Add Custom Packing Item:</span>
-                  </span>
-                  <span className="text-[11px] text-stone-500 font-mono-code">
-                    Assigns directly into your preferred category
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                  <input
-                    type="text"
-                    placeholder="Item name (e.g. Sourdough starter, baby monitor, sourwood honey jar...)"
-                    value={newItemText}
-                    onChange={(e) => setNewItemText(e.target.value)}
-                    className="sm:col-span-6 px-4 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 text-sm focus:border-amber-500 focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    placeholder="Optional tip or note (e.g. Keep chilled in ice cooler)"
-                    value={newItemTip}
-                    onChange={(e) => setNewItemTip(e.target.value)}
-                    className="sm:col-span-6 px-4 py-2.5 rounded-xl bg-stone-950 border border-stone-700 text-stone-100 text-sm focus:border-amber-500 focus:outline-none"
-                  />
-                </div>
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  <select
-                    value={newItemCategory}
-                    onChange={(e) => setNewItemCategory(e.target.value as any)}
-                    className="px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-200 text-xs font-mono-code focus:outline-none"
-                  >
-                    <option value="absolutes">🚨 Absolute Must-Haves</option>
-                    <option value="dont-forget">📌 Don’t Forget</option>
-                    <option value="clothes">👕 Clothes</option>
-                    <option value="toiletries">🧼 Toiletries</option>
-                    <option value="car">🚗 In the Car</option>
-                    <option value="nice-to-have">🌟 Nice to Have</option>
-                    <option value="leaving">🔑 Before You Leave the House</option>
-                  </select>
-
-                  <select
-                    value={newItemTripType}
-                    onChange={(e) => setNewItemTripType(e.target.value as any)}
-                    className="px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-200 text-xs font-mono-code focus:outline-none"
-                  >
-                    <option value="both">☀️/🌙 Day & Overnight</option>
-                    <option value="day">☀️ Day Visit Only</option>
-                    <option value="overnight">🌙 Overnight Only</option>
-                  </select>
-
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow shrink-0 ml-auto"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>Add Item</span>
-                  </button>
-                </div>
-              </form>)}
-            </div>
+        <div className="df-narrow df-pack">
+          <div className="df-seg" role="group" aria-label="Trip length">
+            <button type="button" aria-pressed={tripTypeFilter === 'day'} onClick={() => setTripTypeFilter('day')}>Day trip</button>
+            <button type="button" aria-pressed={tripTypeFilter === 'overnight'} onClick={() => setTripTypeFilter('overnight')}>Overnight</button>
           </div>
-
-          {/* Right Column: Kid-Friendly Kits & Memaw's House Rules */}
-          <div className="lg:col-span-4 space-y-4">
-            <button
-              type="button"
-              onClick={() => setShowExtras((v) => !v)}
-              aria-expanded={showExtras}
-              className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-stone-900/80 border border-stone-800 text-sm text-amber-300"
-            >
-              <span>Little Paws Explorer Kit and Memaw’s House Rules</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${showExtras ? 'rotate-180' : ''}`} />
-            </button>
-            {showExtras && (<div className="space-y-6">
-            {/* The Little Paws Child Kit Callout */}
-            <div className="bg-gradient-to-b from-amber-950/80 to-stone-900/90 rounded-3xl p-6 border border-amber-600/40 space-y-4 shadow-lg relative overflow-hidden">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono-code px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">
-                  🦊 NEW FOR LITTLE ONES
-                </span>
-                <span className="text-xs text-stone-400 font-mono-code">14.5 oz Light</span>
-              </div>
-
-              <div>
-                <h4 className="font-serif-heading text-lg font-bold text-amber-100">
-                  The Little Paws Explorer Kit
-                </h4>
-                <p className="text-xs text-amber-200/80 mt-1 leading-relaxed">
-                  A lighter, gentler go-bag created specifically for kids staying at Memaw’s house.
-                </p>
-              </div>
-
-              <div className="space-y-2 text-xs text-stone-300 bg-stone-950/60 p-3.5 rounded-2xl border border-stone-850">
-                <div className="flex items-center gap-2 font-medium text-amber-200">
-                  <span>📖</span>
-                  <span>Amber Bedtime Book Light</span>
-                </div>
-                <div className="flex items-center gap-2 font-medium text-amber-200">
-                  <span>🦊</span>
-                  <span>Gripper Fox Paw Sleep Socks</span>
-                </div>
-                <div className="flex items-center gap-2 font-medium text-amber-200">
-                  <span>🖍️</span>
-                  <span>Drawing Pad & 6 Beeswax Crayons</span>
-                </div>
-                <div className="flex items-center gap-2 font-medium text-amber-200">
-                  <span>🍯</span>
-                  <span>Secret River Rock & Sweet Treat Tin</span>
-                </div>
-                <div className="flex items-center gap-2 font-medium text-amber-200">
-                  <span>🔍</span>
-                  <span>Pocket Wood Nature Magnifier</span>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-stone-400 italic">
-                “Everything a child actually needs for bedtime comfort and screened-porch discovery.”
-              </p>
-            </div>
-
-            {/* Memaw's House Rules Spotlight */}
-            <div className="bg-stone-900/80 rounded-3xl p-6 border border-amber-900/40 space-y-4 shadow-md">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-amber-400 font-serif-heading text-lg font-bold">
-                  <span>🦊🏡</span>
-                  <span>Memaw’s House Rules</span>
-                </div>
-                <button
-                  onClick={() => setActiveTab('rules')}
-                  className="text-[11px] font-mono-code text-amber-400 hover:text-amber-300 underline"
-                >
-                  View All (12)
-                </button>
-              </div>
-
-              {/* The Big Rule Banner */}
-              <div className="p-3.5 rounded-2xl bg-amber-950/60 border border-amber-500/40 text-center space-y-1">
-                <span className="text-[10px] font-mono-code uppercase tracking-wider text-amber-400">The Big Rule</span>
-                <p className="font-serif-heading text-xs sm:text-sm font-bold text-amber-100 italic">
-                  {MEMAW_BIG_RULE}
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 text-xs text-stone-300">
-                {MEMAW_HOUSE_RULES.slice(0, 3).map((item, idx) => (
-                  <li key={idx} className="p-3 rounded-xl bg-stone-950/60 border border-stone-800/80 space-y-0.5">
-                    <div className="flex items-center gap-2 font-medium text-amber-200">
-                      <span>{item.icon}</span>
-                      <span>{item.rule}</span>
-                    </div>
-                    <p className="text-stone-400 text-[11px] pl-6 italic">
-                      {item.subtext}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                onClick={() => setActiveTab('rules')}
-                className="w-full py-2.5 rounded-xl bg-stone-800 hover:bg-stone-750 text-amber-300 text-xs font-semibold flex items-center justify-center gap-2 border border-stone-700 transition-colors"
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Read All {MEMAW_HOUSE_RULES.length} House Rules</span>
-              </button>
-            </div>
-            </div>)}
-          </div>
-        </div>
-      )}
-
-      {/* TAB: Memaw's House Rules (Dedicated Full View) */}
-      {activeTab === 'rules' && (
-        <div className="space-y-8">
-          {/* Golden Big Rule Hero Card */}
-          <div className="rounded-3xl bg-gradient-to-r from-amber-950/90 via-amber-900/60 to-amber-950/90 border-2 border-amber-500/50 p-8 sm:p-10 text-center space-y-3 shadow-2xl relative overflow-hidden">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono-code">
-              <Heart className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              <span>THE BIG RULE ABOVE ALL OTHERS</span>
-            </div>
-            
-            <h2 className="font-serif-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50 max-w-2xl mx-auto leading-relaxed">
-              {MEMAW_BIG_RULE}
-            </h2>
-            <p className="text-amber-200/80 text-xs font-mono-code">
-              🦊🏡 Handcrafted for the family home & screened porch
-            </p>
-          </div>
-
-          {/* Grid of all 12 House Rules */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {MEMAW_HOUSE_RULES.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-stone-900/80 border border-stone-800 hover:border-amber-700/60 transition-all space-y-2 shadow-sm flex flex-col justify-between group"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl">{item.icon}</span>
-                    <span className="text-[10px] font-mono-code text-stone-500 font-bold">RULE #{idx + 1}</span>
-                  </div>
-                  <h4 className="font-serif-heading font-bold text-stone-100 text-base leading-snug group-hover:text-amber-200 transition-colors">
-                    {item.rule}
-                  </h4>
-                </div>
-                <p className="text-xs text-stone-300/90 leading-relaxed italic bg-stone-950/50 p-2.5 rounded-xl border border-stone-850">
-                  {item.subtext}
-                </p>
-              </div>
+          <div className="df-checks">
+            {[
+              { label: 'Little ones are coming', on: withLittleOnes, set: (v: boolean) => { setWithLittleOnes(v); saveFlag('whitsden_pack_littleones', v); } },
+              { label: 'A pet is coming', on: withPets, set: (v: boolean) => { setWithPets(v); saveFlag('whitsden_pack_pets', v); } },
+              { label: 'Hide what’s packed', on: hidePacked, set: (v: boolean) => { setHidePacked(v); saveFlag('whitsden_pack_hidepacked', v); } },
+            ].map((c) => (
+              <label key={c.label}><input type="checkbox" checked={c.on} onChange={() => c.set(!c.on)} /> {c.label}</label>
             ))}
           </div>
-        </div>
-      )}
 
-      {/* TAB 2: Car Bingo & Roadtrip Games */}
-      {activeTab === 'roadtrip' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* 5x5 Bingo Card */}
-          <div className="lg:col-span-8 bg-stone-900/80 rounded-3xl p-5 sm:p-7 border border-stone-800 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h3 className="font-serif-heading text-2xl font-bold text-stone-100 flex items-center gap-2">
-                  <span>🚗</span>
-                  <span>Backroads Car Bingo</span>
-                </h3>
-                <p className="text-xs text-amber-200/90 mt-0.5 font-medium">
-                  Keep your eyes out the window and see what you can spot on the way to Memaw’s house.
-                </p>
-              </div>
-              <button
-                onClick={() => setBingoState({ 12: true })}
-                className="text-xs text-stone-400 hover:text-amber-300 font-mono-code px-3 py-1.5 rounded-xl bg-stone-950 border border-stone-800 transition-colors shrink-0 self-start sm:self-auto"
-              >
-                Reset Board
-              </button>
-            </div>
-
-            {/* Score & Info Bar */}
-            <div className="flex flex-wrap items-center justify-between px-3.5 py-2.5 rounded-xl bg-stone-950/80 border border-stone-850 text-xs font-mono-code gap-2">
-              <span className="text-stone-400">
-                Found: <strong className="text-amber-400">{Object.values(bingoState).filter(Boolean).length}</strong> / 25 Spots
-              </span>
-              <span className="text-[11px] text-amber-300/80">
-                ⭐ Get 5 in a row (horizontal, vertical, or diagonal) to win!
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5">
-              {CAR_BINGO_TILES.map((tile, idx) => {
-                const isMarked = !!bingoState[idx];
-                return (
-                  <button
-                    key={idx}
-                    id={`bingo-tile-${idx}`}
-                    onClick={() => handleToggleBingo(idx)}
-                    className={`h-24 sm:h-28 p-2 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-1 relative overflow-hidden group ${
-                      tile.isFree
-                        ? isMarked
-                          ? 'bg-gradient-to-br from-amber-500 to-amber-700 text-stone-950 font-bold border-amber-300 shadow-lg scale-98'
-                          : 'bg-amber-950/50 border-amber-500/70 text-amber-200 ring-2 ring-amber-500/30'
-                        : isMarked
-                        ? 'bg-amber-600 text-stone-950 font-bold border-amber-400 shadow-md scale-95'
-                        : 'bg-stone-950/70 border-stone-800 hover:border-amber-600/50 hover:bg-stone-950 text-stone-200'
-                    }`}
-                  >
-                    {/* Badge for Special Finds & Free Space */}
-                    {tile.isFree ? (
-                      <span className="absolute top-1 left-1.5 text-[8px] font-mono-code px-1.5 py-0.2 rounded-full bg-stone-950/70 text-amber-300 font-bold uppercase tracking-wider">
-                        Center Free
-                      </span>
-                    ) : tile.isSpecial && !isMarked ? (
-                      <span className="absolute top-1 right-1.5 text-[7.5px] font-mono-code px-1 rounded bg-amber-950/70 text-amber-400 border border-amber-700/40">
-                        ⭐ Special
-                      </span>
-                    ) : null}
-
-                    {/* Tile Icon */}
-                    {tile.isWaterTower ? (
-                      <div className="my-0.5">
-                        <WaterTowerIcon isMarked={isMarked} />
-                      </div>
-                    ) : tile.isAmericanFlag ? (
-                      <AmericanFlagIcon isMarked={isMarked} />
-                    ) : (
-                      <span className={`text-xl sm:text-2xl transition-transform group-hover:scale-110 ${isMarked ? 'filter drop-shadow' : ''}`}>
-                        {tile.icon}
-                      </span>
-                    )}
-
-                    {/* Tile Text */}
-                    <span className={`text-[11px] sm:text-xs leading-tight px-1 line-clamp-2 ${isMarked ? 'text-stone-950 font-bold' : 'font-medium'}`}>
-                      {tile.text}
-                    </span>
-
-                    {/* Checked Overlay Checkmark */}
-                    {isMarked && (
-                      <div className="absolute bottom-1 right-1 flex items-center justify-center w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-stone-950 text-amber-400 shadow">
-                        <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[3]" />
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="df-progress">
+            <span>{packedCount} of {totalCount} packed</span>
+            <progress max={totalCount || 1} value={packedCount} aria-label="Packed" />
           </div>
 
-          {/* Roadtrip Story Starters */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bg-stone-900/80 rounded-3xl p-6 border border-stone-800 space-y-5">
-              <div className="flex items-center gap-2 text-amber-400 font-serif-heading text-lg font-bold">
-                <Car className="w-4 h-4" />
-                <span>Car Ride Story Prompts</span>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-stone-950 border border-amber-900/50 space-y-3 min-h-[140px] flex flex-col justify-center">
-                <span className="text-[10px] font-mono-code text-amber-400 uppercase">Question of the Mile:</span>
-                <p className="text-sm text-stone-100 font-serif-heading italic leading-relaxed">
-                  "{ROAD_TRIP_QUESTIONS[currentQuestionIdx]}"
-                </p>
-              </div>
-
-              <button
-                onClick={() => setCurrentQuestionIdx((prev) => (prev + 1) % ROAD_TRIP_QUESTIONS.length)}
-                className="w-full py-2.5 rounded-xl bg-amber-700/40 hover:bg-amber-700/60 border border-amber-600/40 text-amber-200 text-xs font-semibold transition-colors"
-              >
-                Next Story Question →
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: Memaw's Kitchen & Heirloom Recipes */}
-      {activeTab === 'kitchen' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Recipe Selector Sidebar */}
-          <div className="lg:col-span-4 space-y-3">
-            <h3 className="text-xs font-mono-code uppercase text-stone-400 px-2">Heirloom Recipe Vault:</h3>
-            {recipes.map((rec) => {
-              const isSelected = selectedRecipe.id === rec.id;
+          <div className="df-sections">
+            {PACKING_SECTIONS_CONFIG.map((sec) => {
+              const secAll = filteredPackingItems.filter((i) => getItemSection(i) === sec.id);
+              if (secAll.length === 0) return null;
+              const secItems = hidePacked ? secAll.filter((i) => !i.packed) : secAll;
+              const done = secAll.filter((i) => i.packed).length;
+              const isOpen = !!openSections[sec.id];
               return (
-                <button
-                  key={rec.id}
-                  id={`recipe-selector-${rec.id}`}
-                  onClick={() => {
-                    setSelectedRecipe(rec);
-                    setRecipeTimerSeconds(null);
-                    setIsTimerRunning(false);
-                  }}
-                  className={`w-full p-4 rounded-2xl text-left border transition-all space-y-1.5 ${
-                    isSelected
-                      ? 'bg-amber-950/40 border-amber-500/70 text-stone-100 shadow'
-                      : 'bg-stone-900/70 border-stone-800 hover:border-stone-700 text-stone-300'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono-code text-amber-400">{rec.category}</span>
-                    <span className="text-stone-400">{rec.prepTime} prep</span>
-                  </div>
-                  <div className="font-serif-heading text-base font-bold text-stone-100">{rec.title}</div>
-                </button>
+                <section key={sec.id} id={`packing-section-${sec.id}`}>
+                  <h2>
+                    <button type="button" onClick={() => toggleSection(sec.id)} aria-expanded={isOpen}>
+                      <span>{sec.title}</span>
+                      <small>{done === secAll.length ? 'Done' : `${done}/${secAll.length}`}</small>
+                    </button>
+                  </h2>
+                  {isOpen && (
+                    <ul>
+                      {secItems.length === 0 && <li className="df-dim">All packed here.</li>}
+                      {secItems.map((item) => (
+                        <li key={item.id} id={`packing-item-${item.id}`}>
+                          <label className={item.packed ? 'done' : ''}>
+                            <input type="checkbox" checked={item.packed} onChange={() => onTogglePackingItem(item.id)} />
+                            <span>{item.text}</span>
+                          </label>
+                          {item.tip && (
+                            <button type="button" className="df-link" aria-expanded={!!openTips[item.id]}
+                              onClick={() => setOpenTips((p) => ({ ...p, [item.id]: !p[item.id] }))}>Tip</button>
+                          )}
+                          {item.isCustom && (
+                            <button type="button" className="df-link" onClick={() => onDeletePackingItem(item.id)}>Remove</button>
+                          )}
+                          {item.tip && openTips[item.id] && <p>{item.tip}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
               );
             })}
-
-            {/* Kitchen Timer Tool */}
-            <div className="bg-stone-900/80 rounded-2xl p-4 border border-stone-800 space-y-3 mt-4">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-mono-code text-stone-400 flex items-center gap-1.5">
-                  <Timer className="w-3.5 h-3.5 text-amber-400" />
-                  <span>KITCHEN TIMER</span>
-                </span>
-                <span className="font-mono-code text-amber-300 font-bold">
-                  {recipeTimerSeconds !== null ? formatTimer(recipeTimerSeconds) : '00:00'}
-                </span>
-              </div>
-
-              <div className="flex gap-2">
-                <button
-                  onClick={() => {
-                    setRecipeTimerSeconds(10 * 60); // 10 min steep
-                    setIsTimerRunning(true);
-                  }}
-                  className="flex-1 py-1.5 rounded-lg bg-stone-950 hover:bg-stone-800 text-[11px] text-stone-300 font-mono-code"
-                >
-                  10m (Steep)
-                </button>
-                <button
-                  onClick={() => {
-                    setRecipeTimerSeconds(14 * 60); // 14 min biscuits
-                    setIsTimerRunning(true);
-                  }}
-                  className="flex-1 py-1.5 rounded-lg bg-stone-950 hover:bg-stone-800 text-[11px] text-stone-300 font-mono-code"
-                >
-                  14m (Biscuits)
-                </button>
-                <button
-                  onClick={() => {
-                    setRecipeTimerSeconds(45 * 60); // 45 min cobbler
-                    setIsTimerRunning(true);
-                  }}
-                  className="flex-1 py-1.5 rounded-lg bg-stone-950 hover:bg-stone-800 text-[11px] text-stone-300 font-mono-code"
-                >
-                  45m (Cobbler)
-                </button>
-              </div>
-
-              {recipeTimerSeconds !== null && (
-                <div className="flex gap-2 pt-1">
-                  <button
-                    onClick={() => setIsTimerRunning(!isTimerRunning)}
-                    className="flex-1 py-1.5 rounded-lg bg-amber-600 text-stone-950 text-xs font-bold flex items-center justify-center gap-1"
-                  >
-                    {isTimerRunning ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                    <span>{isTimerRunning ? 'Pause' : 'Resume'}</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setRecipeTimerSeconds(null);
-                      setIsTimerRunning(false);
-                    }}
-                    className="px-3 py-1.5 rounded-lg bg-stone-800 text-stone-400 hover:text-white text-xs"
-                  >
-                    Clear
-                  </button>
-                </div>
-              )}
-            </div>
           </div>
 
-          {/* Main Recipe Card */}
-          <div className="lg:col-span-8 bg-stone-900/80 rounded-3xl p-6 sm:p-8 border border-stone-800 space-y-6">
-            <div className="space-y-2">
-              <span className="text-xs font-mono-code text-amber-400 uppercase tracking-wider">
-                {selectedRecipe.category} Recipe
-              </span>
-              <h2 className="font-serif-heading text-3xl font-bold text-stone-100">
-                {selectedRecipe.title}
-              </h2>
-              <p className="text-stone-300 italic text-sm font-serif-heading">
-                "{selectedRecipe.story}"
-              </p>
-            </div>
+          {showAddForm ? (
+            <form onSubmit={handleAddNewItem} className="df-form">
+              <label>Item
+                <input type="text" value={newItemText} onChange={(e) => setNewItemText(e.target.value)} />
+              </label>
+              <label>Note (optional)
+                <input type="text" value={newItemTip} onChange={(e) => setNewItemTip(e.target.value)} />
+              </label>
+              <label>Where it goes
+                <select value={newItemCategory} onChange={(e) => setNewItemCategory(e.target.value as PackingItem['category'])}>
+                  {PACKING_SECTIONS_CONFIG.filter((sec) => (sec.id !== 'little-ones' || withLittleOnes) && (sec.id !== 'pets' || withPets))
+                    .map((sec) => <option key={sec.id} value={sec.id}>{sec.title}</option>)}
+                </select>
+              </label>
+              <label>Trip
+                <select value={newItemTripType} onChange={(e) => setNewItemTripType(e.target.value as PackingItem['tripType'])}>
+                  <option value="both">Day and overnight</option>
+                  <option value="day">Day trip only</option>
+                  <option value="overnight">Overnight only</option>
+                </select>
+              </label>
+              <button type="submit" className="df-btn">Add item</button>
+            </form>
+          ) : (
+            <button type="button" className="df-btn quiet" onClick={() => setShowAddForm(true)}>Add your own item</button>
+          )}
 
-            {/* Servings scaler */}
-            <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-stone-950/70 border border-stone-800 text-xs">
-              <div className="flex items-center gap-4 text-stone-300">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
-                  Prep: {selectedRecipe.prepTime}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Timer className="w-3.5 h-3.5 text-amber-400" />
-                  Cook: {selectedRecipe.cookTime}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5 text-amber-400" />
-                  {selectedRecipe.yieldUnit === 'pieces'
-                    ? `Yield: ~${selectedRecipe.servings} pcs`
-                    : selectedRecipe.yieldUnit
-                    ? `Yield: ${selectedRecipe.servings} ${selectedRecipe.yieldUnit}`
-                    : `Serves: ${selectedRecipe.servings}`}
-                </span>
-              </div>
-
-            </div>
-
-            {/* Ingredients */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-mono-code uppercase text-stone-400">Ingredients Checklist:</h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                {selectedRecipe.ingredients.map((ing, idx) => (
-                  <div
-                    key={idx}
-                    className="p-2.5 rounded-xl bg-stone-950/60 border border-stone-800/80 flex items-center gap-2 text-stone-200"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                    <span>
-                      <strong className="text-amber-300">{ing.amount} {ing.unit || ''}</strong> {ing.item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Step by step */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-mono-code uppercase text-stone-400">Step-by-Step Method:</h4>
-              <div className="space-y-2.5">
-                {selectedRecipe.instructions.map((step, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3.5 rounded-2xl bg-stone-950/60 border border-stone-800 flex items-start gap-3 text-xs text-stone-200"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-amber-900/60 text-amber-300 flex items-center justify-center font-mono-code text-[11px] shrink-0">
-                      {idx + 1}
-                    </span>
-                    <p className="leading-relaxed">{step}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Memaw's Secret Tips */}
-            <div className="p-4 rounded-2xl bg-amber-950/30 border border-amber-900/40 space-y-2 text-xs">
-              <span className="font-serif-heading font-bold text-amber-300 block">✨ Memaw’s Golden Rule:</span>
-              <ul className="space-y-1 text-stone-300">
-                {selectedRecipe.tips.map((t, idx) => (
-                  <li key={idx} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="df-actions">
+            <button type="button" className="df-btn quiet" onClick={() => printText(getPackingListText())}>Print</button>
+            <button type="button" className="df-btn quiet" onClick={handleCopyPackingList}>{copiedChecklist ? 'Copied' : 'Copy'}</button>
+            <button type="button" className="df-btn quiet" onClick={() => downloadText('Road Trip Packing List.txt', getPackingListText())}>Download</button>
+            <button type="button" className="df-btn quiet" onClick={() => { if (window.confirm('Clear all your checkmarks and start over?')) onResetPackingList(); }}>Start over</button>
           </div>
+          <p className="df-dim df-center">Your checkmarks stay on your own phone.</p>
         </div>
       )}
 
-      {/* TAB 4: Porch Memory Scrapbook */}
-      {activeTab === 'scrapbook' && (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h3 className="font-serif-heading text-2xl font-bold text-stone-100">
-                The Porch Memory Album
-              </h3>
-              <p className="text-xs text-stone-400">
-                Snapshots, singalongs, and firefly chronicles from visits to Memaw’s.
-              </p>
+      {activeTab === 'rules' && (
+        <div className="df-narrow">
+          <section className="df-rule top"><p>{MEMAW_BIG_RULE}</p></section>
+          <ol className="df-rules">
+            {MEMAW_HOUSE_RULES.map((item) => (
+              <li key={item.rule}><strong>{item.rule}</strong><span>{item.subtext}</span></li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {activeTab === 'games' && (
+        <div className="df-games">
+          <section>
+            <h2>Backroads car bingo</h2>
+            <p className="df-dim">Tap what you spot. Five in a row wins.</p>
+            <div className="df-bingo">
+              {CAR_BINGO_TILES.map((tile, idx) => (
+                <button key={idx} id={`bingo-tile-${idx}`} type="button" aria-pressed={!!bingoState[idx]} onClick={() => handleToggleBingo(idx)}>
+                  <span aria-hidden="true">
+                    {tile.isWaterTower ? <WaterTowerIcon isMarked={!!bingoState[idx]} /> : tile.isAmericanFlag ? <AmericanFlagIcon isMarked={!!bingoState[idx]} /> : tile.icon}
+                  </span>
+                  {tile.isFree ? 'Free: Memaw’s Porch' : tile.text}
+                </button>
+              ))}
             </div>
+            <button type="button" className="df-btn quiet" onClick={() => setBingoState({ 12: true })}>New game</button>
+          </section>
+          <section>
+            <h2>Car ride questions</h2>
+            <p className="df-question">{ROAD_TRIP_QUESTIONS[currentQuestionIdx]}</p>
+            <button type="button" className="df-btn quiet" onClick={() => setCurrentQuestionIdx((prev) => (prev + 1) % ROAD_TRIP_QUESTIONS.length)}>Next question</button>
+          </section>
+        </div>
+      )}
 
-            <button
-              onClick={() => setMemoryModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs transition-colors shadow"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add a Family Memory</span>
-            </button>
-          </div>
-
-          {/* Memories Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {activeTab === 'album' && (
+        <div>
+          <div className="df-album">
             {memories.map((mem) => (
-              <div
-                key={mem.id}
-                className="group rounded-3xl bg-stone-900/80 border border-stone-800 hover:border-amber-700/50 shadow-md transition-all overflow-hidden flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="relative h-48 overflow-hidden bg-stone-950">
-                    <img
-                      src={mem.imageUrl}
-                      alt={mem.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-stone-950/80 text-[11px] font-mono-code text-amber-300">
-                      {mem.date}
-                    </div>
-                  </div>
-
-                  <div className="p-5 space-y-2">
-                    <div className="flex items-center gap-1.5 text-xs text-stone-400">
-                      <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{mem.location}</span>
-                    </div>
-
-                    <h4 className="font-serif-heading text-lg font-bold text-stone-100 group-hover:text-amber-200 transition-colors">
-                      {mem.title}
-                    </h4>
-
-                    <p className="text-xs text-stone-300 italic">"{mem.caption}"</p>
-
-                    {mem.favoriteMoments && (
-                      <div className="pt-2 space-y-1">
-                        <span className="text-[10px] font-mono-code uppercase text-stone-400">Favorite Moments:</span>
-                        <ul className="text-xs text-stone-300 space-y-0.5">
-                          {mem.favoriteMoments.map((mom, idx) => (
-                            <li key={idx} className="flex items-center gap-1.5">
-                              <span className="w-1 h-1 rounded-full bg-amber-400" />
-                              <span>{mom}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="p-5 pt-0 flex flex-wrap gap-1">
-                  {mem.tags.map((tag, idx) => (
-                    <span key={idx} className="text-[10px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-400 font-mono-code">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <figure key={mem.id}>
+                <img src={mem.imageUrl} alt="" loading="lazy" />
+                <figcaption>
+                  <strong>{mem.title}</strong>
+                  <small>{mem.location} · {mem.date}</small>
+                  <p>{mem.caption}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
-
+          <p className="df-center"><button type="button" className="df-btn quiet" onClick={() => setMemoryModalOpen(true)}>Add a memory</button></p>
+          <p className="df-dim df-center">Anything you add stays on your own device.</p>
           {/* Add Memory Modal */}
           {memoryModalOpen && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/85 backdrop-blur-sm">

@@ -1,11 +1,6 @@
 import React from 'react';
-import { ChevronDown } from 'lucide-react';
 import { MemawRecipe } from '../types';
-
-interface ChristmasDinnerPostProps {
-  recipes: MemawRecipe[];
-  onPickRecipe: (recipe: MemawRecipe) => void;
-}
+import { Back, PageHead, Row } from './ui';
 
 type Block =
   | { kind: 'p'; text: string }
@@ -56,92 +51,41 @@ const GROUPS: { title: string; ids: string[] }[] = [
   { title: 'Always Room for Pie', ids: ['rec-xmas-pecanpie', 'rec-xmas-applepie', 'rec-xmas-chocolatepie', 'rec-xmas-coconutpie'] },
 ];
 
-export const ChristmasDinnerPost: React.FC<ChristmasDinnerPostProps> = ({ recipes, onPickRecipe }) => {
+export const ChristmasDinnerPost: React.FC<{ recipes: MemawRecipe[] }> = ({ recipes }) => {
   const byId = new Map(recipes.map((r) => [r.id, r]));
   const groups = GROUPS.map((g) => ({
     title: g.title,
     items: g.ids.map((id) => byId.get(id)).filter((r): r is MemawRecipe => !!r),
   })).filter((g) => g.items.length > 0);
 
-  if (groups.length === 0) return null;
-
-  const jump = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const pick = (r: MemawRecipe) => {
-    onPickRecipe(r);
-    setTimeout(() => jump('recipe-card'), 60);
-  };
-
   return (
-    <article
-      id="christmas-post"
-      className="bg-[#fcf8f0] text-stone-900 rounded-3xl p-6 sm:p-10 border-2 border-amber-200 shadow-xl space-y-6"
-    >
-      <header className="space-y-3 pb-5 border-b border-amber-900/20">
-        <span className="inline-block text-xs font-mono-code uppercase tracking-wider text-amber-900 bg-amber-200/60 px-3 py-1 rounded-full font-bold">
-          Christmas at Whit’s Den
-        </span>
-        <h2 className="font-serif-heading text-3xl sm:text-4xl font-bold text-stone-950 leading-tight">
-          Christmas Dinner at Memaw’s
-        </h2>
-        <p className="italic font-serif-heading text-stone-700 text-sm sm:text-base">
-          From the kitchen of Whit’s Den — Papa Whit
+    <div className="df-narrow">
+      <Back href="#kitchen">All recipes</Back>
+      <article className="df-article df-story">
+        <img src="/assets/memaws-table.webp" width={1200} height={800}
+          alt="Memaw's Christmas table set for dinner: a glazed ham, mashed potatoes, stuffing, green bean casserole, rolls, pies, milk and iced tea, with a fire and a lit tree behind" />
+        <PageHead title="Christmas Dinner at Memaw’s">By Papa Whit</PageHead>
+        <p className="df-center">
+          <button type="button" className="df-btn"
+            onClick={() => document.getElementById('christmas-recipes')?.scrollIntoView({ behavior: 'smooth' })}>
+            Skip to the recipes
+          </button>
         </p>
-        <button
-          type="button"
-          onClick={() => jump('christmas-recipes')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-700 text-amber-50 text-sm font-bold shadow-sm hover:bg-amber-800 transition-colors"
-        >
-          <ChevronDown className="w-4 h-4" />
-          <span>Skip to the recipes</span>
-        </button>
-      </header>
-
-      <div className="space-y-4 text-base sm:text-lg leading-relaxed text-stone-800 font-serif-heading">
-        {BLOCKS.map((b, i) =>
-          b.kind === 'h' ? (
-            <h3 key={i} className="pt-4 text-2xl font-bold text-amber-950">
-              {b.text}
-            </h3>
-          ) : (
-            <p key={i}>{b.text}</p>
-          ),
-        )}
-      </div>
-
-      <section id="christmas-recipes" className="pt-4 space-y-5 scroll-mt-24">
-        <h3 className="text-2xl font-bold font-serif-heading text-amber-950">The Recipes</h3>
+        {BLOCKS.map((b, i) => (b.kind === 'h' ? <h2 key={i}>{b.text}</h2> : <p key={i}>{b.text}</p>))}
+      </article>
+      <section id="christmas-recipes" className="df-anchor">
         {groups.map((g) => (
-          <div key={g.title} className="space-y-2">
-            <h4 className="text-xs font-mono-code uppercase font-bold tracking-wider text-amber-900">{g.title}</h4>
-            <div className="flex flex-col gap-2">
-              {g.items.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  onClick={() => pick(r)}
-                  className="text-left p-3.5 rounded-2xl bg-amber-100/60 border border-amber-300/60 hover:bg-amber-100 transition-colors"
-                >
-                  <span className="block font-serif-heading font-bold text-stone-950">{r.title}</span>
-                  <span className="block text-xs text-stone-700 mt-0.5">
-                    Cook: {r.cookTime} · Read the recipe →
-                  </span>
-                </button>
-              ))}
-            </div>
+          <div className="df-block" key={g.title}>
+            <h2>{g.title}</h2>
+            <ul className="df-list">
+              {g.items.map((r) => <Row key={r.id} href={`#kitchen/${r.id}`} title={r.title} note={r.subtitle} />)}
+            </ul>
           </div>
         ))}
-        <p className="font-handwriting text-xl text-amber-950 font-bold pt-2">
-          May your table be full, your home be warm, and your heart be grateful.
-        </p>
-        <p className="font-serif-heading text-stone-800">
-          Merry Christmas,
-          <br />
-          Papa Whit
+        <p className="df-signoff font-handwriting">
+          May your table be full, your home be warm, and your heart be grateful.<br />Merry Christmas,<br />Papa Whit
         </p>
       </section>
-    </article>
+    </div>
   );
 };

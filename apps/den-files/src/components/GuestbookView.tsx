@@ -1,3 +1,4 @@
+import { PageHead } from './ui';
 import React, { useState } from 'react';
 import { GuestbookEntry } from '../types';
 import confetti from 'canvas-confetti';
@@ -71,25 +72,12 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
   return (
     <div className="space-y-8 pb-16">
       {/* Header Banner */}
-      <div className="bg-stone-900 rounded-3xl p-6 sm:p-10 border border-stone-800 relative overflow-hidden shadow-lg">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-mono-code">
-            <Compass className="w-3.5 h-3.5 text-amber-400" />
-            <span>THE DEN VISITOR REGISTRY</span>
-          </div>
-
-          <h1 className="font-serif-heading text-3xl sm:text-4xl font-bold text-stone-100">
-            Visitor Ledger & Guestbook
-          </h1>
-
-          <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-            Leave a note in the ledger at whitsden.com. Share a memory from your latest road trip, a project you built, or a hello to Papa Whit and Memaw.
-          </p>
-        </div>
-      </div>
+      <PageHead title="Guestbook">
+        Leave a note, a road trip memory, or a hello to Papa Whit and Memaw.
+      </PageHead>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left: Sign the Ledger Form */}
+        {/* Left: Sign the guestbook Form */}
         <div className="lg:col-span-5 space-y-6">
           <form
             onSubmit={handleSubmit}
@@ -98,13 +86,13 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400" />
               <h3 className="font-serif-heading text-xl font-bold text-stone-100">
-                Sign the Ledger
+                Sign the guestbook
               </h3>
             </div>
 
             <div className="space-y-3 text-xs">
               <div className="space-y-1">
-                <label className="text-stone-300 font-medium">Your Name / Call Sign</label>
+                <label className="text-stone-300 font-medium">Your name</label>
                 <input
                   type="text"
                   required
@@ -116,7 +104,7 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
               </div>
 
               <div className="space-y-1">
-                <label className="text-stone-300 font-medium">Hometown / Trailhead Location</label>
+                <label className="text-stone-300 font-medium">Hometown</label>
                 <input
                   type="text"
                   placeholder="e.g. Chattanooga, TN"
@@ -128,7 +116,7 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
 
               {/* Stamp Selection */}
               <div className="space-y-1.5">
-                <label className="text-stone-300 font-medium">Choose Your Den Wax Stamp</label>
+                <label className="text-stone-300 font-medium">Pick a stamp</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(Object.keys(STAMP_CONFIG) as (keyof typeof STAMP_CONFIG)[]).map((key) => {
                     const cfg = STAMP_CONFIG[key];
@@ -153,7 +141,7 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
               </div>
 
               <div className="space-y-1">
-                <label className="text-stone-300 font-medium">Your Message / Dispatch</label>
+                <label className="text-stone-300 font-medium">Your message</label>
                 <textarea
                   rows={3}
                   required
@@ -171,7 +159,7 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
               className="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow"
             >
               {submitted ? <Check className="w-4 h-4" /> : <Send className="w-4 h-4" />}
-              <span>{submitted ? 'Inscribed in Ledger!' : 'Inscribe in Ledger'}</span>
+              <span>{submitted ? 'Signed' : 'Sign the guestbook'}</span>
             </button>
           </form>
         </div>
@@ -180,13 +168,13 @@ export const GuestbookView: React.FC<GuestbookViewProps> = ({ entries, onAddEntr
         <div className="lg:col-span-7 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-mono-code uppercase text-stone-400">
-              Registered Entries ({entries.length}):
+              Notes ({entries.length})
             </h3>
           </div>
           <p className="text-xs text-stone-500">Entries are kept on this device only. Nobody else will see them.</p>
           {entries.length === 0 && (
             <div className="p-6 rounded-2xl border border-dashed border-stone-700 text-sm text-stone-400">
-              The ledger is empty. Be the first to leave a note.
+              No notes yet.
             </div>
           )}
 

@@ -1,4 +1,5 @@
 import { copyText } from '../utils/export';
+import { PageHead } from './ui';
 import React, { useRef, useState } from 'react';
 import { CustomPackingList } from '../types';
 import { 
@@ -145,23 +146,9 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
   return (
     <div className="space-y-10 pb-16">
       {/* Header Banner */}
-      <div className="bg-stone-900 rounded-3xl p-6 sm:p-10 border border-stone-800 relative overflow-hidden shadow-xl">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 text-xs font-mono-code">
-            <PenTool className="w-3.5 h-3.5 text-amber-400" />
-            <span>CUSTOM FAMILY CHECKLIST MAKER</span>
-          </div>
-
-          <h1 className="font-serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-100">
-            Handwritten List Maker
-          </h1>
-
-          <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-            Create your own customized, authentic handwritten-style packing list, Sunday dinner checklist, or camping note. Style on notebook paper, yellow legal pad, or parchment.
-          </p>
-        </div>
-      </div>
+      <PageHead title="List Maker">
+        Write your own packing list, dinner list or camping note, then print it for the fridge.
+      </PageHead>
 
       {/* Saved notebooks */}
       <section aria-label="Saved notebooks" className="bg-stone-900/80 rounded-3xl p-6 border border-stone-800 space-y-3 shadow-lg">
@@ -194,15 +181,12 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
         {/* Left Column: Form Builder Controls */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-stone-900/80 rounded-3xl p-6 border border-stone-800 space-y-5 shadow-lg">
-            <h3 className="font-serif-heading text-xl font-bold text-stone-100 flex items-center gap-2">
-              <span>✍️</span>
-              <span>List Details & Paper Style</span>
-            </h3>
+            <h2 className="font-serif-heading text-xl font-bold text-stone-100">Your list</h2>
 
             <div className="space-y-4">
               <div>
                 <label className="block text-xs font-mono-code uppercase text-stone-400 mb-1">
-                  List Title:
+                  Title
                 </label>
                 <input
                   type="text"
@@ -215,7 +199,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-mono-code uppercase text-stone-400 mb-1">
-                    Written By:
+                    Written by
                   </label>
                   <input
                     type="text"
@@ -227,23 +211,23 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
 
                 <div>
                   <label className="block text-xs font-mono-code uppercase text-stone-400 mb-1">
-                    Trip Length:
+                    Trip length
                   </label>
                   <select
                     value={tripLength}
                     onChange={(e) => setTripLength(e.target.value as any)}
                     className="w-full px-3 py-2 rounded-xl bg-stone-950 border border-stone-700 text-stone-200 text-xs focus:outline-none"
                   >
-                    <option value="day">☀️ Day Visit Only</option>
-                    <option value="overnight">🌙 Overnight Sleepover</option>
-                    <option value="weekend">🌲 Full Weekend Stay</option>
+                    <option value="day">Day Visit Only</option>
+                    <option value="overnight">Overnight Sleepover</option>
+                    <option value="weekend">Full Weekend Stay</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-mono-code uppercase text-stone-400 mb-1">
-                  Paper Stationery Style:
+                  Paper
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   <button
@@ -255,7 +239,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                         : 'bg-stone-950 border-stone-800 text-stone-400'
                     }`}
                   >
-                    📓 Lined Notebook
+                    Notebook
                   </button>
                   <button
                     type="button"
@@ -266,7 +250,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                         : 'bg-stone-950 border-stone-800 text-stone-400'
                     }`}
                   >
-                    📒 Yellow Pad
+                    Yellow pad
                   </button>
                   <button
                     type="button"
@@ -277,14 +261,14 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                         : 'bg-stone-950 border-stone-800 text-stone-400'
                     }`}
                   >
-                    📜 Parchment
+                    Parchment
                   </button>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-mono-code uppercase text-stone-400 mb-1">
-                  Intro Note / Margin Reminder:
+                  Note at the top
                 </label>
                 <textarea
                   rows={2}
@@ -298,7 +282,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
             {/* Add Item to list */}
             <form onSubmit={handleAddItem} className="pt-4 border-t border-stone-800 space-y-3">
               <span className="text-xs font-mono-code uppercase font-semibold text-amber-400">
-                + Add Checklist Item:
+                Add an item
               </span>
               <div className="space-y-2">
                 <input
@@ -334,7 +318,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                   className="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs shadow transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>Add Item to Notebook</span>
+                  <span>Add to list</span>
                 </button>
               </div>
             </form>
@@ -345,7 +329,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-mono-code text-stone-400">
-              Checklist Readiness: <strong className="text-amber-300">{checkedCount}/{totalCount} Packed</strong>
+              <strong className="text-amber-300">{checkedCount}/{totalCount} Packed</strong>
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -366,7 +350,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                 onClick={() => handleSaveCurrentList()}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold text-xs transition-colors"
               >
-                <span>{openedList ? 'Save Changes' : 'Save to Den'}</span>
+                <span>{openedList ? 'Save Changes' : 'Save'}</span>
               </button>
               {openedList && (
                 <button type="button" onClick={() => handleSaveCurrentList(true)}
@@ -461,7 +445,7 @@ export const HandwrittenListMaker: React.FC<HandwrittenListMakerProps> = ({
                           e.stopPropagation();
                           handleDeleteItem(item.id);
                         }}
-                        className="opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 transition-opacity p-1"
+                        className="text-stone-500 hover:text-red-600 transition-opacity p-1"
                         title="Delete item"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
